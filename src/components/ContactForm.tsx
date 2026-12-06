@@ -6,7 +6,11 @@
 
 import React, { useState, useEffect, useId } from 'react';
 import { COMPANY_INFO } from '../data/company';
-import { FORM_ENDPOINT } from '../config/site';
+import {
+  FORM_ENDPOINT,
+  GOOGLE_SHEETS_WEBHOOK_URL,
+  isValidGoogleSheetsWebhook,
+} from '../config/site';
 import { ServiceCategory } from '../types/app';
 import { saveStoredEnquiry } from '../utils/storage';
 import {
@@ -190,37 +194,70 @@ export const ContactForm: React.FC<ContactFormProps> = ({
     };
 
     const generatedRef = `KSA-${Date.now().toString().slice(-6)}`;
-    const isPlaceholderEndpoint = FORM_ENDPOINT.includes('YOUR_FORM_ID');
+    const submittedAt = new Date().toISOString();
+    const isPlaceholderFormspree = FORM_ENDPOINT.includes('YOUR_FORM_ID');
+    const hasGoogleSheetsWebhook = isValidGoogleSheetsWebhook(GOOGLE_SHEETS_WEBHOOK_URL);
 
     try {
-      if (!isPlaceholderEndpoint) {
-        const response = await fetch(FORM_ENDPOINT, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json',
-          },
-          body: JSON.stringify({
-            referenceId: generatedRef,
-            fullName: trimmedPayload.fullName,
-            phone: trimmedPayload.phone,
-            email: trimmedPayload.email,
-            service: trimmedPayload.serviceRequired,
-            projectLocation: trimmedPayload.projectLocation,
-            projectDetails: trimmedPayload.message,
-            _subject: `New Enquiry (${generatedRef}) – ${trimmedPayload.serviceRequired}`,
-          }),
-        });
+      const requests: Promise<void>[] = [];
 
-        if (!response.ok) {
-          throw new Error(`Submission failed with status ${response.status}`);
-        }
+      if (hasGoogleSheetsWebhook) {
+        requests.push(
+          fetch(GOOGLE_SHEETS_WEBHOOK_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: {
+              'Content-Type': 'text/plain;charset=utf-8',
+            },
+            body: JSON.stringify({
+              referenceId: generatedRef,
+              submittedAt,
+              fullName: trimmedPayload.fullName,
+              phone: trimmedPayload.phone,
+              email: trimmedPayload.email,
+              serviceRequired: trimmedPayload.serviceRequired,
+              projectLocation: trimmedPayload.projectLocation,
+              projectDetails: trimmedPayload.message,
+            }),
+          }).then(() => undefined)
+        );
+      }
+
+      if (!isPlaceholderFormspree) {
+        requests.push(
+          fetch(FORM_ENDPOINT, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Accept: 'application/json',
+            },
+            body: JSON.stringify({
+              referenceId: generatedRef,
+              submittedAt,
+              fullName: trimmedPayload.fullName,
+              phone: trimmedPayload.phone,
+              email: trimmedPayload.email,
+              service: trimmedPayload.serviceRequired,
+              projectLocation: trimmedPayload.projectLocation,
+              projectDetails: trimmedPayload.message,
+              _subject: `New Enquiry (${generatedRef}) – ${trimmedPayload.serviceRequired}`,
+            }),
+          }).then((response) => {
+            if (!response.ok) {
+              throw new Error(`Submission failed with status ${response.status}`);
+            }
+          })
+        );
+      }
+
+      if (requests.length > 0) {
+        await Promise.all(requests);
       }
 
       saveStoredEnquiry({
         ref: generatedRef,
         ...trimmedPayload,
-        submittedAt: new Date().toISOString(),
+        submittedAt,
       });
 
       setReferenceId(generatedRef);
