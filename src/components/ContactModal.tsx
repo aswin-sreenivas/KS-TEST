@@ -5,7 +5,7 @@
  */
 
 import React, { useId, useRef } from 'react';
-import { ContactForm } from './ContactForm';
+import { WhatsAppDirectDesk } from './WhatsAppDirectDesk';
 import { ServiceCategory } from '../types/app';
 import { useDialogBehavior } from '../hooks/useDialogBehavior';
 import { X } from 'lucide-react';
@@ -39,16 +39,16 @@ export const ContactModal: React.FC<ContactModalProps> = ({
         aria-labelledby={titleId}
         tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
-        className="relative my-auto w-full max-w-lg bg-[#F5F4EF] rounded-[3px] border border-[#292B27]/20 shadow-2xl overflow-hidden focus:outline-none"
+        className="relative my-auto w-full max-w-xl bg-[#F5F4EF] rounded-[3px] border border-[#292B27]/20 shadow-2xl overflow-hidden focus:outline-none"
       >
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 bg-[#343A24] text-white border-b border-[#C6A65B]/20">
           <div>
             <h3 id={titleId} className="font-heading text-lg sm:text-xl font-semibold tracking-normal text-white">
-              Discuss Your Project
+              Direct WhatsApp Consultation
             </h3>
             <p className="text-[11px] text-[#C6A65B] uppercase tracking-wider font-semibold">
-              K S Associates · Engineering Consultation
+              K S Associates · Instant Engineering Brief
             </p>
           </div>
           <button
@@ -61,9 +61,9 @@ export const ContactModal: React.FC<ContactModalProps> = ({
           </button>
         </div>
 
-        {/* Form Body */}
-        <div className="p-6">
-          <ContactForm defaultService={defaultService} />
+        {/* Direct WhatsApp Dispatch Body */}
+        <div className="p-5 sm:p-6 max-h-[84vh] overflow-y-auto">
+          <WhatsAppDirectDesk defaultService={defaultService} variant="modal" />
         </div>
       </div>
     </div>

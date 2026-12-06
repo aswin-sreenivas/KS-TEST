@@ -6,7 +6,7 @@
 
 import React from 'react';
 import { COMPANY_INFO } from '../data/company';
-import { ContactForm } from '../components/ContactForm';
+import { WhatsAppDirectDesk } from '../components/WhatsAppDirectDesk';
 import {
   Phone,
   Mail,
@@ -164,21 +164,21 @@ export const Contact: React.FC = () => {
             </div>
           </div>
 
-          {/* Form Column */}
+          {/* Direct WhatsApp Engineering Dispatch Column */}
           <div className="lg:col-span-7 bg-white p-6 sm:p-10 rounded-[2px] border border-[#292B27]/12 space-y-6">
             <div>
               <span className="text-xs font-semibold uppercase tracking-widest text-[#9B7E38]">
-                Project Consultation Form
+                Direct WhatsApp Dispatch · Zero Forms
               </span>
               <h2 className="text-2xl sm:text-3xl font-heading font-semibold text-[#343A24] mt-1">
-                Send Us an Enquiry
+                Start a Project Chat on WhatsApp
               </h2>
               <p className="text-xs sm:text-sm text-[#595B53] mt-1">
-                Select your required service (Construction, Survey, or 3D Design) and share your project details.
+                Tap your service, project stage, and location below to generate an instant structured brief and open WhatsApp directly with our engineering desk.
               </p>
             </div>
 
-            <ContactForm />
+            <WhatsAppDirectDesk variant="page" />
           </div>
         </div>
 
