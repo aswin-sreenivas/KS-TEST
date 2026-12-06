@@ -20,6 +20,9 @@ import {
   ShieldCheck,
   Award,
   FileCheck,
+  Eye,
+  Target,
+  Flag,
 } from 'lucide-react';
 
 interface AboutProps {
@@ -134,11 +137,70 @@ export const About: React.FC<AboutProps> = ({ onOpenContactModal }) => {
           </div>
         </section>
 
-        {/* SECTION 2: Our Approach */}
+        {/* SECTION 2: Vision, Mission & Goal */}
+        <section className="bg-[#343A24] text-white p-6 sm:p-12 rounded-[2px] border border-[#C6A65B]/25 space-y-8">
+          <div className="max-w-3xl space-y-2">
+            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#C6A65B]">
+              Section <span className="font-numeric">02</span> · Direction &amp; Purpose
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-heading font-semibold text-white">
+              Our Vision, Mission &amp; Goal
+            </h2>
+            <p className="text-sm sm:text-base text-white/80 leading-relaxed">
+              Guided by <strong className="text-[#DECA8D] font-medium">Building Trust. Creating Landmarks.</strong>, our engineering practice is built around clear purpose and measurable site accountability.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="p-6 bg-white/5 rounded-[2px] border border-white/10 border-t-2 border-t-[#C6A65B] space-y-3">
+              <div className="flex items-center gap-2.5">
+                <div className="w-8 h-8 bg-[#C6A65B]/15 text-[#C6A65B] border border-[#C6A65B]/35 flex items-center justify-center rounded-[2px]">
+                  <Eye className="w-4 h-4" />
+                </div>
+                <h3 className="font-heading font-semibold text-lg text-white">
+                  Our Vision
+                </h3>
+              </div>
+              <p className="text-xs sm:text-sm text-white/80 leading-relaxed">
+                To be a trusted civil engineering, land surveying, and architectural 3D design practice in Kerala—recognized for structural reliability, clear planning, and enduring landmarks built on strong foundations.
+              </p>
+            </div>
+
+            <div className="p-6 bg-white/5 rounded-[2px] border border-white/10 border-t-2 border-t-[#C6A65B] space-y-3">
+              <div className="flex items-center gap-2.5">
+                <div className="w-8 h-8 bg-[#C6A65B]/15 text-[#C6A65B] border border-[#C6A65B]/35 flex items-center justify-center rounded-[2px]">
+                  <Target className="w-4 h-4" />
+                </div>
+                <h3 className="font-heading font-semibold text-lg text-white">
+                  Our Mission
+                </h3>
+              </div>
+              <p className="text-xs sm:text-sm text-white/80 leading-relaxed">
+                To deliver accurate surveying, practical 3D visualization, and disciplined civil construction with strict attention to quality, safety, transparent coordination, and skilled workmanship across every phase.
+              </p>
+            </div>
+
+            <div className="p-6 bg-white/5 rounded-[2px] border border-white/10 border-t-2 border-t-[#C6A65B] space-y-3">
+              <div className="flex items-center gap-2.5">
+                <div className="w-8 h-8 bg-[#C6A65B]/15 text-[#C6A65B] border border-[#C6A65B]/35 flex items-center justify-center rounded-[2px]">
+                  <Flag className="w-4 h-4" />
+                </div>
+                <h3 className="font-heading font-semibold text-lg text-white">
+                  Our Goal
+                </h3>
+              </div>
+              <p className="text-xs sm:text-sm text-white/80 leading-relaxed">
+                To turn each client&apos;s vision into buildable reality without rework or ambiguity—aligning ground-truth site measurements, architectural clarity, and structural execution for long-term performance and customer satisfaction.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION 3: Our Approach */}
         <section className="bg-white p-6 sm:p-12 rounded-[2px] border border-[#292B27]/10 space-y-8">
           <div className="max-w-3xl space-y-2">
             <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#9B7E38]">
-              Section <span className="font-numeric">02</span> · Operational Methodology
+              Section <span className="font-numeric">03</span> · Operational Methodology
             </span>
             <h2 className="text-3xl sm:text-4xl font-heading font-semibold text-[#343A24]">
               Our Approach
@@ -187,7 +249,7 @@ export const About: React.FC<AboutProps> = ({ onOpenContactModal }) => {
           </div>
         </section>
 
-        {/* SECTION 3: Our Expertise */}
+        {/* SECTION 4: Our Expertise */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-6 order-2 lg:order-1">
             <div className="grid grid-cols-2 gap-4">
@@ -239,7 +301,7 @@ export const About: React.FC<AboutProps> = ({ onOpenContactModal }) => {
           <div className="lg:col-span-6 order-1 lg:order-2 space-y-6">
             <div className="space-y-2">
               <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#9B7E38]">
-                Section <span className="font-numeric">03</span> · Core Competencies
+                Section <span className="font-numeric">04</span> · Core Competencies
               </span>
               <h2 className="text-3xl sm:text-4xl font-heading font-semibold text-[#343A24]">
                 Our Expertise
@@ -274,11 +336,11 @@ export const About: React.FC<AboutProps> = ({ onOpenContactModal }) => {
           </div>
         </section>
 
-        {/* SECTION 4 & 5: Our Commitment & Our Work Philosophy */}
+        {/* SECTION 5 & 6: Our Commitment & Our Work Philosophy */}
         <section className="grid grid-cols-1 md:grid-cols-2 gap-8">
           <div className="p-6 sm:p-8 bg-[#F5F4EF] rounded-[2px] border border-[#292B27]/10 space-y-4">
             <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#9B7E38]">
-              Section <span className="font-numeric">04</span> · Quality Standards
+              Section <span className="font-numeric">05</span> · Quality Standards
             </span>
             <h2 className="text-2xl sm:text-3xl font-heading font-semibold text-[#343A24]">
               Our Commitment
@@ -295,7 +357,7 @@ export const About: React.FC<AboutProps> = ({ onOpenContactModal }) => {
 
           <div className="p-6 sm:p-8 bg-[#F5F4EF] rounded-[2px] border border-[#292B27]/10 space-y-4">
             <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#9B7E38]">
-              Section <span className="font-numeric">05</span> · Ethos
+              Section <span className="font-numeric">06</span> · Ethos
             </span>
             <h2 className="text-2xl sm:text-3xl font-heading font-semibold text-[#343A24]">
               Our Work Philosophy

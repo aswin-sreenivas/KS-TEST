@@ -130,18 +130,18 @@ export const Home: React.FC<HomeProps> = ({
 
         {/* Hero Content Container */}
         <div className="relative z-10 corporate-container py-28 sm:py-36 flex flex-col justify-center min-h-[90vh] sm:min-h-[92vh]">
-          <div className="max-w-4xl space-y-6">
+          <div className="max-w-4xl space-y-3 sm:space-y-4">
             {/* Main Heading */}
-            <h1 className="font-fancy-entry font-bold text-3xl sm:text-5xl lg:text-[64px] text-white tracking-[0.02em] leading-[1.15] sm:leading-[1.12] drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)]">
-              Building Trust. <br />
-              <span className="text-[#DECA8D] font-bold">
-                Creating Landmarks.
+            <h1 className="font-fancy-entry font-bold text-3xl sm:text-5xl lg:text-[64px] text-white tracking-[0.02em] leading-[1.05] sm:leading-[1.02] drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)]">
+              KS ASSOCIATES
+              <span className="block mt-0.5 font-heading font-medium text-xs sm:text-base lg:text-lg text-[#DECA8D] tracking-normal leading-tight">
+                CIVIL ENGINEERING AND SURVEY WORKS
               </span>
             </h1>
 
             {/* Supporting Text */}
-            <p className="text-base sm:text-lg text-white/90 font-normal max-w-2xl leading-relaxed">
-              Civil engineering, planned construction, and precision surveying delivered with excellence, reliability, and strong foundations.
+            <p className="text-sm sm:text-base text-white/90 font-normal max-w-xl leading-snug sm:leading-relaxed">
+              10+ years of industry experience in construction, surveying &amp; 3D design.
             </p>
 
             {/* CTA Buttons */}
@@ -415,11 +415,23 @@ export const Home: React.FC<HomeProps> = ({
                     <div className="absolute top-3 left-3 bg-[#343A24] text-white text-[11px] px-2.5 py-1 rounded-[2px] flex items-center gap-1.5 font-medium">
                       <span
                         className={`w-1.5 h-1.5 rounded-full ${
-                          project.status === 'Completed' ? 'bg-emerald-400' : 'bg-[#C6A65B]'
+                          project.status === 'Completed'
+                            ? 'bg-emerald-400'
+                            : project.status === 'Ongoing'
+                              ? 'bg-amber-400'
+                              : project.status === 'Upcoming'
+                                ? 'bg-sky-400'
+                                : 'bg-[#C6A65B]'
                         }`}
                       />
                       <span>{project.status}</span>
                     </div>
+
+                    {project.isDemoImage && (
+                      <div className="absolute top-3 right-3 bg-black/80 text-white text-[10px] px-2 py-0.5 rounded-[2px] font-medium tracking-wide border border-white/20">
+                        Demo Pic (Representative)
+                      </div>
+                    )}
                   </div>
 
                   <div className="p-6 space-y-2.5">

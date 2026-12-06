@@ -27,6 +27,8 @@ import constructionRccImg from '@/src/assets/images/ks_construction_rcc_17936215
 import surveyingSiteImg from '@/src/assets/images/ks_surveying_site_1793621570744.jpg';
 import genericCadDrawing from '@/src/assets/images/ks_cad_drawing_1793621586595.jpg';
 import commercialBcroadImg from '@/src/assets/images/ks_commercial_bcroad_1793621504852.jpg';
+import demoExteriorImg from '@/src/assets/images/ks_hero_exterior_2_1793621489483.jpg';
+import demoModernVillaImg from '@/src/assets/images/ks_hero_render_1793621473732.jpg';
 
 // Optimized WebP derivatives for card thumbnails and non-lightbox previews
 import bcroadThumbWebp from '@/src/assets/optimized/bcroad_3d_thumb.webp';
@@ -35,8 +37,9 @@ import idimuzhikkalThumbWebp from '@/src/assets/optimized/idimuzhikkal_3d_thumb.
 import royalVillaThumbWebp from '@/src/assets/optimized/royalvilla_3d_thumb.webp';
 import constructionRccWebp from '@/src/assets/optimized/ks_construction_rcc.webp';
 import surveyingSiteWebp from '@/src/assets/optimized/ks_surveying_site.webp';
-import genericCadDrawingWebp from '@/src/assets/optimized/ks_cad_drawing.webp';
 import commercialBcroadWebp from '@/src/assets/optimized/ks_commercial_bcroad.webp';
+import demoExteriorWebp from '@/src/assets/optimized/ks_hero_exterior_2.webp';
+import demoModernVillaWebp from '@/src/assets/optimized/ks_hero_render.webp';
 
 export interface CompanyInfo {
   name: string;
@@ -160,20 +163,22 @@ export const SERVICES: ServiceItem[] = [
     number: '02',
     title: 'Survey',
     shortDescription:
-      'Accurate surveying and site measurements form an essential foundation for informed planning and development.',
+      'Digital land surveying, route & road surveys, setting-out, earthwork quantity calculations, and satellite mapping for informed planning.',
     fullDescription:
-      'Every dependable architectural and structural project begins with uncompromising ground truth. Our surveying services deliver precision boundary demarcation, topographic level readings, and site measurement data essential for building permits, master planning, and conflict-free execution.',
+      'Every dependable architectural, civil, and infrastructure project begins with uncompromising ground truth. Our surveying division provides Digital Land Surveys (topographical and contour mapping), Road & Route Surveys (DPR preparation, feasibility studies, canal/pipeline alignments, and quantity estimation), Satellite & Aerial Surveys (GPS control points and MoEF clearance documentation), Setting-Out Surveys, As-Built Building Documentation, Earth Cutting & Filling Quantity Calculations, and Land Development layout design.',
     scopePoints: [
-      'Boundary Demarcation & Perimeter Measurement',
-      'Topographic & Site Contour Mapping',
-      'Baseline Benchmarking for Architectural Plans',
-      'Plot Measurement for Local Authority Approval',
-      'Structural Grid Setting-Out & Alignment Checks',
-      'Site Verification for Commercial & Residential Plots',
+      'Digital Land Survey (Topographical, Contour & Boundary)',
+      'Road & Route Survey (DPR, Feasibility, Canal & Pipeline)',
+      'Setting-Out Survey (Pile, Column, Plot & Vertical Checking)',
+      'Satellite & Aerial Survey (GPS Control & MoEF Documentation)',
+      'Earth Cutting, Filling & Quantity Calculation',
+      'As-Built Building Documentation & Bathymetric Surveys',
+      'Land Development Layout Design, Estimation & PMC',
+      'Survey Training (Total Station & DGPS Instruments)',
     ],
     image: surveyingSiteImg,
     thumbnailWebp: surveyingSiteWebp,
-    highlightText: 'Ground-Truth Site Measurement & Precision Baselines',
+    highlightText: 'Digital Land Survey, Setting-Out & Route Mapping',
   },
   {
     id: '3d-design',
@@ -213,11 +218,13 @@ export interface ProjectItem {
     | 'Residential Building'
     | 'Villa Project'
     | 'Structural Works'
+    | 'Road Survey & Works'
     | 'Architectural Visualization';
   category: 'construction' | 'survey' | '3d-design';
-  status: 'Proposed' | 'Completed' | 'Ongoing';
+  status: 'Ongoing' | 'Upcoming' | 'Completed' | 'Proposed';
   location: string;
   verified: boolean;
+  isDemoImage?: boolean;
   image: string;
   thumbnailWebp?: string;
   cadDrawing?: string;
@@ -240,11 +247,11 @@ export interface ProjectItem {
 export const PROJECTS: ProjectItem[] = [
   {
     id: 'bc-road-building',
-    title: 'BC Road Commercial Building (Illikkal Building)',
+    title: 'Illikkal Buildings at Beypore',
     projectType: 'Commercial Building',
     category: '3d-design',
-    status: 'Proposed',
-    location: 'BC Road Junction, Feroke, Kerala',
+    status: 'Ongoing',
+    location: 'BC Road Junction, Beypore – Feroke, Kerala',
     verified: true,
     image: bcroadRender,
     thumbnailWebp: bcroadThumbWebp,
@@ -289,7 +296,7 @@ export const PROJECTS: ProjectItem[] = [
       'Official 3D Architectural Exterior Visualization',
     ],
     description:
-      'A multi-level contemporary commercial structure designed for high visibility at BC Road Junction, Feroke. The actual 3D visualization displays the "Illikkal Building" with expansive street-level boutique display glass, decorative terracotta jaali screen accents, an open upper balcony with glass railings, and paved vehicle parking.',
+      'Ongoing multi-level contemporary commercial development (Illikkal Buildings) near Beypore and BC Road Junction, Feroke. Features expansive street-level boutique display glass, terracotta jaali accents, upper balcony with glass railings, and paved vehicle parking.',
   },
   {
     id: 'chungam-flat-feroke',
@@ -389,7 +396,7 @@ export const PROJECTS: ProjectItem[] = [
     title: 'Royal Villa at Feroke',
     projectType: 'Villa Project',
     category: '3d-design',
-    status: 'Proposed',
+    status: 'Ongoing',
     location: 'Feroke, Calicut, Kerala',
     verified: true,
     image: royalVillaRender,
@@ -428,59 +435,130 @@ export const PROJECTS: ProjectItem[] = [
       '3D Architectural Exterior Visualization',
     ],
     description:
-      'A prestigious contemporary villa proposal at Feroke, Calicut. The actual 3D render displays the prominent "Royal Villa" entrance pillar, rich tropical cantilevered timber soffits, lush vertical hanging planters along the upper balcony, and a soaring double-height glass stair volume.',
-  },
-  {
-    id: 'govt-iti-tuneri',
-    title: 'Govt. ITI Building SC Development, Tuneri',
-    projectType: 'Structural Works',
-    category: 'construction',
-    status: 'Completed',
-    location: 'Tuneri, Kozhikode, Kerala',
-    verified: true,
-    image: constructionRccImg,
-    thumbnailWebp: constructionRccWebp,
-    drawings: [
-      {
-        label: 'RCC Structural Execution',
-        type: 'render',
-        image: constructionRccImg,
-        caption: 'Reinforced cement concrete foundations, columns, beams, and slabs executed under subcontract',
-      },
-    ],
-    availableMaterials: [
-      'RCC Foundations & Substructure Works',
-      'Structural Columns & Load-Bearing Frame',
-      'Floor & Roof Beams Execution',
-      'Suspended Structural RCC Slabs',
-    ],
-    subcontractDetails: {
-      certifyingAuthority: 'Selmec Engineering Construction',
-      certificationDate: '30 April 2026',
-      mainContractorNotes:
-        'Subcontract structural works executed in accordance with approved engineering drawings, technical specifications, and scheduled coordination.',
-    },
-    description:
-      'Completed structural civil subcontract works for the Construction of Govt. ITI Building for SC Development at Tuneri, Kerala. Scope included reinforced cement concrete (RCC) foundations, columns, beams, and slabs certified by Selmec Engineering Construction on 30 April 2026.',
+      'Ongoing contemporary villa project at Feroke, Calicut. The architectural render showcases the Royal Villa entrance pillar, cantilevered timber soffits, vertical planters along the upper balcony, and a double-height glass stair volume.',
   },
   {
     id: 'ponnani-residential-archival',
     title: 'Residential Project at Ponnani',
     projectType: 'Residential Building',
     category: '3d-design',
-    status: 'Proposed',
+    status: 'Ongoing',
     location: 'Ponnani, Malappuram District, Kerala',
     verified: true,
-    image: genericCadDrawing,
-    thumbnailWebp: genericCadDrawingWebp,
-    hasBlueprintPlaceholder: true,
+    isDemoImage: true,
+    image: demoModernVillaImg,
+    thumbnailWebp: demoModernVillaWebp,
+    cadDrawing: genericCadDrawing,
+    drawings: [
+      {
+        label: 'Demo Image (Representative Visual)',
+        type: 'render',
+        image: demoModernVillaImg,
+        caption: 'Demo Pic: Representative architectural exterior image for the ongoing Ponnani residential project',
+      },
+      {
+        label: 'Representative CAD Drafting Preview',
+        type: 'floorplan',
+        image: genericCadDrawing,
+        caption: 'Demo Pic: Sample architectural floor layout study (actual project plans available via our office)',
+      },
+    ],
     availableMaterials: [
-      'Ground Floor Plan (Available on Request)',
-      'First Floor Plan (Available on Request)',
-      'Room Layouts & Dimensions (Available on Request)',
+      'Ground Floor & First Floor Layouts',
+      'Room Layouts & Structural Dimensions',
+      'Representative Demo Visual Shown',
     ],
     description:
-      'Architectural planning and dimensional layout for a residential building at Ponnani. Detailed ground and upper floor layouts with room dimensions have been prepared and can be shared upon direct request through our office.',
+      'Ongoing residential building project at Ponnani, Malappuram District. Note: The preview visual shown is a demo image for representation; detailed project drawings are available through our office.',
+  },
+  {
+    id: 'kottakkal-residential',
+    title: 'Residential Project at Kottakkal',
+    projectType: 'Residential Building',
+    category: 'construction',
+    status: 'Ongoing',
+    location: 'Kottakkal, Malappuram District, Kerala',
+    verified: true,
+    isDemoImage: true,
+    image: demoExteriorImg,
+    thumbnailWebp: demoExteriorWebp,
+    drawings: [
+      {
+        label: 'Demo Image (Representative Visual)',
+        type: 'render',
+        image: demoExteriorImg,
+        caption: 'Demo Pic: Representative architectural exterior image shown while site photography is in progress',
+      },
+    ],
+    availableMaterials: [
+      'Residential Site Layout & Survey Coordination',
+      'Structural & Execution Supervision',
+      'Site Progress Documentation (Demo Image Shown)',
+    ],
+    description:
+      'Ongoing residential construction project at Kottakkal, Malappuram District. Note: The preview image shown is a demo image for visual representation while on-site photography is in progress.',
+  },
+  {
+    id: 'hyderabad-road-survey',
+    title: 'Hyderabad 350 km Road Survey and Works',
+    projectType: 'Road Survey & Works',
+    category: 'survey',
+    status: 'Upcoming',
+    location: 'Hyderabad, Telangana',
+    verified: true,
+    isDemoImage: true,
+    image: surveyingSiteImg,
+    thumbnailWebp: surveyingSiteWebp,
+    totalArea: '350 km Corridor',
+    drawings: [
+      {
+        label: 'Demo Image (Representative Visual)',
+        type: 'render',
+        image: surveyingSiteImg,
+        caption: 'Demo Pic: Representative field surveying image for the upcoming 350 km Hyderabad road survey & works',
+      },
+    ],
+    availableMaterials: [
+      '350 km Road Route & Topographical Survey Scope',
+      'Alignment & Corridor Feasibility Documentation',
+      'Road Quantity Estimation & Setting-Out Works',
+    ],
+    description:
+      'Upcoming large-scale 350 km road survey and civil corridor works in Hyderabad. Note: The visual shown is a demo image representing field surveying operations prior to mobilization.',
+  },
+  {
+    id: 'govt-iti-tuneri',
+    title: 'EPC Contractor – Selmec (Govt. ITI Building, Tuneri)',
+    projectType: 'Structural Works',
+    category: 'construction',
+    status: 'Completed',
+    location: 'Tuneri, Kozhikode, Kerala',
+    verified: true,
+    isDemoImage: true,
+    image: constructionRccImg,
+    thumbnailWebp: constructionRccWebp,
+    drawings: [
+      {
+        label: 'Demo Image (Representative Visual)',
+        type: 'render',
+        image: constructionRccImg,
+        caption: 'Demo Pic: Representative RCC structural work visual for completed EPC Contractor Selmec subcontract works',
+      },
+    ],
+    availableMaterials: [
+      'EPC Contractor: Selmec Engineering Construction',
+      'RCC Foundations & Substructure Works',
+      'Structural Columns & Load-Bearing Frame',
+      'Floor & Roof Beams & Suspended RCC Slabs',
+    ],
+    subcontractDetails: {
+      certifyingAuthority: 'Selmec Engineering Construction (EPC Contractor)',
+      certificationDate: '30 April 2026',
+      mainContractorNotes:
+        'Completed subcontract structural works under EPC Contractor Selmec Engineering Construction in accordance with approved engineering drawings, technical specifications, and scheduled coordination.',
+    },
+    description:
+      'Completed structural civil works executed under EPC Contractor Selmec Engineering Construction for the Govt. ITI Building for SC Development at Tuneri, Kerala (RCC foundations, columns, beams, and slabs certified 30 April 2026). Note: Image shown is a representative demo picture.',
   },
 ];
 

@@ -209,21 +209,21 @@ export const Services: React.FC<ServicesProps> = ({
               </p>
 
               <p className="text-sm text-[#4A4D46] leading-relaxed">
-                Before architects place a room or structural engineers calculate column footings, the physical reality of the site must be established without ambiguity. Our surveying operations verify perimeter boundaries, natural gradients, access road alignments, and setback limits across Feroke, Kozhikode, and surrounding regions.
+                Before architects place a room or civil engineers begin site work, the physical terrain and boundaries must be established without ambiguity. Using Total Station, DGPS, aerial, and satellite workflows, our surveying operations cover topographical and contour mapping, road and route surveys, pile and column setting-out, earthwork quantity calculation, as-built documentation, and land development layouts across Kerala.
               </p>
 
               <div className="space-y-2 pt-1">
                 <span className="text-xs font-semibold uppercase tracking-wider text-[#343A24] block">
-                  Field Survey Scope:
+                  Core Survey Disciplines:
                 </span>
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-[#292B27]">
                   {[
-                    'Plot Boundary & Perimeter Demarcation',
-                    'Topographic Site & Contour Measurements',
-                    'Building Approval Site Plan Verification',
-                    'Access Road Alignment & Setback Mapping',
-                    'Structural Baseline Coordinate Transfer',
-                    'Pre-Construction Plot Validation',
+                    'Digital Land Survey (Topographical & Contour)',
+                    'Road & Route Survey (DPR, Feasibility & Pipeline)',
+                    'Satellite & Aerial Survey (GPS & MoEF Docs)',
+                    'Setting Out (Pile, Column, Plot & Vertical)',
+                    'Earth Cutting, Filling & Quantity Calculation',
+                    'As-Built Building Documentation & PMC Layout',
                   ].map((item, idx) => (
                     <li key={idx} className="flex items-center gap-2 p-2.5 bg-[#F5F4EF] rounded-[2px] border border-[#292B27]/8">
                       <CheckCircle2 className="w-3.5 h-3.5 text-[#C6A65B] shrink-0" />
@@ -251,6 +251,79 @@ export const Services: React.FC<ServicesProps> = ({
                     Call: <strong className="font-numeric">{COMPANY_INFO.displayPhone}</strong>
                   </span>
                 </a>
+              </div>
+            </div>
+          </div>
+
+          {/* Comprehensive Surveying, Mapping & Land Development Scope Grid */}
+          <div className="p-6 sm:p-8 bg-white rounded-[2px] border border-[#292B27]/10 space-y-5">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#343A24] block">
+              Surveying, Mapping &amp; Land Development Capabilities:
+            </span>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 text-xs text-[#4A4D46]">
+              <div className="p-4 bg-[#F5F4EF] rounded-[2px] border border-[#292B27]/8 space-y-1.5">
+                <strong className="text-[#343A24] block text-sm font-heading">
+                  Digital Land Survey
+                </strong>
+                <ul className="space-y-1 leading-relaxed">
+                  <li>• Topographical Survey &amp; Contour Mapping</li>
+                  <li>• Plot Boundary &amp; Perimeter Surveys</li>
+                  <li>• GPS-Based Precision Surveying</li>
+                </ul>
+              </div>
+
+              <div className="p-4 bg-[#F5F4EF] rounded-[2px] border border-[#292B27]/8 space-y-1.5">
+                <strong className="text-[#343A24] block text-sm font-heading">
+                  Road &amp; Route Surveys
+                </strong>
+                <ul className="space-y-1 leading-relaxed">
+                  <li>• Highway / Road Surveys &amp; Quantity Estimation</li>
+                  <li>• DPR Preparation &amp; Project Feasibility Studies</li>
+                  <li>• Canal &amp; Pipeline Route Surveys</li>
+                </ul>
+              </div>
+
+              <div className="p-4 bg-[#F5F4EF] rounded-[2px] border border-[#292B27]/8 space-y-1.5">
+                <strong className="text-[#343A24] block text-sm font-heading">
+                  Satellite &amp; Aerial Surveys
+                </strong>
+                <ul className="space-y-1 leading-relaxed">
+                  <li>• Aerial Survey &amp; GPS Control Point Marking</li>
+                  <li>• Locating Site on Google Maps</li>
+                  <li>• MoEF Clearance Documentation (Quarry &amp; Site)</li>
+                </ul>
+              </div>
+
+              <div className="p-4 bg-[#F5F4EF] rounded-[2px] border border-[#292B27]/8 space-y-1.5">
+                <strong className="text-[#343A24] block text-sm font-heading">
+                  Setting Out &amp; Documentation
+                </strong>
+                <ul className="space-y-1 leading-relaxed">
+                  <li>• Pile Point, Column Points &amp; Plot Points Marking</li>
+                  <li>• Vertical Checking &amp; Vertical Points Setting Out</li>
+                  <li>• As-Built Building Documentation</li>
+                </ul>
+              </div>
+
+              <div className="p-4 bg-[#F5F4EF] rounded-[2px] border border-[#292B27]/8 space-y-1.5">
+                <strong className="text-[#343A24] block text-sm font-heading">
+                  Earthwork &amp; Specialized Surveys
+                </strong>
+                <ul className="space-y-1 leading-relaxed">
+                  <li>• Earth Cutting, Filling &amp; Quantity Calculation</li>
+                  <li>• Underwater Bathymetric Surveys</li>
+                </ul>
+              </div>
+
+              <div className="p-4 bg-[#F5F4EF] rounded-[2px] border border-[#292B27]/8 space-y-1.5">
+                <strong className="text-[#343A24] block text-sm font-heading">
+                  Land Development, PMC &amp; Training
+                </strong>
+                <ul className="space-y-1 leading-relaxed">
+                  <li>• Plot Layout Designing &amp; Estimation</li>
+                  <li>• Site Supervision &amp; Development Coordination</li>
+                  <li>• Total Station &amp; DGPS Survey Training</li>
+                </ul>
               </div>
             </div>
           </div>

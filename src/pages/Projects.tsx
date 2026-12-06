@@ -21,14 +21,15 @@ interface ProjectsProps {
   onNavigate?: (page: PageRoute, hashSection?: string) => void;
 }
 
-type CategoryFilter = 'all' | 'commercial' | 'residential' | 'construction' | 'render';
-type StatusFilter = 'all' | 'Proposed' | 'Completed';
+type CategoryFilter = 'all' | 'commercial' | 'residential' | 'construction' | 'survey' | 'render';
+type StatusFilter = 'all' | 'Ongoing' | 'Upcoming' | 'Completed' | 'Proposed';
 
 const CATEGORY_TABS: ReadonlyArray<{ id: CategoryFilter; label: string }> = [
   { id: 'all', label: 'All Projects' },
   { id: 'commercial', label: 'Commercial' },
   { id: 'residential', label: 'Residential & Villas' },
-  { id: 'construction', label: 'Civil Subcontracts' },
+  { id: 'construction', label: 'EPC & Construction' },
+  { id: 'survey', label: 'Road & Site Surveys' },
   { id: 'render', label: '3D Render Studies' },
 ];
 
@@ -52,6 +53,8 @@ export const Projects: React.FC<ProjectsProps> = ({
           proj.projectType === 'Villa Project';
       } else if (activeFilter === 'construction') {
         matchesCategory = proj.category === 'construction';
+      } else if (activeFilter === 'survey') {
+        matchesCategory = proj.category === 'survey';
       } else if (activeFilter === 'render') {
         matchesCategory = proj.category === '3d-design' && !proj.hasBlueprintPlaceholder;
       }
@@ -116,42 +119,27 @@ export const Projects: React.FC<ProjectsProps> = ({
               aria-label="Filter projects by status"
               className="flex items-center gap-1 bg-[#ECEAE2] p-1 rounded-[3px] border border-[#292B27]/8 overflow-x-auto"
             >
-              <button
-                type="button"
-                aria-pressed={statusFilter === 'all'}
-                onClick={() => setStatusFilter('all')}
-                className={`shrink-0 min-h-[44px] px-3 py-2 rounded-[2px] transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#343A24] ${
-                  statusFilter === 'all'
-                    ? 'bg-white text-[#292B27] font-semibold shadow-xs'
-                    : 'text-[#595B53] hover:text-[#292B27]'
-                }`}
-              >
-                All (<span className="font-numeric font-bold">{PROJECTS.length}</span>)
-              </button>
-              <button
-                type="button"
-                aria-pressed={statusFilter === 'Proposed'}
-                onClick={() => setStatusFilter('Proposed')}
-                className={`shrink-0 min-h-[44px] px-3 py-2 rounded-[2px] transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#343A24] ${
-                  statusFilter === 'Proposed'
-                    ? 'bg-white text-[#292B27] font-semibold shadow-xs'
-                    : 'text-[#595B53] hover:text-[#292B27]'
-                }`}
-              >
-                Proposed
-              </button>
-              <button
-                type="button"
-                aria-pressed={statusFilter === 'Completed'}
-                onClick={() => setStatusFilter('Completed')}
-                className={`shrink-0 min-h-[44px] px-3 py-2 rounded-[2px] transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#343A24] ${
-                  statusFilter === 'Completed'
-                    ? 'bg-white text-[#292B27] font-semibold shadow-xs'
-                    : 'text-[#595B53] hover:text-[#292B27]'
-                }`}
-              >
-                Completed
-              </button>
+              {(['all', 'Ongoing', 'Upcoming', 'Completed', 'Proposed'] as const).map((status) => (
+                <button
+                  key={status}
+                  type="button"
+                  aria-pressed={statusFilter === status}
+                  onClick={() => setStatusFilter(status)}
+                  className={`shrink-0 min-h-[44px] px-3 py-2 rounded-[2px] transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#343A24] ${
+                    statusFilter === status
+                      ? 'bg-white text-[#292B27] font-semibold shadow-xs'
+                      : 'text-[#595B53] hover:text-[#292B27]'
+                  }`}
+                >
+                  {status === 'all' ? (
+                    <>
+                      All (<span className="font-numeric font-bold">{PROJECTS.length}</span>)
+                    </>
+                  ) : (
+                    status
+                  )}
+                </button>
+              ))}
             </div>
           </div>
         </div>
@@ -248,16 +236,28 @@ export const Projects: React.FC<ProjectsProps> = ({
                       <div className="absolute top-3 left-3 bg-[#343A24] text-white text-[11px] px-2 py-0.5 rounded-[2px] flex items-center gap-1.5 font-medium">
                         <span
                           className={`w-1.5 h-1.5 rounded-full ${
-                            project.status === 'Completed' ? 'bg-emerald-400' : 'bg-[#C6A65B]'
+                            project.status === 'Completed'
+                              ? 'bg-emerald-400'
+                              : project.status === 'Ongoing'
+                                ? 'bg-amber-400'
+                                : project.status === 'Upcoming'
+                                  ? 'bg-sky-400'
+                                  : 'bg-[#C6A65B]'
                           }`}
                         />
                         <span>{project.status}</span>
                       </div>
 
+                      {project.isDemoImage && (
+                        <div className="absolute top-3 right-3 bg-black/80 text-white text-[10px] px-2 py-0.5 rounded-[2px] font-medium tracking-wide border border-white/20">
+                          Demo Pic (Representative)
+                        </div>
+                      )}
+
                       <div className="absolute inset-0 bg-black/35 opacity-0 group-hover:opacity-100 transition-opacity duration-150 flex items-center justify-center">
                         <span className="px-3.5 py-1.5 bg-[#343A24] text-[#C6A65B] rounded-[2px] text-xs font-semibold uppercase tracking-wider flex items-center gap-2 border border-[#C6A65B]/40">
                           <Eye className="w-3.5 h-3.5" />
-                          <span>Inspect Drawings</span>
+                          <span>Inspect Details</span>
                         </span>
                       </div>
                     </div>
@@ -298,7 +298,11 @@ export const Projects: React.FC<ProjectsProps> = ({
                     </span>
                   ) : (
                     <span className="text-[11px] text-[#595B53]">
-                      {project.category === 'construction' ? 'RCC Subcontract Work' : 'Architectural Study'}
+                      {project.category === 'construction'
+                        ? 'EPC / Structural Subcontract'
+                        : project.category === 'survey'
+                          ? 'Road Survey & Works'
+                          : 'Architectural Study'}
                     </span>
                   )}
 
