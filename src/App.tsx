@@ -257,7 +257,8 @@ export default function App() {
               return (
                 <PreloadedAbout
                   onNavigate={handleNavigate}
-                  onOpenContactModal={() => handleOpenContactModal()}
+                  onOpenContactModal={handleOpenContactModal}
+                  onOpenProjectModal={setSelectedProject}
                 />
               );
             }
@@ -297,7 +298,8 @@ export default function App() {
                 {currentPage === 'about' && (
                   <About
                     onNavigate={handleNavigate}
-                    onOpenContactModal={() => handleOpenContactModal()}
+                    onOpenContactModal={handleOpenContactModal}
+                    onOpenProjectModal={setSelectedProject}
                   />
                 )}
                 {currentPage === 'services' && (

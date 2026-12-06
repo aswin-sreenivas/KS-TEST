@@ -11,7 +11,8 @@ import { ServiceCategory } from '../types/app';
 
 export interface AboutModuleProps {
   onNavigate: (page: PageRoute, hashSection?: string) => void;
-  onOpenContactModal: () => void;
+  onOpenContactModal: (service?: ServiceCategory) => void;
+  onOpenProjectModal?: (project: ProjectItem) => void;
 }
 
 export interface ServicesModuleProps {

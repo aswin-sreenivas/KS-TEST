@@ -22,6 +22,7 @@ import {
   ImageOff,
   ArrowRight,
   Compass,
+  UserCheck,
 } from 'lucide-react';
 
 interface ProjectLightboxProps {
@@ -352,7 +353,7 @@ export const ProjectLightbox: React.FC<ProjectLightboxProps> = ({
 
               {/* Subcontract details if present */}
               {project.subcontractDetails && (
-                <div className="p-4 bg-white rounded-[2px] border-l-2 border-[#C6A65B] space-y-1.5 border border-[#292B27]/8">
+                <div className="p-4 bg-white rounded-[2px] border border-[#C6A65B]/40 space-y-1.5">
                   <div className="flex items-center gap-2 text-xs font-semibold text-[#343A24]">
                     <CheckCircle className="w-4 h-4 text-[#C6A65B]" />
                     <span>Documented Subcontract Certification</span>
@@ -374,6 +375,26 @@ export const ProjectLightbox: React.FC<ProjectLightboxProps> = ({
 
             {/* Sidebar Metadata */}
             <div className="lg:col-span-4 space-y-4 bg-white p-5 rounded-[2px] border border-[#292B27]/10 text-xs">
+              {/* Client Attribution Block */}
+              <div>
+                <h4 className="font-semibold text-[#343A24] uppercase tracking-wider text-[11px] mb-2 pb-1 border-b border-[#292B27]/10 font-heading flex items-center gap-1.5">
+                  <UserCheck className="w-3.5 h-3.5 text-[#C6A65B]" />
+                  <span>Client Details</span>
+                </h4>
+                <div className="space-y-1.5 text-xs">
+                  <div className="font-semibold text-[#292B27]">{project.client.name}</div>
+                  {project.client.contactPerson && (
+                    <div className="text-[#4A4D46]">{project.client.contactPerson}</div>
+                  )}
+                  <div className="text-[11px] text-[#9B7E38] font-medium">
+                    {project.client.sector}
+                  </div>
+                  <p className="text-[11px] text-[#595B53] leading-relaxed pt-0.5">
+                    {project.client.engagementScope}
+                  </p>
+                </div>
+              </div>
+
               {project.areaDetails && project.areaDetails.length > 0 && (
                 <div>
                   <h4 className="font-semibold text-[#343A24] uppercase tracking-wider text-[11px] mb-2 pb-1 border-b border-[#292B27]/10 font-heading">

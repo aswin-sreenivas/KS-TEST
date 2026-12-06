@@ -7,6 +7,7 @@
 import React, { useState, useEffect } from 'react';
 import { COMPANY_INFO, SERVICES, PROJECTS, ProjectItem, ServiceItem } from '../data/company';
 import { PageRoute, ServiceCategory } from '../types/app';
+import { CertificatesAwardsSection } from '../components/CertificatesAwardsSection';
 import heroImg1 from '@/src/assets/images/ks_hero_render_1793621473732.jpg';
 import heroImg2 from '@/src/assets/images/ks_hero_exterior_2_1793621489483.jpg';
 import introVillaImg from '@/src/assets/images/ks_royal_villa_1793621531673.jpg';
@@ -20,6 +21,7 @@ import {
   Box,
   MapPin,
   ArrowUpRight,
+  UserCheck,
 } from 'lucide-react';
 
 interface HomeProps {
@@ -450,6 +452,11 @@ export const Home: React.FC<HomeProps> = ({
                       {project.title}
                     </h3>
 
+                    <div className="flex items-center gap-1.5 text-xs text-[#343A24] font-medium">
+                      <UserCheck className="w-3.5 h-3.5 text-[#9B7E38] shrink-0" />
+                      <span>Client: {project.client.name}</span>
+                    </div>
+
                     <p className="text-xs sm:text-sm text-[#4A4D46] line-clamp-2 leading-relaxed">
                       {project.description}
                     </p>
@@ -506,6 +513,12 @@ export const Home: React.FC<HomeProps> = ({
           </div>
         </div>
       </section>
+
+      {/* ===================== CERTIFICATES & AWARDS ===================== */}
+      <CertificatesAwardsSection
+        onOpenContactModal={onOpenContactModal}
+        bgClass="bg-[#F5F4EF]"
+      />
 
       {/* ===================== CALL TO ACTION ===================== */}
       <section className="py-20 sm:py-24 bg-[#343A24] text-white">

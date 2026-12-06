@@ -13,6 +13,7 @@ import {
   ShieldCheck,
   Eye,
   Compass,
+  UserCheck,
 } from 'lucide-react';
 
 interface ProjectsProps {
@@ -279,6 +280,13 @@ export const Projects: React.FC<ProjectsProps> = ({
                     <h2 className="text-xl font-heading font-semibold text-[#343A24] group-hover:text-[#9B7E38] transition-colors duration-150 leading-snug">
                       {project.title}
                     </h2>
+
+                    <div className="flex flex-wrap items-center gap-1.5 text-xs text-[#343A24] font-medium">
+                      <UserCheck className="w-3.5 h-3.5 text-[#9B7E38] shrink-0" />
+                      <span>{project.client.name}</span>
+                      <span aria-hidden="true" className="text-[#595B53]">·</span>
+                      <span className="text-[#595B53] font-normal">{project.client.sector}</span>
+                    </div>
 
                     <p className="text-xs sm:text-sm text-[#4A4D46] line-clamp-3 leading-relaxed">
                       {project.description}

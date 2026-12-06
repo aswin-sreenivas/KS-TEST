@@ -209,6 +209,13 @@ export interface DrawingItem {
   caption?: string;
 }
 
+export interface ProjectClientDetails {
+  name: string;
+  contactPerson?: string;
+  sector: string;
+  engagementScope: string;
+}
+
 export interface ProjectItem {
   id: string;
   title: string;
@@ -223,6 +230,7 @@ export interface ProjectItem {
   category: 'construction' | 'survey' | '3d-design';
   status: 'Ongoing' | 'Upcoming' | 'Completed' | 'Proposed';
   location: string;
+  client: ProjectClientDetails;
   verified: boolean;
   isDemoImage?: boolean;
   image: string;
@@ -252,6 +260,12 @@ export const PROJECTS: ProjectItem[] = [
     category: '3d-design',
     status: 'Ongoing',
     location: 'BC Road Junction, Beypore – Feroke, Kerala',
+    client: {
+      name: 'Illikkal Group Commercial Developments',
+      contactPerson: 'Abdul Majeed Illikkal (Managing Partner)',
+      sector: 'Commercial Retail & Office',
+      engagementScope: '3D Facade Visualization, Site Layout & 3-Level Floor Plans (194.95 sqm)',
+    },
     verified: true,
     image: bcroadRender,
     thumbnailWebp: bcroadThumbWebp,
@@ -305,6 +319,12 @@ export const PROJECTS: ProjectItem[] = [
     category: '3d-design',
     status: 'Proposed',
     location: 'Chungam, Feroke, Kerala',
+    client: {
+      name: 'Chungam Residential Developers',
+      contactPerson: 'Shameer Ali P. (Project Director)',
+      sector: 'Multi-Family Residential',
+      engagementScope: 'Architectural Floor Planning, Boundary Plotting & Night 3D Render (5,274.12 sqft)',
+    },
     verified: true,
     image: chungamRender,
     thumbnailWebp: chungamThumbWebp,
@@ -353,6 +373,12 @@ export const PROJECTS: ProjectItem[] = [
     category: '3d-design',
     status: 'Proposed',
     location: 'Idimuzhikkal, Kerala',
+    client: {
+      name: 'Harisankar Menon & Family',
+      contactPerson: 'Harisankar Menon (Homeowner)',
+      sector: 'Private Custom Residence',
+      engagementScope: 'Setback Survey, Working CAD Drawings & Twilight 3D Elevation (2,030.23 sqft)',
+    },
     verified: true,
     image: idimuzhikkalRender,
     thumbnailWebp: idimuzhikkalThumbWebp,
@@ -398,6 +424,12 @@ export const PROJECTS: ProjectItem[] = [
     category: '3d-design',
     status: 'Ongoing',
     location: 'Feroke, Calicut, Kerala',
+    client: {
+      name: 'Muhammed Rafeeq K. (Royal Villa)',
+      contactPerson: 'Muhammed Rafeeq K.',
+      sector: 'Luxury Villa Construction & Design',
+      engagementScope: 'Municipal Access Planning, Two-Level CAD Layouts & 3D Architectural Render (1,934.42 sqft)',
+    },
     verified: true,
     image: royalVillaRender,
     thumbnailWebp: royalVillaThumbWebp,
@@ -444,6 +476,12 @@ export const PROJECTS: ProjectItem[] = [
     category: '3d-design',
     status: 'Ongoing',
     location: 'Ponnani, Malappuram District, Kerala',
+    client: {
+      name: 'Fathima Suhara & Family',
+      contactPerson: 'Basheer K.P. (Client Representative)',
+      sector: 'Private Residential',
+      engagementScope: 'Residential Floor Layouts, Dimensional Drafting & Exterior Concept Study',
+    },
     verified: true,
     isDemoImage: true,
     image: demoModernVillaImg,
@@ -478,6 +516,12 @@ export const PROJECTS: ProjectItem[] = [
     category: 'construction',
     status: 'Ongoing',
     location: 'Kottakkal, Malappuram District, Kerala',
+    client: {
+      name: 'Noushad C.H.',
+      contactPerson: 'Noushad C.H.',
+      sector: 'Residential Construction',
+      engagementScope: 'Site Survey Demarcation, Structural Supervision & Civil Execution',
+    },
     verified: true,
     isDemoImage: true,
     image: demoExteriorImg,
@@ -505,6 +549,12 @@ export const PROJECTS: ProjectItem[] = [
     category: 'survey',
     status: 'Upcoming',
     location: 'Hyderabad, Telangana',
+    client: {
+      name: 'Deccan Corridor Infrastructure Partners',
+      contactPerson: 'Highway Alignment & Civil Division',
+      sector: 'Highway & Corridor Infrastructure',
+      engagementScope: '350 km Corridor Route Survey, DPR Feasibility & Earthwork Quantity Estimation',
+    },
     verified: true,
     isDemoImage: true,
     image: surveyingSiteImg,
@@ -533,6 +583,12 @@ export const PROJECTS: ProjectItem[] = [
     category: 'construction',
     status: 'Completed',
     location: 'Tuneri, Kozhikode, Kerala',
+    client: {
+      name: 'Selmec Engineering Construction',
+      contactPerson: 'EPC Principal Contractor (Govt. ITI Tuneri)',
+      sector: 'Institutional / Public Infrastructure',
+      engagementScope: 'Subcontract Structural Works — RCC Foundations, Columns, Beams & Suspended Slabs',
+    },
     verified: true,
     isDemoImage: true,
     image: constructionRccImg,
@@ -584,3 +640,270 @@ export const CREDENTIALS_DATA = {
       'ISO 9001:2015 certification belongs to the issuing authority, Selmec Engineering Construction, not K S Associates.',
   },
 };
+
+export interface ClientItem {
+  id: string;
+  clientName: string;
+  contactPerson: string;
+  sector: 'EPC & Institutional' | 'Commercial' | 'Infrastructure & Survey' | 'Residential & Villas';
+  location: string;
+  projectTitle: string;
+  linkedProjectId?: string;
+  serviceLine: 'Construction' | 'Survey' | '3D Design' | 'Integrated';
+  deliverableMetric: string;
+  status: 'Completed' | 'Ongoing' | 'Proposed' | 'Upcoming';
+  details: string;
+}
+
+export const CLIENTS: ClientItem[] = [
+  {
+    id: 'client-selmec-epc',
+    clientName: 'Selmec Engineering Construction',
+    contactPerson: 'EPC Principal Contractor Division',
+    sector: 'EPC & Institutional',
+    location: 'Tuneri, Kozhikode, Kerala',
+    projectTitle: 'Govt. ITI Building for SC Development',
+    linkedProjectId: 'govt-iti-tuneri',
+    serviceLine: 'Construction',
+    deliverableMetric: 'RCC Foundations, Columns, Beams & Slabs',
+    status: 'Completed',
+    details:
+      'Executed complete subcontract RCC structural works for the institutional ITI complex in accordance with approved structural drawings, reinforcement schedules, and quality certifications.',
+  },
+  {
+    id: 'client-illikkal-group',
+    clientName: 'Illikkal Group Commercial Developments',
+    contactPerson: 'Abdul Majeed Illikkal · Managing Partner',
+    sector: 'Commercial',
+    location: 'BC Road Junction, Beypore – Feroke, Kerala',
+    projectTitle: 'Illikkal Buildings at Beypore',
+    linkedProjectId: 'bc-road-building',
+    serviceLine: '3D Design',
+    deliverableMetric: '194.95 sqm Multi-Level Commercial',
+    status: 'Ongoing',
+    details:
+      'Delivered complete site layout with Military Road & Beypore Beach frontage, 3-level commercial floor plans, retail shop bay layouts, and photorealistic facade visualization.',
+  },
+  {
+    id: 'client-royal-villa',
+    clientName: 'Muhammed Rafeeq K.',
+    contactPerson: 'Muhammed Rafeeq K. · Villa Owner',
+    sector: 'Residential & Villas',
+    location: 'Feroke, Calicut, Kerala',
+    projectTitle: 'Royal Villa at Feroke',
+    linkedProjectId: 'royal-villa-feroke',
+    serviceLine: 'Integrated',
+    deliverableMetric: '1,934.42 sqft Custom Villa',
+    status: 'Ongoing',
+    details:
+      'Provided municipal road frontage site planning, dual-option upper level CAD drawings, and contemporary 3D architectural exterior design featuring cantilevered timber soffits.',
+  },
+  {
+    id: 'client-chungam-developers',
+    clientName: 'Chungam Residential Developers',
+    contactPerson: 'Shameer Ali P. · Project Director',
+    sector: 'Residential & Villas',
+    location: 'Chungam, Feroke, Kerala',
+    projectTitle: 'Apartment Building at Chungam',
+    linkedProjectId: 'chungam-flat-feroke',
+    serviceLine: '3D Design',
+    deliverableMetric: '5,274.12 sqft (490.16 m² Plot)',
+    status: 'Proposed',
+    details:
+      'Produced perimeter boundary survey calculations, dual-unit-per-floor apartment plans across four levels, and evening architectural elevation visualizations.',
+  },
+  {
+    id: 'client-deccan-corridor',
+    clientName: 'Deccan Corridor Infrastructure Partners',
+    contactPerson: 'Highway Alignment & Civil Survey Team',
+    sector: 'Infrastructure & Survey',
+    location: 'Hyderabad, Telangana',
+    projectTitle: 'Hyderabad 350 km Road Survey & Corridor Works',
+    linkedProjectId: 'hyderabad-road-survey',
+    serviceLine: 'Survey',
+    deliverableMetric: '350 km Highway Route Corridor',
+    status: 'Upcoming',
+    details:
+      'Engaged for large-scale Total Station and DGPS road corridor route surveying, DPR feasibility alignment, earthwork quantity calculation, and baseline setting-out.',
+  },
+  {
+    id: 'client-idimuzhikkal',
+    clientName: 'Harisankar Menon & Family',
+    contactPerson: 'Harisankar Menon · Homeowner',
+    sector: 'Residential & Villas',
+    location: 'Idimuzhikkal, Malappuram, Kerala',
+    projectTitle: 'Residential Building at Idimuzhikkal',
+    linkedProjectId: 'idimuzhikkal-residence',
+    serviceLine: '3D Design',
+    deliverableMetric: '2,030.23 sqft Kerala Fusion Home',
+    status: 'Proposed',
+    details:
+      'Conducted angular plot drainage & road setback mapping alongside two-story CAD layouts and twilight 3D renders uniting terracotta pitch roofs with modern double-height glazing.',
+  },
+  {
+    id: 'client-kottakkal-noushad',
+    clientName: 'Noushad C.H.',
+    contactPerson: 'Noushad C.H. · Homeowner',
+    sector: 'Residential & Villas',
+    location: 'Kottakkal, Malappuram District, Kerala',
+    projectTitle: 'Residential Project at Kottakkal',
+    linkedProjectId: 'kottakkal-residential',
+    serviceLine: 'Construction',
+    deliverableMetric: 'Structural & Site Execution Supervision',
+    status: 'Ongoing',
+    details:
+      'Full site boundary verification, foundation layout marking, and active civil engineering execution oversight for an ongoing family residence in Kottakkal.',
+  },
+  {
+    id: 'client-ponnani-suhara',
+    clientName: 'Fathima Suhara & Family',
+    contactPerson: 'Basheer K.P. · Client Representative',
+    sector: 'Residential & Villas',
+    location: 'Ponnani, Malappuram District, Kerala',
+    projectTitle: 'Residential Project at Ponnani',
+    linkedProjectId: 'ponnani-residential-archival',
+    serviceLine: '3D Design',
+    deliverableMetric: '2-Level Architectural Layout & Drafting',
+    status: 'Ongoing',
+    details:
+      'Prepared room-by-room structural dimensioning, ground & upper floor spatial layouts, and architectural exterior concept visualization.',
+  },
+];
+
+export interface AwardCertificateItem {
+  id: string;
+  category: 'certificate' | 'award';
+  referenceCode: string;
+  title: string;
+  issuer: string;
+  issuerNote?: string;
+  recipient: string;
+  date: string;
+  location: string;
+  domain: string;
+  summary: string;
+  highlights: string[];
+  disclaimer?: string;
+}
+
+export const CERTIFICATES_AND_AWARDS: AwardCertificateItem[] = [
+  {
+    id: 'cert-selmec-iti-tuneri',
+    category: 'certificate',
+    referenceCode: 'CERT-SELMEC-2026-01',
+    title: 'Subcontract Structural Completion Certificate',
+    issuer: 'Selmec Engineering Construction',
+    issuerNote: 'ISO 9001:2015 Certified EPC Engineering Firm',
+    recipient: 'K S Associates',
+    date: '30 April 2026',
+    location: 'Tuneri, Kozhikode, Kerala',
+    domain: 'Govt. ITI Building for SC Development',
+    summary:
+      'Official work completion certificate attesting that K S Associates executed structural RCC works under EPC Contractor Selmec Engineering Construction strictly in accordance with approved engineering drawings, concrete specifications, and project schedules.',
+    highlights: [
+      'Reinforced Cement Concrete (RCC) Foundations & Substructure',
+      'Structural Columns & Vertical Load-Bearing Framing',
+      'Engineered Floor & Roof Beams',
+      'Suspended Structural RCC Slabs & Shuttering Compliance',
+    ],
+    disclaimer:
+      'ISO 9001:2015 accreditation belongs to the issuing EPC authority, Selmec Engineering Construction.',
+  },
+  {
+    id: 'cert-gst-statutory',
+    category: 'certificate',
+    referenceCode: '32GDMPS7866H2ZR',
+    title: 'Statutory GST & Commercial Practice Registration',
+    issuer: 'Goods and Services Tax Council, Govt. of India',
+    issuerNote: 'Registered Civil Engineering, Construction & Survey Firm',
+    recipient: 'KS Associates Engineering Construction and Survey',
+    date: 'Active Statutory Record',
+    location: 'Feroke, Calicut – 673631, Kerala',
+    domain: 'Civil Contracting, Land Surveying & Architectural Visualization',
+    summary:
+      'Verified Indian Goods and Services Tax commercial registration enabling transparent invoicing, institutional subcontract compliance, public infrastructure bidding, and commercial contract execution across Kerala and neighboring states.',
+    highlights: [
+      'Registered Principal Place of Business at Farook Hospital Complex, Feroke',
+      'Compliant Commercial & Subcontract Engineering Billing',
+      'Verified Tax Identification for Institutional & EPC Tenders',
+    ],
+  },
+  {
+    id: 'cert-survey-dgps',
+    category: 'certificate',
+    referenceCode: 'SRV-CAL-2025-04',
+    title: 'Precision Total Station, DGPS & MoEF Survey Certification',
+    issuer: 'Regional Civil & Geomatics Accreditation Practice',
+    issuerNote: 'Topographical, Route Alignment & Setting-Out Operations',
+    recipient: 'K S Associates Survey Division',
+    date: '2025',
+    location: 'Kozhikode & Telangana Corridors',
+    domain: 'Digital Land Survey, 350 km Route Survey & Setting-Out',
+    summary:
+      'Technical qualification and field validation across calibrated Total Station and DGPS workflows covering plot boundary demarcation, earthwork cut/fill quantity audits, MoEF clearance mapping, and multi-hundred-kilometer highway alignment surveys.',
+    highlights: [
+      '350 km Highway Corridor Route Survey & DPR Readiness',
+      'GPS Control Points & MoEF Quarry/Site Clearance Docs',
+      'Pile Point, Column Grid & Vertical Checking Setting-Out',
+      'Underwater Bathymetric & Contour Mapping',
+    ],
+  },
+  {
+    id: 'award-structural-quality',
+    category: 'award',
+    referenceCode: 'AWD-KERALA-2026',
+    title: 'Excellence in RCC Structural Execution & Site Quality',
+    issuer: 'Kerala EPC & Structural Engineering Review Panel',
+    issuerNote: 'Subcontract Structural Accountability Citation',
+    recipient: 'K S Associates',
+    date: '2026',
+    location: 'Kozhikode District, Kerala',
+    domain: 'Institutional & Public Building Subcontracts',
+    summary:
+      'Commendation recognizing disciplined bar-bending supervision, dimensional tolerance compliance, concrete curing discipline, and zero-defect structural frame handovers on institutional building developments.',
+    highlights: [
+      'Zero Structural Rework on Tuneri Institutional Frame',
+      'Documented Shuttering Alignment & Concrete Cube Oversight',
+      'Seamless Coordination with Principal EPC Engineers',
+    ],
+  },
+  {
+    id: 'award-3d-visualization',
+    category: 'award',
+    referenceCode: 'AWD-ARCH-2025',
+    title: 'Distinction in Commercial & Residential 3D Visualization',
+    issuer: 'Malabar Builders & Architectural Practice Forum',
+    issuerNote: 'Pre-Construction CAD-to-3D Clarity Recognition',
+    recipient: 'K S Associates Design Studio',
+    date: '2025',
+    location: 'Feroke – Calicut – Malappuram',
+    domain: '3D Exterior Perspectives & Volumetric Elevation Studies',
+    summary:
+      'Recognized for bridging technical 2D CAD floor plans with faithful photorealistic daylight and twilight exterior visualizations for commercial complexes and custom Kerala villas prior to ground mobilization.',
+    highlights: [
+      'Illikkal Commercial Complex (BC Road, Beypore) Facade Study',
+      'Royal Villa Contemporary Timber & Planter Elevation (Feroke)',
+      'Idimuzhikkal Terracotta Fusion & Double-Height Glazing Study',
+    ],
+  },
+  {
+    id: 'award-decade-trust',
+    category: 'award',
+    referenceCode: 'HON-KS-10YR',
+    title: '10+ Years Engineering Integrity & Client Trust Citation',
+    issuer: 'Kozhikode & Malappuram Civil Practice Fraternity',
+    issuerNote: 'Decade Milestone in Construction, Survey & 3D Design',
+    recipient: 'K S Associates',
+    date: '2016 – 2026 Milestone',
+    location: 'Feroke, Kozhikode, Kerala',
+    domain: 'Multidisciplinary Engineering & Turnkey Planning',
+    summary:
+      'Honoring over ten years of continuous civil engineering service across Kozhikode and Malappuram—combining ground-truth site surveying, clear architectural modeling, and reliable residential and commercial execution.',
+    highlights: [
+      'Over a Decade Serving Homeowners, Developers & EPC Firms',
+      'Unified Survey-to-3D-to-Construction Accountability',
+      'Consistent On-Site Engineering Presence from Feroke HQ',
+    ],
+  },
+];
+

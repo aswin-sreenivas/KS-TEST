@@ -5,8 +5,10 @@
  */
 
 import React from 'react';
-import { COMPANY_INFO, CREDENTIALS_DATA } from '../data/company';
-import { PageRoute } from '../types/app';
+import { COMPANY_INFO, ProjectItem } from '../data/company';
+import { PageRoute, ServiceCategory } from '../types/app';
+import { ClientsSection } from '../components/ClientsSection';
+import { CertificatesAwardsSection } from '../components/CertificatesAwardsSection';
 import heroImg1 from '@/src/assets/images/ks_hero_render_1793621473732.jpg';
 import constructionRccImg from '@/src/assets/images/ks_construction_rcc_1793621557021.jpg';
 import surveyingSiteImg from '@/src/assets/images/ks_surveying_site_1793621570744.jpg';
@@ -17,9 +19,6 @@ import surveyingSiteWebp from '@/src/assets/optimized/ks_surveying_site.webp';
 import cadDrawingWebp from '@/src/assets/optimized/ks_cad_drawing.webp';
 import {
   CheckCircle2,
-  ShieldCheck,
-  Award,
-  FileCheck,
   Eye,
   Target,
   Flag,
@@ -27,10 +26,14 @@ import {
 
 interface AboutProps {
   onNavigate: (page: PageRoute, hashSection?: string) => void;
-  onOpenContactModal: () => void;
+  onOpenContactModal: (service?: ServiceCategory) => void;
+  onOpenProjectModal?: (project: ProjectItem) => void;
 }
 
-export const About: React.FC<AboutProps> = ({ onOpenContactModal }) => {
+export const About: React.FC<AboutProps> = ({
+  onOpenContactModal,
+  onOpenProjectModal,
+}) => {
   return (
     <div className="w-full pt-28 pb-20">
       {/* Header Banner */}
@@ -373,78 +376,26 @@ export const About: React.FC<AboutProps> = ({ onOpenContactModal }) => {
           </div>
         </section>
 
-        {/* DOCUMENTED CONSTRUCTION EXPERIENCE & CREDENTIALS SECTION */}
-        <section className="p-6 sm:p-12 bg-white rounded-[2px] border border-[#292B27]/12 space-y-8">
-          <div className="flex flex-col md:flex-row md:items-center justify-between border-b border-[#292B27]/10 pb-6 gap-4">
-            <div>
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#9B7E38]">
-                <ShieldCheck className="w-4 h-4 text-[#C6A65B]" />
-                <span>Verified Documentation</span>
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-heading font-semibold text-[#343A24] mt-1">
-                {CREDENTIALS_DATA.title}
-              </h2>
-            </div>
-            <div className="text-xs bg-[#F5F4EF] px-3 py-1.5 rounded-[2px] border border-[#292B27]/10 self-start md:self-auto">
-              Certificate Date: <span className="font-numeric font-bold">{CREDENTIALS_DATA.certificate.issueDate}</span>
-            </div>
-          </div>
+      </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-7 space-y-4">
-              <div className="text-sm font-semibold text-[#343A24]">
-                Project: {CREDENTIALS_DATA.certificate.project}
-              </div>
-              <p className="text-xs sm:text-sm text-[#4A4D46] leading-relaxed">
-                {CREDENTIALS_DATA.certificate.verificationStatement}
-              </p>
+      {/* CERTIFICATES & AWARDS SHOWCASE */}
+      <div className="mt-20">
+        <CertificatesAwardsSection
+          onOpenContactModal={onOpenContactModal}
+          bgClass="bg-white"
+        />
+      </div>
 
-              <div className="space-y-2 pt-2">
-                <span className="text-xs font-semibold uppercase tracking-wider text-[#343A24] block">
-                  Documented Subcontract Scope:
-                </span>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-[#4A4D46]">
-                  {CREDENTIALS_DATA.certificate.scopeSummary.map((item, idx) => (
-                    <div key={idx} className="flex items-center gap-2 p-2.5 bg-[#F5F4EF] rounded-[2px] border border-[#292B27]/8">
-                      <FileCheck className="w-3.5 h-3.5 text-[#C6A65B] shrink-0" />
-                      <span>{item}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
+      {/* CLIENTS ROSTER SHOWCASE */}
+      <ClientsSection
+        variant="compact"
+        onOpenProjectModal={onOpenProjectModal}
+        onOpenContactModal={onOpenContactModal}
+        bgClass="bg-[#F5F4EF]"
+      />
 
-            <div className="lg:col-span-5 bg-[#343A24] text-white p-6 rounded-[2px] space-y-4 border border-[#C6A65B]/20">
-              <div className="flex items-center gap-2 text-[#C6A65B] text-xs font-semibold uppercase tracking-wider">
-                <Award className="w-4 h-4" />
-                <span>Subcontract Certificate Record</span>
-              </div>
-              <div className="space-y-3 text-xs text-white/85">
-                <div>
-                  <span className="text-white/60 block text-[10px]">ISSUING AUTHORITY</span>
-                  <strong className="text-white text-sm">{CREDENTIALS_DATA.certificate.issuer}</strong>
-                  <div className="text-[#C6A65B] text-[11px] font-medium mt-0.5">
-                    {CREDENTIALS_DATA.certificate.issuerCredentials}
-                  </div>
-                  <p className="text-[11px] text-white/80 leading-relaxed mt-1.5 bg-white/5 p-2.5 rounded-[2px] border-l-2 border-[#C6A65B]">
-                    {CREDENTIALS_DATA.certificate.noteOnISO}
-                  </p>
-                </div>
-                <div className="pt-2 border-t border-white/10">
-                  <span className="text-white/60 block text-[10px]">AWARDED TO</span>
-                  <strong className="text-white">{COMPANY_INFO.name}</strong>
-                  <div className="text-white/75">{COMPANY_INFO.tagline}</div>
-                </div>
-                <div className="pt-2 border-t border-white/10">
-                  <span className="text-white/60 block text-[10px]">RECORD LOCATION</span>
-                  <span className="text-white">Tuneri, Kozhikode, Kerala</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* CTA Banner */}
+      {/* CTA Banner */}
+      <div className="corporate-container pt-16">
         <section className="p-6 sm:p-12 bg-[#343A24] text-white rounded-[2px] flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="space-y-1.5 max-w-xl">
             <h2 className="text-2xl sm:text-3xl font-heading font-semibold text-white">
@@ -456,7 +407,7 @@ export const About: React.FC<AboutProps> = ({ onOpenContactModal }) => {
           </div>
           <button
             type="button"
-            onClick={onOpenContactModal}
+            onClick={() => onOpenContactModal()}
             className="min-h-[44px] px-6 py-3 bg-[#C6A65B] text-[#292B27] hover:bg-[#DECA8D] font-semibold text-xs uppercase tracking-wider rounded-[3px] transition-colors whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
             Request Consultation
