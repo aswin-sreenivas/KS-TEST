@@ -206,6 +206,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
           fetch(GOOGLE_SHEETS_WEBHOOK_URL, {
             method: 'POST',
             mode: 'no-cors',
+            redirect: 'follow',
             headers: {
               'Content-Type': 'text/plain;charset=utf-8',
             },

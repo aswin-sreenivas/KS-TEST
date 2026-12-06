@@ -26,12 +26,14 @@ const ENV_GOOGLE_SHEETS_URL =
     ? String(import.meta.env.VITE_GOOGLE_SHEETS_WEBHOOK_URL).trim()
     : '';
 
-export const GOOGLE_SHEETS_WEBHOOK_URL = ENV_GOOGLE_SHEETS_URL || '';
+export const GOOGLE_SHEETS_WEBHOOK_URL =
+  ENV_GOOGLE_SHEETS_URL ||
+  'https://script.google.com/macros/s/AKfycbyzmkHCekD-FaanTVFA_LtkoygRE_r_J-l8iQ4EgtU6BGKsmlSojTNd6YmvGCpjo6TW/exec';
 
 export function isValidGoogleSheetsWebhook(url: string): boolean {
   const trimmed = url.trim();
   return (
-    trimmed.startsWith('https://script.google.com/macros/s/') &&
+    trimmed.startsWith('https://script.google.com/') &&
     !trimmed.includes('YOUR_SCRIPT_ID')
   );
 }
