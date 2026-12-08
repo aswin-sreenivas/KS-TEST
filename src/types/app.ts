@@ -7,8 +7,8 @@
 export type PageRoute = 'home' | 'about' | 'services' | 'projects' | 'contact';
 export type AppRoute = PageRoute | 'not-found';
 
-export type ServiceCategory = 'Construction' | 'Survey' | '3D Design';
-export type ServiceSectionId = 'construction' | 'survey' | '3d-design';
+export type ServiceCategory = 'Construction' | 'Survey';
+export type ServiceSectionId = 'construction' | 'survey';
 
 export const VALID_PAGE_ROUTES: readonly PageRoute[] = [
   'home',

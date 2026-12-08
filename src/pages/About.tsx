@@ -12,16 +12,13 @@ import { CertificatesAwardsSection } from '../components/CertificatesAwardsSecti
 import heroImg1 from '@/src/assets/images/ks_hero_render_1793621473732.jpg';
 import constructionRccImg from '@/src/assets/images/ks_construction_rcc_1793621557021.jpg';
 import surveyingSiteImg from '@/src/assets/images/ks_surveying_site_1793621570744.jpg';
-import cadDrawingImg from '@/src/assets/images/ks_cad_drawing_1793621586595.jpg';
+import cadDrawingImg from '@/src/assets/pdf_extracts/royalvilla_floorplan.png';
 import heroImg1Webp from '@/src/assets/optimized/ks_hero_render.webp';
 import constructionRccWebp from '@/src/assets/optimized/ks_construction_rcc.webp';
 import surveyingSiteWebp from '@/src/assets/optimized/ks_surveying_site.webp';
-import cadDrawingWebp from '@/src/assets/optimized/ks_cad_drawing.webp';
+import cadDrawingWebp from '@/src/assets/optimized/royalvilla_floorplan.webp';
 import {
   CheckCircle2,
-  Eye,
-  Target,
-  Flag,
 } from 'lucide-react';
 
 interface AboutProps {
@@ -47,7 +44,7 @@ export const About: React.FC<AboutProps> = ({
               About K S Associates
             </h1>
             <p className="text-base sm:text-lg text-white/85 font-normal leading-relaxed">
-              An engineering-led practice integrating precision land surveying, structural civil execution, and photorealistic architectural 3D visualization.
+              An engineering-led practice integrating precision land surveying, CAD site planning, and structural civil execution.
             </p>
           </div>
         </div>
@@ -74,18 +71,17 @@ export const About: React.FC<AboutProps> = ({
                 Our services focus on planning, designing and executing construction projects with meticulous attention to quality, safety and customer satisfaction. We aim to turn our clients' visions into reality through innovative ideas, skilled workmanship and strong foundations.
               </p>
               <p>
-                Our core activities center on three interconnected engineering pillars: <strong>Construction</strong>, <strong>Survey</strong>, and <strong>3D Design</strong>. Accurate survey data establishes the site's physical truth; 3D visualization validates spatial aesthetics and proportions; and disciplined structural execution builds enduring landmarks.
+                Our core activities center on two interconnected engineering pillars: <strong>Construction</strong> and <strong>Survey</strong>. Accurate survey data establishes the site's physical truth, CAD floor plans validate spatial proportions, and disciplined structural execution builds enduring landmarks.
               </p>
             </div>
 
             <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-[#292B27]">
-              <div className="p-4 bg-white rounded-[2px] border border-[#292B27]/10 space-y-1">
+              <div className="p-4 bg-white rounded-[2px] border border-[#292B27]/10 space-y-1.5">
                 <span className="text-[#9B7E38] text-[11px] uppercase tracking-wider block font-semibold">
-                  PRIMARY DESK
+                  CALL &amp; WHATSAPP DESK
                 </span>
                 <div className="text-[#4A4D46] leading-relaxed space-y-1">
                   <div>
-                    Call:{' '}
                     <a
                       href={`tel:${COMPANY_INFO.phone}`}
                       className="font-numeric font-bold text-[#292B27] hover:text-[#9B7E38]"
@@ -94,16 +90,15 @@ export const About: React.FC<AboutProps> = ({
                     </a>
                   </div>
                   <div>
-                    WhatsApp:{' '}
                     <a
                       href={`https://wa.me/${COMPANY_INFO.whatsappNumber}?text=${encodeURIComponent(
                         COMPANY_INFO.whatsappMessage
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-numeric font-bold text-[#15803D] hover:underline"
+                      className="font-semibold text-[#15803D] hover:underline"
                     >
-                      {COMPANY_INFO.displayWhatsApp}
+                      Chat on WhatsApp ↗
                     </a>
                   </div>
                 </div>
@@ -125,7 +120,7 @@ export const About: React.FC<AboutProps> = ({
                 <source srcSet={heroImg1Webp} type="image/webp" />
                 <img
                   src={heroImg1}
-                  alt="K S Associates 3D architectural visualization and residential elevation in Feroke, Calicut"
+                  alt="K S Associates residential elevation and architectural design in Feroke, Calicut"
                   width={1376}
                   height={768}
                   loading="lazy"
@@ -134,67 +129,114 @@ export const About: React.FC<AboutProps> = ({
                 />
               </picture>
               <div className="absolute bottom-3 right-3 bg-[#343A24] text-[#C6A65B] text-[11px] px-2.5 py-1 rounded-[2px] font-semibold uppercase tracking-wider">
-                Architectural Visualization Practice
+                Civil Engineering Practice
               </div>
             </div>
           </div>
         </section>
 
-        {/* SECTION 2: Vision, Mission & Goal */}
-        <section className="bg-[#343A24] text-white p-6 sm:p-12 rounded-[2px] border border-[#C6A65B]/25 space-y-8">
-          <div className="max-w-3xl space-y-2">
-            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#C6A65B]">
-              Section <span className="font-numeric">02</span> · Direction &amp; Purpose
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-heading font-semibold text-white">
-              Our Vision, Mission &amp; Goal
-            </h2>
-            <p className="text-sm sm:text-base text-white/80 leading-relaxed">
-              Guided by <strong className="text-[#DECA8D] font-medium">Building Trust. Creating Landmarks.</strong>, our engineering practice is built around clear purpose and measurable site accountability.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="p-6 bg-white/5 rounded-[2px] border border-white/10 border-t-2 border-t-[#C6A65B] space-y-3">
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 bg-[#C6A65B]/15 text-[#C6A65B] border border-[#C6A65B]/35 flex items-center justify-center rounded-[2px]">
-                  <Eye className="w-4 h-4" />
-                </div>
-                <h3 className="font-heading font-semibold text-lg text-white">
-                  Our Vision
-                </h3>
+        {/* SECTION 2: Vision, Mission & Core Values */}
+        <section
+          aria-labelledby="vision-mission-heading"
+          className="rounded-[2px] border border-[#C6A65B]/25 overflow-hidden bg-[#343A24] text-white"
+        >
+          {/* Architectural Split: Tall Construction Photo + Editorial Vision, Mission & Values */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+            {/* Left Tall Visual Column */}
+            <div className="lg:col-span-5 relative min-h-[280px] sm:min-h-[360px] lg:min-h-[460px] bg-[#242918]">
+              <picture className="block w-full h-full">
+                <source srcSet={constructionRccWebp} type="image/webp" />
+                <img
+                  src={constructionRccImg}
+                  alt="Structural concrete framing and site engineering execution by K S Associates"
+                  width={1376}
+                  height={768}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover"
+                />
+              </picture>
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#242918]/90 via-[#242918]/45 to-transparent p-6">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#DECA8D] block">
+                  On-Site Discipline
+                </span>
+                <p className="text-xs text-white/85 mt-1">
+                  Approved structural drawings, verified levels, and quality-controlled RCC execution.
+                </p>
               </div>
-              <p className="text-xs sm:text-sm text-white/80 leading-relaxed">
-                To be a trusted civil engineering, land surveying, and architectural 3D design practice in Kerala—recognized for structural reliability, clear planning, and enduring landmarks built on strong foundations.
-              </p>
             </div>
 
-            <div className="p-6 bg-white/5 rounded-[2px] border border-white/10 border-t-2 border-t-[#C6A65B] space-y-3">
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 bg-[#C6A65B]/15 text-[#C6A65B] border border-[#C6A65B]/35 flex items-center justify-center rounded-[2px]">
-                  <Target className="w-4 h-4" />
+            {/* Right Editorial Monograph Column: Vision, Mission & Values */}
+            <div className="lg:col-span-7 p-7 sm:p-10 lg:p-12 lg:border-l lg:border-[#C6A65B]/25 flex flex-col justify-between space-y-8 bg-[#343A24]">
+              <div className="space-y-7">
+                <div className="pb-5 border-b border-white/10 space-y-1.5">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C6A65B] block">
+                    Engineering Principles
+                  </span>
+                  <h2
+                    id="vision-mission-heading"
+                    className="text-2xl sm:text-3xl font-heading font-semibold tracking-tight text-white"
+                  >
+                    Vision, Mission &amp; Core Values
+                  </h2>
                 </div>
-                <h3 className="font-heading font-semibold text-lg text-white">
-                  Our Mission
-                </h3>
-              </div>
-              <p className="text-xs sm:text-sm text-white/80 leading-relaxed">
-                To deliver accurate surveying, practical 3D visualization, and disciplined civil construction with strict attention to quality, safety, transparent coordination, and skilled workmanship across every phase.
-              </p>
-            </div>
 
-            <div className="p-6 bg-white/5 rounded-[2px] border border-white/10 border-t-2 border-t-[#C6A65B] space-y-3">
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 bg-[#C6A65B]/15 text-[#C6A65B] border border-[#C6A65B]/35 flex items-center justify-center rounded-[2px]">
-                  <Flag className="w-4 h-4" />
+                {/* 01 · VISION */}
+                <div className="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
+                  <div className="sm:col-span-4 flex items-baseline gap-2.5">
+                    <span className="font-numeric text-xs text-[#C6A65B]">01</span>
+                    <h3 className="text-xl sm:text-2xl font-heading font-semibold tracking-tight text-white">
+                      Vision
+                    </h3>
+                  </div>
+                  <p className="sm:col-span-8 text-sm text-white/85 leading-relaxed">
+                    To be among Kerala&apos;s most trusted civil engineering and land surveying practices—recognized for structural reliability, clear planning, and enduring landmarks built on strong foundations.
+                  </p>
                 </div>
-                <h3 className="font-heading font-semibold text-lg text-white">
-                  Our Goal
-                </h3>
+
+                {/* 02 · MISSION */}
+                <div className="pt-7 border-t border-white/10 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
+                  <div className="sm:col-span-4 flex items-baseline gap-2.5">
+                    <span className="font-numeric text-xs text-[#C6A65B]">02</span>
+                    <h3 className="text-xl sm:text-2xl font-heading font-semibold tracking-tight text-white">
+                      Mission
+                    </h3>
+                  </div>
+                  <p className="sm:col-span-8 text-sm text-white/85 leading-relaxed">
+                    Excel in building construction and land surveying by applying practical engineering solutions, verified ground-truth measurements, and skilled workmanship across every stage.
+                  </p>
+                </div>
+
+                {/* 03 · CORE VALUES */}
+                <div className="pt-7 border-t border-white/10 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline">
+                  <div className="sm:col-span-4 flex items-baseline gap-2.5">
+                    <span className="font-numeric text-xs text-[#C6A65B]">03</span>
+                    <h3 className="text-xl sm:text-2xl font-heading font-semibold tracking-tight text-white">
+                      Core Values
+                    </h3>
+                  </div>
+                  <ul className="sm:col-span-8 space-y-2.5 text-sm text-white/85 leading-relaxed">
+                    <li className="flex items-start gap-2.5">
+                      <CheckCircle2 className="w-4 h-4 text-[#C6A65B] shrink-0 mt-1" />
+                      <span>Continuous commitment to structural quality, material discipline, and client value.</span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <CheckCircle2 className="w-4 h-4 text-[#C6A65B] shrink-0 mt-1" />
+                      <span>Transparent, ethical, and responsive coordination from initial survey to handover.</span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <CheckCircle2 className="w-4 h-4 text-[#C6A65B] shrink-0 mt-1" />
+                      <span>Strict compliance with approved drawings, site safety, and environmental norms.</span>
+                    </li>
+                  </ul>
+                </div>
               </div>
-              <p className="text-xs sm:text-sm text-white/80 leading-relaxed">
-                To turn each client&apos;s vision into buildable reality without rework or ambiguity—aligning ground-truth site measurements, architectural clarity, and structural execution for long-term performance and customer satisfaction.
-              </p>
+
+              {/* Quiet Editorial Footer Signature */}
+              <div className="pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs text-[#DECA8D]">
+                <span>K S Associates · {COMPANY_INFO.tagline}</span>
+                <span className="font-numeric text-white/80">Feroke · Kozhikode</span>
+              </div>
             </div>
           </div>
         </section>
@@ -209,7 +251,7 @@ export const About: React.FC<AboutProps> = ({
               Our Approach
             </h2>
             <p className="text-sm sm:text-base text-[#4A4D46] leading-relaxed">
-              How accurate surveying, realistic visualization, and rigorous civil engineering synchronize to minimize construction risks.
+              How accurate surveying, build-ready CAD planning, and rigorous civil engineering synchronize to minimize construction risks.
             </p>
           </div>
 
@@ -231,10 +273,10 @@ export const About: React.FC<AboutProps> = ({
                 02
               </div>
               <h3 className="font-heading font-semibold text-lg text-[#343A24]">
-                Phase 2: 3D Architectural Modeling
+                Phase 2: Architectural CAD Planning
               </h3>
               <p className="text-xs sm:text-sm text-[#4A4D46] leading-relaxed">
-                Floor plans are translated into true-to-scale 3D exterior models. Stakeholders inspect daylighting, facade materials, window placement, and volumetric proportions, finalizing decisions prior to mobilization.
+                Survey data is translated into true-to-scale CAD floor plans and municipal site layouts. Stakeholders inspect setbacks, room proportions, access roads, and structural grids prior to mobilization.
               </p>
             </div>
 
@@ -331,7 +373,7 @@ export const About: React.FC<AboutProps> = ({
                 <li className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-[#C6A65B] shrink-0 mt-0.5" />
                   <span>
-                    <strong>3D Architectural Rendering:</strong> Translating CAD drawings into daylight, twilight, and facade architectural perspectives.
+                    <strong>Working CAD Drafting &amp; Site Plans:</strong> Translating site survey measurements into build-ready residential and commercial floor plans and setback drawings.
                   </span>
                 </li>
               </ul>
@@ -370,7 +412,7 @@ export const About: React.FC<AboutProps> = ({
                 "A building is only as reliable as the foundation beneath it and the planning behind it."
               </p>
               <p>
-                We believe that sound architecture is a careful synthesis of site context, structural principles, and craftsmanship. By maintaining focus across our three primary services, we help clients build enduring, functional structures.
+                We believe that sound architecture is a careful synthesis of site context, structural principles, and craftsmanship. By maintaining focus across our two core services—Construction and Survey—we help clients build enduring, functional structures.
               </p>
             </div>
           </div>
@@ -402,7 +444,7 @@ export const About: React.FC<AboutProps> = ({
               Ready to Discuss Your Project with Our Engineers?
             </h2>
             <p className="text-xs sm:text-sm text-white/80">
-              Get in touch for construction subcontracts, land boundary surveying, or 3D architectural elevations.
+              Get in touch for construction subcontracts, land boundary surveying, or residential and commercial building works.
             </p>
           </div>
           <button

@@ -8,7 +8,6 @@ import React from 'react';
 import { COMPANY_INFO } from '../data/company';
 import { WhatsAppDirectDesk } from '../components/WhatsAppDirectDesk';
 import {
-  Phone,
   Mail,
   MapPin,
   FileText,
@@ -32,7 +31,7 @@ export const Contact: React.FC = () => {
               Contact Us
             </h1>
             <p className="text-base sm:text-lg text-white/85 font-normal leading-relaxed">
-              Reach our engineering office in Feroke, Calicut to discuss construction works, land surveying, or 3D architectural visualizations.
+              Reach our engineering office in Feroke, Calicut to discuss building construction works or precision land surveying.
             </p>
           </div>
         </div>
@@ -56,27 +55,6 @@ export const Contact: React.FC = () => {
 
             {/* Contact Details List */}
             <div className="space-y-3.5">
-              {/* Direct Telephone */}
-              <div className="p-4 bg-white rounded-[2px] border border-[#292B27]/10 flex items-start gap-4">
-                <div className="w-9 h-9 rounded-[2px] bg-[#343A24] text-[#C6A65B] flex items-center justify-center shrink-0">
-                  <Phone className="w-4 h-4" />
-                </div>
-                <div>
-                  <div className="text-[11px] uppercase tracking-wider text-[#595B53]">
-                    Call (Primary Contact Number)
-                  </div>
-                  <a
-                    href={`tel:${COMPANY_INFO.phone}`}
-                    className="min-h-[44px] inline-flex items-center text-base font-numeric font-bold text-[#292B27] hover:text-[#9B7E38] transition-colors"
-                  >
-                    {COMPANY_INFO.displayPhone}
-                  </a>
-                  <p className="text-xs text-[#595B53]">
-                    Available for consultations, site visits, and project enquiries.
-                  </p>
-                </div>
-              </div>
-
               {/* WhatsApp Hotline */}
               <div className="p-4 bg-white rounded-[2px] border border-[#292B27]/10 flex items-start gap-4">
                 <div className="w-9 h-9 rounded-[2px] bg-[#25D366] text-white flex items-center justify-center shrink-0">
@@ -164,17 +142,17 @@ export const Contact: React.FC = () => {
             </div>
           </div>
 
-          {/* Direct WhatsApp Engineering Dispatch Column */}
+          {/* Direct WhatsApp Engineering Form Column */}
           <div className="lg:col-span-7 bg-white p-6 sm:p-10 rounded-[2px] border border-[#292B27]/12 space-y-6">
             <div>
               <span className="text-xs font-semibold uppercase tracking-widest text-[#9B7E38]">
-                Direct WhatsApp Dispatch · Zero Forms
+                Direct WhatsApp Consultation
               </span>
               <h2 className="text-2xl sm:text-3xl font-heading font-semibold text-[#343A24] mt-1">
-                Start a Project Chat on WhatsApp
+                Send Project Enquiry via WhatsApp
               </h2>
               <p className="text-xs sm:text-sm text-[#595B53] mt-1">
-                Tap your service, project stage, and location below to generate an instant structured brief and open WhatsApp directly with our engineering desk.
+                Fill in your project details below to prepare a structured engineering brief and connect directly with our team on WhatsApp.
               </p>
             </div>
 

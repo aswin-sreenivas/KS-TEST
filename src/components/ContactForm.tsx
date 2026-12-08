@@ -79,7 +79,7 @@ export function validateEnquiryForm(data: EnquiryFormState): EnquiryFormErrors {
   }
 
   if (!data.serviceRequired) {
-    errs.serviceRequired = 'Please select a service (Construction, Survey, or 3D Design)';
+    errs.serviceRequired = 'Please select a service (Construction or Survey)';
   }
 
   if (!data.projectLocation.trim()) {
@@ -476,7 +476,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
         </div>
       </div>
 
-      {/* Service Required: Construction, Survey, 3D Design */}
+      {/* Service Required: Construction, Survey */}
       <div>
         <label
           htmlFor={serviceId}
@@ -497,10 +497,9 @@ export const ContactForm: React.FC<ContactFormProps> = ({
             errors.serviceRequired ? 'border-red-600 bg-red-50/20' : 'border-[#292B27]/18'
           }`}
         >
-          <option value="">Select Service (Construction / Survey / 3D Design)</option>
+          <option value="">Select Service (Construction / Survey)</option>
           <option value="Construction">Construction (Building & RCC Structural Works)</option>
           <option value="Survey">Survey (Plot Boundary, Topography & Baselines)</option>
-          <option value="3D Design">3D Design (Architectural Visualization & Facades)</option>
         </select>
         {errors.serviceRequired && (
           <p id={`${serviceId}-error`} role="alert" className="text-red-700 text-xs mt-1 flex items-center gap-1">
@@ -560,7 +559,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
           aria-describedby={errors.message ? `${messageId}-error` : undefined}
           value={formData.message}
           onChange={(e) => updateField('message', e.target.value)}
-          placeholder="Describe plot size, proposed floors, structural scope, or 3D design requirements (min. 10 characters)..."
+          placeholder="Describe plot size, proposed floors, structural scope, or surveying requirements (min. 10 characters)..."
           className={`w-full px-3.5 py-2.5 bg-white border rounded-[3px] text-base sm:text-sm text-[#292B27] placeholder:text-black/35 focus:outline-none focus:ring-1 focus:ring-[#343A24] focus:border-[#343A24] transition-colors resize-y ${
             errors.message ? 'border-red-600 bg-red-50/20' : 'border-[#292B27]/18'
           }`}

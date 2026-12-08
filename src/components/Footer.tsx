@@ -9,7 +9,7 @@ import { Logo } from './Logo';
 import { COMPANY_INFO, SERVICES } from '../data/company';
 import { PageRoute, getRoutePath } from '../types/app';
 import { preloadPageComponent } from '../utils/pageLoader';
-import { Phone, Mail, MapPin, FileText, ArrowRight } from 'lucide-react';
+import { Mail, MapPin, ArrowRight } from 'lucide-react';
 
 interface FooterProps {
   onNavigate: (page: PageRoute, hashSection?: string) => void;
@@ -36,23 +36,9 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <Logo variant="light" size="md" showTagline={true} />
             <p className="text-white/80 text-xs sm:text-sm leading-relaxed max-w-md pt-1">
               {COMPANY_INFO.name} delivers multidisciplinary civil engineering, precision land surveying,
-              and architectural 3D design solutions across Kerala, grounded in meticulous planning,
+              and building construction solutions across Kerala, grounded in meticulous planning,
               structural integrity, and quality execution.
             </p>
-
-            <div className="pt-2 flex flex-col gap-2 text-xs text-white/75">
-              <div className="flex items-center gap-2">
-                <FileText className="w-3.5 h-3.5 text-[#C6A65B] shrink-0" />
-                <span>
-                  <strong className="text-white font-medium">GSTIN:</strong>{' '}
-                  <span className="font-numeric text-[#C6A65B] font-bold">{COMPANY_INFO.gstin}</span>
-                </span>
-              </div>
-              <div className="flex items-center gap-2 text-xs text-white/70">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#C6A65B] shrink-0" />
-                <span>Documented Subcontract Structural Civil Experience (Tuneri, Kerala)</span>
-              </div>
-            </div>
           </div>
 
           {/* Core Services with direct section anchor links */}
@@ -141,19 +127,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               Office
             </h2>
             <div className="space-y-2.5 text-xs text-white/80">
-              <a
-                href={`tel:${COMPANY_INFO.phone}`}
-                className="min-h-[44px] flex items-start gap-2.5 py-1 hover:text-[#C6A65B] transition-colors"
-              >
-                <Phone className="w-3.5 h-3.5 text-[#C6A65B] shrink-0 mt-0.5" />
-                <div>
-                  <div className="text-[10px] text-white/65 uppercase">Call</div>
-                  <span className="font-numeric text-white text-[13px] font-bold">
-                    {COMPANY_INFO.displayPhone}
-                  </span>
-                </div>
-              </a>
-
               <a
                 href={`https://wa.me/${COMPANY_INFO.whatsappNumber}?text=${encodeURIComponent(
                   COMPANY_INFO.whatsappMessage

@@ -55,6 +55,10 @@ export const CertificatesAwardsSection: React.FC<CertificatesAwardsSectionProps>
     return CERTIFICATES_AND_AWARDS.filter((item) => item.category === activeTab);
   }, [activeTab]);
 
+  const trackItems = useMemo(() => {
+    return filteredItems.length <= 3 ? [...filteredItems, ...filteredItems] : filteredItems;
+  }, [filteredItems]);
+
   return (
     <section
       id="certificates-awards-section"
@@ -112,19 +116,6 @@ export const CertificatesAwardsSection: React.FC<CertificatesAwardsSectionProps>
           </div>
         </div>
 
-        {/* Explicit Demo Disclaimer Notice */}
-        <div className="p-4 bg-white rounded-[2px] border border-[#292B27]/15 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#4A4D46]">
-          <div className="flex items-start sm:items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-[#9B7E38] shrink-0 mt-0.5 sm:mt-0" />
-            <span>
-              <strong className="text-[#292B27]">Demo Content Notice:</strong> Every certificate, award title, reference code, and citation displayed in this section is a representative demo showcase until official scanned certificates are published.
-            </span>
-          </div>
-          <span className="font-semibold text-[#9B7E38] whitespace-nowrap shrink-0">
-            All Items: Demo Sample
-          </span>
-        </div>
-
         {/* Highlighted Formal Record Banner (Demo Showcase Preview) */}
         <div className="bg-[#343A24] text-white rounded-[2px] border border-[#C6A65B]/30 p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-8 space-y-3">
@@ -160,87 +151,127 @@ export const CertificatesAwardsSection: React.FC<CertificatesAwardsSectionProps>
           </div>
         </div>
 
-        {/* Certificates & Awards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredItems.map((item) => {
-            const isAward = item.category === 'award';
-            return (
-              <article
-                key={item.id}
-                className="bg-white rounded-[2px] border border-[#292B27]/12 p-6 flex flex-col justify-between space-y-5 hover:border-[#343A24] transition-colors duration-150"
-              >
-                <div className="space-y-4">
-                  {/* Top Credential Emblem + Unboxed Metadata */}
-                  <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#292B27]/10">
-                    <div className="space-y-1">
-                      <div className="flex flex-wrap items-center gap-2 text-xs text-[#595B53]">
-                        <span className="font-semibold text-[#9B7E38]">
-                          {isAward ? 'Award & Honor' : 'Certificate'}
-                        </span>
-                        <span aria-hidden="true">·</span>
-                        <span className="font-medium text-[#292B27]">Demo Sample</span>
-                        <span aria-hidden="true">·</span>
-                        <span className="font-numeric text-[#343A24] text-[11px]">
-                          {item.date}
-                        </span>
-                      </div>
-                      <div className="font-numeric text-[11px] text-[#77786F]">
-                        Demo Ref: {item.referenceCode}
-                      </div>
-                    </div>
+        {/* Horizontal Auto-Scrolling Certificates & Awards Track */}
+        <div
+          className="marquee-viewport py-1"
+          aria-label="Certificates and awards continuous showcase"
+        >
+          {/* Lightweight static gradient fades matching section background (zero mask recompositing) */}
+          <div
+            aria-hidden="true"
+            className={`pointer-events-none absolute inset-y-0 left-0 w-8 sm:w-12 z-10 bg-gradient-to-r ${
+              bgClass === 'bg-white' ? 'from-white' : 'from-[#F5F4EF]'
+            } to-transparent`}
+          />
+          <div
+            aria-hidden="true"
+            className={`pointer-events-none absolute inset-y-0 right-0 w-8 sm:w-12 z-10 bg-gradient-to-l ${
+              bgClass === 'bg-white' ? 'from-white' : 'from-[#F5F4EF]'
+            } to-transparent`}
+          />
 
-                    {/* Architectural Crest / Seal Graphic */}
-                    <div
-                      aria-hidden="true"
-                      className={`w-10 h-10 rounded-[2px] flex items-center justify-center shrink-0 border ${
-                        isAward
-                          ? 'bg-[#343A24] text-[#C6A65B] border-[#C6A65B]/40'
-                          : 'bg-[#F5F4EF] text-[#343A24] border-[#292B27]/15'
-                      }`}
-                    >
-                      {isAward ? (
-                        <Award className="w-5 h-5" />
-                      ) : (
-                        <FileCheck className="w-5 h-5 text-[#9B7E38]" />
-                      )}
-                    </div>
-                  </div>
+          <div
+            key={activeTab}
+            className={`flex w-max marquee-track-slow ${
+              selectedRecord ? 'marquee-paused' : ''
+            }`}
+          >
+            {[0, 1].map((passIndex) => {
+              const isDuplicatePass = passIndex === 1;
+              return (
+                <div
+                  key={passIndex}
+                  aria-hidden={isDuplicatePass}
+                  className="flex shrink-0 items-stretch gap-5 sm:gap-6 pr-5 sm:pr-6"
+                >
+                  {trackItems.map((item, itemIdx) => {
+                    const isAward = item.category === 'award';
+                    const isHiddenFromTab = isDuplicatePass || itemIdx >= filteredItems.length;
+                    return (
+                      <article
+                        key={`${passIndex}-${itemIdx}-${item.id}`}
+                        aria-hidden={isHiddenFromTab}
+                        className="marquee-card w-[290px] sm:w-[340px] lg:w-[375px] shrink-0 bg-white rounded-[2px] border border-[#292B27]/12 overflow-hidden hover:border-[#343A24] transition-colors duration-150"
+                      >
+                        <button
+                          type="button"
+                          tabIndex={isHiddenFromTab ? -1 : undefined}
+                          onClick={() => setSelectedRecord(item)}
+                          className="group w-full h-full text-left flex flex-col focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#343A24]"
+                        >
+                          {/* Full-Bleed Architectural / Engineering Image Frame */}
+                          <div className="relative w-full aspect-[16/10] bg-[#ECEAE2] overflow-hidden border-b border-[#292B27]/10">
+                            <picture className="block w-full h-full">
+                              {item.thumbnailWebp && (
+                                <source srcSet={item.thumbnailWebp} type="image/webp" />
+                              )}
+                              <img
+                                src={item.image}
+                                alt={item.imageAlt}
+                                width={880}
+                                height={550}
+                                loading="eager"
+                                decoding="async"
+                                className="w-full h-full object-cover object-center"
+                              />
+                            </picture>
 
-                  {/* Credential Title & Issuing Body */}
-                  <div className="space-y-1.5">
-                    <h3 className="text-lg sm:text-xl font-heading font-semibold text-[#343A24] leading-snug">
-                      {item.title}
-                    </h3>
-                    <div className="text-xs font-medium text-[#292B27]">
-                      Issued by {item.issuer}
-                    </div>
-                    <div className="text-xs text-[#595B53] flex items-center gap-1.5">
-                      <MapPin className="w-3.5 h-3.5 text-[#C6A65B] shrink-0" />
-                      <span>{item.location}</span>
-                    </div>
-                  </div>
+                            {/* Subtle bottom gradient for clean edge legibility */}
+                            <div
+                              aria-hidden="true"
+                              className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#242918]/85 via-[#242918]/30 to-transparent pointer-events-none"
+                            />
 
-                  {/* Concise Summary */}
-                  <p className="text-xs sm:text-sm text-[#4A4D46] leading-relaxed line-clamp-3">
-                    {item.summary}
-                  </p>
+                            {/* Bottom Image Caption Strip */}
+                            <div className="absolute inset-x-0 bottom-0 px-4 py-3 flex items-center justify-between gap-2 text-[11px] text-white">
+                              <span className="inline-flex items-center gap-1.5 font-semibold tracking-wider uppercase text-[#DECA8D]">
+                                {isAward ? (
+                                  <Award className="w-3.5 h-3.5 text-[#C6A65B] shrink-0" />
+                                ) : (
+                                  <FileCheck className="w-3.5 h-3.5 text-[#C6A65B] shrink-0" />
+                                )}
+                                <span>{isAward ? 'Award' : 'Certificate'}</span>
+                              </span>
+                              <span className="font-numeric text-white/90 shrink-0">
+                                {item.date}
+                              </span>
+                            </div>
+                          </div>
+
+                          {/* Minimal Editorial Caption */}
+                          <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3">
+                            <div className="space-y-1">
+                              <div className="flex items-center justify-between gap-2 text-[11px] text-[#77786F]">
+                                <span className="font-numeric truncate">
+                                  {item.referenceCode}
+                                </span>
+                                <span className="font-medium text-[#9B7E38] shrink-0">
+                                  Demo Sample
+                                </span>
+                              </div>
+                              <h3 className="text-base sm:text-lg font-heading font-semibold text-[#343A24] leading-snug line-clamp-2 group-hover:text-[#242918]">
+                                {item.title}
+                              </h3>
+                            </div>
+
+                            <div className="pt-2.5 border-t border-[#292B27]/10 flex items-center justify-between gap-3 text-xs">
+                              <span className="text-[#595B53] truncate">
+                                {item.issuer}
+                              </span>
+                              <span className="inline-flex items-center gap-1 font-semibold text-[#343A24] group-hover:text-[#9B7E38] transition-colors shrink-0">
+                                <span>Inspect</span>
+                                <ArrowRight className="w-3.5 h-3.5" />
+                              </span>
+                            </div>
+                          </div>
+                        </button>
+                      </article>
+                    );
+                  })}
                 </div>
-
-                {/* Footer Action */}
-                <div className="pt-3 border-t border-[#292B27]/10 flex items-center justify-between gap-3">
-                  <span className="text-xs text-[#595B53] truncate">{item.domain}</span>
-                  <button
-                    type="button"
-                    onClick={() => setSelectedRecord(item)}
-                    className="min-h-[44px] inline-flex items-center gap-1.5 text-xs font-semibold text-[#343A24] hover:text-[#9B7E38] transition-colors whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#343A24]"
-                  >
-                    <span>View Citation</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              </article>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
       </div>
 
@@ -293,6 +324,20 @@ export const CertificatesAwardsSection: React.FC<CertificatesAwardsSectionProps>
               <div className="bg-white border border-[#292B27]/15 p-6 sm:p-8 rounded-[2px] space-y-6">
                 {/* Outer Engraved Rule */}
                 <div className="border border-[#C6A65B]/50 p-5 sm:p-7 rounded-[2px] space-y-5">
+                  {/* Visual Plate Image */}
+                  <div className="relative aspect-[16/9] max-h-64 w-full overflow-hidden rounded-[2px] border border-[#292B27]/12 bg-[#ECEAE2]">
+                    <picture className="block w-full h-full">
+                      {selectedRecord.thumbnailWebp && (
+                        <source srcSet={selectedRecord.thumbnailWebp} type="image/webp" />
+                      )}
+                      <img
+                        src={selectedRecord.image}
+                        alt={selectedRecord.imageAlt}
+                        className="w-full h-full object-cover object-center"
+                      />
+                    </picture>
+                  </div>
+
                   <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-[#292B27]/10 pb-5">
                     <div className="space-y-1.5">
                       <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#9B7E38]">
@@ -358,8 +403,9 @@ export const CertificatesAwardsSection: React.FC<CertificatesAwardsSectionProps>
                     </div>
                     <div>
                       <span className="text-[#77786F] block">Location</span>
-                      <strong className="text-[#292B27] text-sm block mt-0.5">
-                        {selectedRecord.location}
+                      <strong className="text-[#292B27] text-sm inline-flex items-center gap-1.5 mt-0.5">
+                        <MapPin className="w-3.5 h-3.5 text-[#C6A65B]" />
+                        <span>{selectedRecord.location}</span>
                       </strong>
                     </div>
                   </div>

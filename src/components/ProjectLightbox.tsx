@@ -79,7 +79,7 @@ export const ProjectLightbox: React.FC<ProjectLightboxProps> = ({
     project.drawings && project.drawings.length > 0
       ? project.drawings
       : [
-          { label: '3D Visualization', type: 'render' as const, image: project.image },
+          { label: 'Architectural Elevation', type: 'exterior' as const, image: project.image },
           ...(project.cadDrawing
             ? [{ label: 'Working Drawing / CAD', type: 'floorplan' as const, image: project.cadDrawing }]
             : []),

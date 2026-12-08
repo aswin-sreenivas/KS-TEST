@@ -49,7 +49,7 @@ export const NotFound: React.FC<NotFoundProps> = ({ onNavigate }) => {
               Where would you like to go next?
             </h2>
             <p className="text-sm text-[#4A4D46] leading-relaxed">
-              The URL may have changed or been mistyped. Return to our homepage to explore our construction, land surveying, and 3D architectural design services, or reach our engineering office directly.
+              The URL may have changed or been mistyped. Return to our homepage to explore our construction and land surveying services, or reach our engineering office directly.
             </p>
           </div>
 

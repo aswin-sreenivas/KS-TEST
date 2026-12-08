@@ -21,9 +21,9 @@ export interface PageSeoConfig {
 
 export const PAGE_SEO: Record<AppRoute, PageSeoConfig> = {
   home: {
-    title: 'K S Associates | Construction Company in Feroke, Kozhikode – Survey & 3D Design',
+    title: 'K S Associates | Construction Company in Feroke, Kozhikode – Survey & Civil Engineering',
     description:
-      'K S Associates is a construction company in Feroke, Calicut offering building construction services, RCC structural works, land surveying, and 3D building design across Kerala.',
+      'K S Associates is a construction company in Feroke, Calicut offering building construction services, RCC structural works, and land surveying across Kerala.',
     image: '/og-image.jpg',
     imageAlt: 'K S Associates – Construction Company in Feroke, Calicut & Kerala',
     breadcrumbName: 'Home',
@@ -32,34 +32,34 @@ export const PAGE_SEO: Record<AppRoute, PageSeoConfig> = {
   about: {
     title: 'About K S Associates | Building Contractors in Calicut & Feroke, Kerala',
     description:
-      'About K S Associates, civil engineering and building contractors in Calicut and Feroke. Verified RCC subcontract experience at Govt. ITI Tuneri, land surveying, and 3D design.',
+      'About K S Associates, civil engineering and building contractors in Calicut and Feroke. Verified RCC subcontract experience at Govt. ITI Tuneri and land surveying.',
     image: '/og-image.jpg',
     imageAlt: 'About K S Associates – Engineering Construction & Surveying in Feroke',
     breadcrumbName: 'About',
     type: 'website',
   },
   services: {
-    title: 'Building Construction, Land Surveying & 3D Design Services in Kerala | K S Associates',
+    title: 'Building Construction & Land Surveying Services in Kerala | K S Associates',
     description:
-      'Integrated building construction services, RCC structural contracting, precision land surveying services, and 3D building design in Feroke, Kozhikode, and Calicut.',
+      'Integrated building construction services, RCC structural contracting, and precision land surveying services in Feroke, Kozhikode, and Calicut.',
     image: '/og-construction.jpg',
-    imageAlt: 'K S Associates – Construction, Land Surveying & 3D Design Services',
+    imageAlt: 'K S Associates – Construction & Land Surveying Services',
     breadcrumbName: 'Services',
     type: 'website',
   },
   projects: {
-    title: 'Construction Projects & 3D Building Design Portfolio | K S Associates Kozhikode',
+    title: 'Construction & Surveying Projects Portfolio | K S Associates Kozhikode',
     description:
-      'Explore residential, villa, apartment, and commercial building construction projects and architectural 3D visualizations by K S Associates in Feroke, Kozhikode, and Kerala.',
+      'Explore residential, villa, apartment, commercial building construction projects, and road survey works by K S Associates in Feroke, Kozhikode, and Kerala.',
     image: '/og-projects.jpg',
-    imageAlt: 'K S Associates – Architectural 3D Projects & CAD Plans Portfolio',
+    imageAlt: 'K S Associates – Construction Projects & CAD Plans Portfolio',
     breadcrumbName: 'Projects',
     type: 'website',
   },
   contact: {
-    title: 'Contact K S Associates | Construction Contractors in Feroke, Calicut (+91 92074 46666)',
+    title: 'Contact K S Associates | Construction Contractors in Feroke, Calicut (+91 99473 33150)',
     description:
-      'Contact K S Associates at Farook Hospital Complex, Feroke, Calicut – 673631, Kerala. Call +91 92074 46666 or email ksassociatesferoke@gmail.com for construction, survey & 3D design.',
+      'Contact K S Associates at Farook Hospital Complex, Feroke, Calicut – 673631, Kerala. Call +91 99473 33150 or email ksassociatesferoke@gmail.com for construction & survey.',
     image: '/og-surveying.jpg',
     imageAlt: 'Contact K S Associates Engineering Office in Feroke, Calicut',
     breadcrumbName: 'Contact',
@@ -68,7 +68,7 @@ export const PAGE_SEO: Record<AppRoute, PageSeoConfig> = {
   'not-found': {
     title: 'Page Not Found (404) | K S Associates',
     description:
-      'The requested page could not be found on K S Associates – Engineering Construction, Land Surveying & 3D Design in Feroke, Calicut.',
+      'The requested page could not be found on K S Associates – Engineering Construction & Land Surveying in Feroke, Calicut.',
     image: '/og-image.jpg',
     imageAlt: 'K S Associates – Engineering Construction & Surveying',
     breadcrumbName: 'Page Not Found',
@@ -160,11 +160,10 @@ export function buildPageJsonLd(pageKey: AppRoute): Record<string, unknown> {
           `${OFFICIAL_SITE_ORIGIN}/og-image.jpg`,
           `${OFFICIAL_SITE_ORIGIN}/og-construction.jpg`,
           `${OFFICIAL_SITE_ORIGIN}/og-surveying.jpg`,
-          `${OFFICIAL_SITE_ORIGIN}/og-3ddesign.jpg`,
           `${OFFICIAL_SITE_ORIGIN}/og-projects.jpg`,
         ],
         description:
-          'Civil engineering and construction company providing building construction services, RCC structural works, land surveying services, and 3D building design in Feroke, Calicut (Kozhikode), and across Kerala.',
+          'Civil engineering and construction company providing building construction services, RCC structural works, and land surveying services in Feroke, Calicut (Kozhikode), and across Kerala.',
         telephone: COMPANY_INFO.phone,
         email: COMPANY_INFO.email,
         address: {
@@ -200,12 +199,12 @@ export function buildPageJsonLd(pageKey: AppRoute): Record<string, unknown> {
         knowsAbout: [
           'Building Construction Services & RCC Structural Works',
           'Land Surveying Services & Boundary Demarcation',
-          '3D Building Design & Architectural Visualization',
+          'CAD Floor Plans & Municipal Site Layouts',
           'Commercial & Residential Building Construction',
         ],
         hasOfferCatalog: {
           '@type': 'OfferCatalog',
-          name: 'Engineering, Surveying & 3D Design Services',
+          name: 'Engineering Construction & Surveying Services',
           itemListElement: [
             {
               '@type': 'Offer',
@@ -231,18 +230,6 @@ export function buildPageJsonLd(pageKey: AppRoute): Record<string, unknown> {
                 areaServed: { '@type': 'City', name: 'Kozhikode' },
               },
             },
-            {
-              '@type': 'Offer',
-              itemOffered: {
-                '@type': 'Service',
-                serviceType: 'Architectural 3D Design',
-                name: '3D Building Design & Exterior Visualization',
-                description:
-                  'Photorealistic architectural 3D exterior renders, volumetric elevation studies, and CAD plan visualizations for residential and commercial buildings.',
-                provider: { '@id': orgId },
-                areaServed: { '@type': 'State', name: 'Kerala' },
-              },
-            },
           ],
         },
       },
@@ -253,7 +240,7 @@ export function buildPageJsonLd(pageKey: AppRoute): Record<string, unknown> {
         name: COMPANY_INFO.name,
         alternateName: 'KS Associates',
         description:
-          'Official corporate website of K S Associates – Construction, Land Surveying & 3D Design in Feroke, Calicut, Kerala.',
+          'Official corporate website of K S Associates – Construction & Land Surveying in Feroke, Calicut, Kerala.',
         publisher: { '@id': orgId },
         inLanguage: 'en-IN',
       },

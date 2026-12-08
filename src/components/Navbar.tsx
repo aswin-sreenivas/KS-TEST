@@ -223,9 +223,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   className="min-h-[44px] flex items-center gap-2 text-[#25D366] hover:underline py-1"
                 >
                   <MessageSquare className="w-4 h-4 shrink-0" />
-                  <span>
-                    WhatsApp: <strong className="font-numeric">{COMPANY_INFO.displayWhatsApp}</strong>
-                  </span>
+                  <span className="font-semibold">Message on WhatsApp</span>
                 </a>
               </div>
 

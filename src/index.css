@@ -89,3 +89,56 @@ h1, h2, h3, h4, h5, h6, .font-heading {
 ::-webkit-scrollbar-thumb:hover {
   background: #343A24;
 }
+
+/* Seamless Horizontal Scroll Showcase (Pure GPU Compositor Track) */
+@keyframes horizontal-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-viewport {
+  position: relative;
+  overflow-x: clip;
+  overflow-y: visible;
+  contain: layout style paint;
+}
+
+.marquee-track-slow {
+  animation: horizontal-marquee 38s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track-medium {
+  animation: horizontal-marquee 24s linear infinite;
+  will-change: transform;
+}
+
+.marquee-card {
+  contain: layout paint;
+}
+
+.marquee-paused,
+.marquee-viewport:hover .marquee-track-slow,
+.marquee-viewport:hover .marquee-track-medium,
+.marquee-viewport:focus-within .marquee-track-slow,
+.marquee-viewport:focus-within .marquee-track-medium {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-viewport {
+    overflow-x: auto;
+    scroll-behavior: smooth;
+  }
+
+  .marquee-track-slow,
+  .marquee-track-medium {
+    animation: none;
+    will-change: auto;
+  }
+}
+

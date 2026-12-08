@@ -22,7 +22,7 @@ interface ProjectsProps {
   onNavigate?: (page: PageRoute, hashSection?: string) => void;
 }
 
-type CategoryFilter = 'all' | 'commercial' | 'residential' | 'construction' | 'survey' | 'render';
+type CategoryFilter = 'all' | 'commercial' | 'residential' | 'construction' | 'survey';
 type StatusFilter = 'all' | 'Ongoing' | 'Upcoming' | 'Completed' | 'Proposed';
 
 const CATEGORY_TABS: ReadonlyArray<{ id: CategoryFilter; label: string }> = [
@@ -31,7 +31,6 @@ const CATEGORY_TABS: ReadonlyArray<{ id: CategoryFilter; label: string }> = [
   { id: 'residential', label: 'Residential & Villas' },
   { id: 'construction', label: 'EPC & Construction' },
   { id: 'survey', label: 'Road & Site Surveys' },
-  { id: 'render', label: '3D Render Studies' },
 ];
 
 export const Projects: React.FC<ProjectsProps> = ({
@@ -56,8 +55,6 @@ export const Projects: React.FC<ProjectsProps> = ({
         matchesCategory = proj.category === 'construction';
       } else if (activeFilter === 'survey') {
         matchesCategory = proj.category === 'survey';
-      } else if (activeFilter === 'render') {
-        matchesCategory = proj.category === '3d-design' && !proj.hasBlueprintPlaceholder;
       }
 
       const matchesStatus = statusFilter === 'all' || proj.status === statusFilter;
@@ -78,7 +75,7 @@ export const Projects: React.FC<ProjectsProps> = ({
               Projects & Portfolio
             </h1>
             <p className="text-base sm:text-lg text-white/85 font-normal leading-relaxed">
-              Explore our architectural 3D visualizations, commercial proposals, residential villas, and documented civil subcontract works.
+              Explore our commercial developments, residential villas, land surveying assignments, and documented civil subcontract works.
             </p>
           </div>
         </div>
@@ -225,7 +222,7 @@ export const Projects: React.FC<ProjectsProps> = ({
                         )}
                         <img
                           src={project.image}
-                          alt={`${project.title} in ${project.location} — ${project.projectType} visualization`}
+                          alt={`${project.title} in ${project.location} — ${project.projectType} exterior elevation`}
                           width={1280}
                           height={778}
                           loading="lazy"

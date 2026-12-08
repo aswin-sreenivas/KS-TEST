@@ -183,12 +183,10 @@ export default function App() {
   const handleEnquireFromLightbox = useCallback(
     (project: ProjectItem) => {
       setSelectedProject(null);
-      if (project.category === 'construction') {
-        setContactDefaultService('Construction');
-      } else if (project.category === 'survey') {
+      if (project.category === 'survey') {
         setContactDefaultService('Survey');
       } else {
-        setContactDefaultService('3D Design');
+        setContactDefaultService('Construction');
       }
       handleNavigate('contact');
     },
@@ -342,7 +340,7 @@ export default function App() {
           </button>
         )}
 
-        {/* Interactive Project Lightbox with Drawings & 3D Sheets */}
+        {/* Interactive Project Lightbox with Drawings & Plan Sheets */}
         {selectedProject && (
           <Suspense fallback={null}>
             <ProjectLightbox

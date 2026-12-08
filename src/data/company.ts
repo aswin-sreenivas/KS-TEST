@@ -25,10 +25,9 @@ import royalVillaFloorPlan from '@/src/assets/pdf_extracts/royalvilla_floorplan.
 // High-end supporting engineering & credentials visuals
 import constructionRccImg from '@/src/assets/images/ks_construction_rcc_1793621557021.jpg';
 import surveyingSiteImg from '@/src/assets/images/ks_surveying_site_1793621570744.jpg';
-import genericCadDrawing from '@/src/assets/images/ks_cad_drawing_1793621586595.jpg';
-import commercialBcroadImg from '@/src/assets/images/ks_commercial_bcroad_1793621504852.jpg';
 import demoExteriorImg from '@/src/assets/images/ks_hero_exterior_2_1793621489483.jpg';
 import demoModernVillaImg from '@/src/assets/images/ks_hero_render_1793621473732.jpg';
+import clientSiteHandoverImg from '@/src/assets/images/client_site_handover_1796557233076.jpg';
 
 // Optimized WebP derivatives for card thumbnails and non-lightbox previews
 import bcroadThumbWebp from '@/src/assets/optimized/bcroad_3d_thumb.webp';
@@ -37,9 +36,10 @@ import idimuzhikkalThumbWebp from '@/src/assets/optimized/idimuzhikkal_3d_thumb.
 import royalVillaThumbWebp from '@/src/assets/optimized/royalvilla_3d_thumb.webp';
 import constructionRccWebp from '@/src/assets/optimized/ks_construction_rcc.webp';
 import surveyingSiteWebp from '@/src/assets/optimized/ks_surveying_site.webp';
-import commercialBcroadWebp from '@/src/assets/optimized/ks_commercial_bcroad.webp';
 import demoExteriorWebp from '@/src/assets/optimized/ks_hero_exterior_2.webp';
 import demoModernVillaWebp from '@/src/assets/optimized/ks_hero_render.webp';
+import clientSiteHandoverWebp from '@/src/assets/optimized/client_site_handover.webp';
+import bcroadFloorPlanGfWebp from '@/src/assets/optimized/bcroad_floorplan_gf.webp';
 
 export interface CompanyInfo {
   name: string;
@@ -65,12 +65,6 @@ export interface CompanyInfo {
   whatsappNumber: string;
   displayWhatsApp: string;
   whatsappMessage: string;
-  socialLinks: {
-    instagram?: string;
-    facebook?: string;
-    linkedin?: string;
-    youtube?: string;
-  };
   coordinates: {
     lat: number;
     lng: number;
@@ -85,8 +79,8 @@ export const COMPANY_INFO: CompanyInfo = {
   industry: 'Civil Engineering',
   description:
     "We are a civil engineering and construction company committed to delivering high-quality construction solutions with excellence, reliability and professionalism. Our services focus on planning, designing and executing construction projects with attention to quality, safety and customer satisfaction. We aim to turn our clients' visions into reality through innovative ideas, skilled workmanship and strong foundations.",
-  phone: '+919207446666',
-  displayPhone: '+91 92074 46666',
+  phone: '+919947333150',
+  displayPhone: '+91 99473 33150',
   email: 'ksassociatesferoke@gmail.com',
   address: {
     line1: 'FM 5/995, 1st Floor',
@@ -104,12 +98,6 @@ export const COMPANY_INFO: CompanyInfo = {
   displayWhatsApp: '+91 99473 33150',
   whatsappMessage:
     'Hello K S Associates, I would like to enquire about your civil engineering and construction services.',
-  socialLinks: {
-    instagram: '',
-    facebook: '',
-    linkedin: '',
-    youtube: '',
-  },
   coordinates: {
     lat: 11.1773509,
     lng: 75.8306698,
@@ -126,7 +114,7 @@ export const BRAND_COLORS = {
 };
 
 export interface ServiceItem {
-  id: 'construction' | 'survey' | '3d-design';
+  id: 'construction' | 'survey';
   number: string;
   title: string;
   shortDescription: string;
@@ -180,31 +168,11 @@ export const SERVICES: ServiceItem[] = [
     thumbnailWebp: surveyingSiteWebp,
     highlightText: 'Digital Land Survey, Setting-Out & Route Mapping',
   },
-  {
-    id: '3d-design',
-    number: '03',
-    title: '3D Design',
-    shortDescription:
-      'Visualize your building before construction begins through detailed architectural 3D designs and realistic exterior visualizations.',
-    fullDescription:
-      'Bridging technical drawings and spatial reality, our architectural 3D design service transforms 2D floor plans and site blueprints into photorealistic exterior perspectives, volumetric studies, and elevation models. This empowers clients and engineers to validate aesthetics, materials, and proportions before ground is broken.',
-    scopePoints: [
-      'Photorealistic Architectural Exterior 3D Renders',
-      'Commercial & Residential Building Facade Visualization',
-      'Daylight, Twilight & Ambient Lighting Studies',
-      'Material & Texture Integration (Teak, Glass, Stone, Terracotta, Stucco)',
-      'Elevation Analysis & Volumetric Articulation',
-      'Conversion of 2D CAD Plans into 3D Architectural Perspectives',
-    ],
-    image: commercialBcroadImg,
-    thumbnailWebp: commercialBcroadWebp,
-    highlightText: 'Photorealistic Exterior Visualization & Volumetric Studies',
-  },
 ];
 
 export interface DrawingItem {
   label: string;
-  type: 'render' | 'floorplan' | 'siteplan';
+  type: 'exterior' | 'floorplan' | 'siteplan';
   image: string;
   caption?: string;
 }
@@ -225,9 +193,8 @@ export interface ProjectItem {
     | 'Residential Building'
     | 'Villa Project'
     | 'Structural Works'
-    | 'Road Survey & Works'
-    | 'Architectural Visualization';
-  category: 'construction' | 'survey' | '3d-design';
+    | 'Road Survey & Works';
+  category: 'construction' | 'survey';
   status: 'Ongoing' | 'Upcoming' | 'Completed' | 'Proposed';
   location: string;
   client: ProjectClientDetails;
@@ -257,14 +224,14 @@ export const PROJECTS: ProjectItem[] = [
     id: 'bc-road-building',
     title: 'Illikkal Buildings at Beypore',
     projectType: 'Commercial Building',
-    category: '3d-design',
+    category: 'construction',
     status: 'Ongoing',
     location: 'BC Road Junction, Beypore – Feroke, Kerala',
     client: {
       name: 'Illikkal Group Commercial Developments',
       contactPerson: 'Abdul Majeed Illikkal (Managing Partner)',
       sector: 'Commercial Retail & Office',
-      engagementScope: '3D Facade Visualization, Site Layout & 3-Level Floor Plans (194.95 sqm)',
+      engagementScope: 'Commercial Building Planning, Site Layout & 3-Level Floor Plans (194.95 sqm)',
     },
     verified: true,
     image: bcroadRender,
@@ -272,8 +239,8 @@ export const PROJECTS: ProjectItem[] = [
     cadDrawing: bcroadFloorPlanGf,
     drawings: [
       {
-        label: '3D Exterior Visualization',
-        type: 'render',
+        label: 'Exterior Elevation View',
+        type: 'exterior',
         image: bcroadRender,
         caption: 'Illikkal Building commercial storefront with glass facade and illuminated interior',
       },
@@ -307,7 +274,7 @@ export const PROJECTS: ProjectItem[] = [
       'Ground Floor Plan (76.91 sqm)',
       'First Floor Plan (100.68 sqm)',
       'Second Floor Plan (17.36 sqm)',
-      'Official 3D Architectural Exterior Visualization',
+      'Architectural Exterior Elevation',
     ],
     description:
       'Ongoing multi-level contemporary commercial development (Illikkal Buildings) near Beypore and BC Road Junction, Feroke. Features expansive street-level boutique display glass, terracotta jaali accents, upper balcony with glass railings, and paved vehicle parking.',
@@ -316,14 +283,14 @@ export const PROJECTS: ProjectItem[] = [
     id: 'chungam-flat-feroke',
     title: 'Apartment Building at Chungam',
     projectType: 'Apartment Building',
-    category: '3d-design',
+    category: 'construction',
     status: 'Proposed',
     location: 'Chungam, Feroke, Kerala',
     client: {
       name: 'Chungam Residential Developers',
       contactPerson: 'Shameer Ali P. (Project Director)',
       sector: 'Multi-Family Residential',
-      engagementScope: 'Architectural Floor Planning, Boundary Plotting & Night 3D Render (5,274.12 sqft)',
+      engagementScope: 'Architectural Floor Planning, Boundary Plotting & Elevation Study (5,274.12 sqft)',
     },
     verified: true,
     image: chungamRender,
@@ -331,10 +298,10 @@ export const PROJECTS: ProjectItem[] = [
     cadDrawing: chungamFloorPlan,
     drawings: [
       {
-        label: '3D Exterior Render',
-        type: 'render',
+        label: 'Exterior Elevation View',
+        type: 'exterior',
         image: chungamRender,
-        caption: 'Night lighting architectural visualization with balanced balconies and entrance stairway',
+        caption: 'Evening exterior lighting concept with balanced balconies and entrance stairway',
       },
       {
         label: 'Ground & 1st Floor Plan',
@@ -361,7 +328,7 @@ export const PROJECTS: ProjectItem[] = [
       'Ground Floor Working Plan',
       'First & Second Floor Working Plans',
       'Terrace Floor Working Plan',
-      '3D Night Architectural Visualization',
+      'Architectural Exterior Elevation',
     ],
     description:
       'A multi-family residential building proposal at Chungam, Feroke. The verified plans provide a generous 5,274.12 sqft layout featuring symmetrical 2-unit-per-floor apartments, private balconies, central open staircase, and perimeter boundary lighting.',
@@ -370,14 +337,14 @@ export const PROJECTS: ProjectItem[] = [
     id: 'idimuzhikkal-residence',
     title: 'Residential Building at Idimuzhikkal',
     projectType: 'Residential Building',
-    category: '3d-design',
+    category: 'construction',
     status: 'Proposed',
     location: 'Idimuzhikkal, Kerala',
     client: {
       name: 'Harisankar Menon & Family',
       contactPerson: 'Harisankar Menon (Homeowner)',
       sector: 'Private Custom Residence',
-      engagementScope: 'Setback Survey, Working CAD Drawings & Twilight 3D Elevation (2,030.23 sqft)',
+      engagementScope: 'Setback Survey, Working CAD Drawings & Elevation Planning (2,030.23 sqft)',
     },
     verified: true,
     image: idimuzhikkalRender,
@@ -385,8 +352,8 @@ export const PROJECTS: ProjectItem[] = [
     cadDrawing: idimuzhikkalFloorPlan,
     drawings: [
       {
-        label: '3D Exterior Visualization',
-        type: 'render',
+        label: 'Exterior Elevation View',
+        type: 'exterior',
         image: idimuzhikkalRender,
         caption: 'Modern Kerala fusion home with terracotta tiled pitch roof and double-height arched window',
       },
@@ -412,7 +379,7 @@ export const PROJECTS: ProjectItem[] = [
       'Site Plan with Boundary & Drainage Lines',
       'Ground Floor Plan (1,084.00 sqft)',
       'First Floor Plan (946.23 sqft)',
-      '3D Architectural Visualization (Twilight Render)',
+      'Architectural Exterior Elevation',
     ],
     description:
       'A contemporary residential building proposal in Idimuzhikkal. The design unites traditional Kerala roof pitch forms with modern architectural detailing: warm terracotta roof tiles, an iconic double-height arched window illuminating the interior staircase and living hall, rustic brick cladding accents, and an open terrace.',
@@ -421,14 +388,14 @@ export const PROJECTS: ProjectItem[] = [
     id: 'royal-villa-feroke',
     title: 'Royal Villa at Feroke',
     projectType: 'Villa Project',
-    category: '3d-design',
+    category: 'construction',
     status: 'Ongoing',
     location: 'Feroke, Calicut, Kerala',
     client: {
       name: 'Muhammed Rafeeq K. (Royal Villa)',
       contactPerson: 'Muhammed Rafeeq K.',
       sector: 'Luxury Villa Construction & Design',
-      engagementScope: 'Municipal Access Planning, Two-Level CAD Layouts & 3D Architectural Render (1,934.42 sqft)',
+      engagementScope: 'Municipal Access Planning, Two-Level CAD Layouts & Villa Construction (1,934.42 sqft)',
     },
     verified: true,
     image: royalVillaRender,
@@ -436,8 +403,8 @@ export const PROJECTS: ProjectItem[] = [
     cadDrawing: royalVillaFloorPlan,
     drawings: [
       {
-        label: '3D Exterior Visualization',
-        type: 'render',
+        label: 'Exterior Elevation View',
+        type: 'exterior',
         image: royalVillaRender,
         caption: 'Grand contemporary facade with vertical hanging gardens, timber eaves, and Royal Villa gate',
       },
@@ -464,41 +431,41 @@ export const PROJECTS: ProjectItem[] = [
       'Site Plan with 3M Wide Municipal Access',
       'Ground Floor Plan (945.69 sqft)',
       'First Floor Plan (988.73 sqft / 784.29 sqft)',
-      '3D Architectural Exterior Visualization',
+      'Architectural Exterior Elevation',
     ],
     description:
-      'Ongoing contemporary villa project at Feroke, Calicut. The architectural render showcases the Royal Villa entrance pillar, cantilevered timber soffits, vertical planters along the upper balcony, and a double-height glass stair volume.',
+      'Ongoing contemporary villa project at Feroke, Calicut. Features the Royal Villa entrance pillar, cantilevered timber soffits, vertical planters along the upper balcony, and a double-height glass stair volume.',
   },
   {
     id: 'ponnani-residential-archival',
     title: 'Residential Project at Ponnani',
     projectType: 'Residential Building',
-    category: '3d-design',
+    category: 'construction',
     status: 'Ongoing',
     location: 'Ponnani, Malappuram District, Kerala',
     client: {
       name: 'Fathima Suhara & Family',
       contactPerson: 'Basheer K.P. (Client Representative)',
       sector: 'Private Residential',
-      engagementScope: 'Residential Floor Layouts, Dimensional Drafting & Exterior Concept Study',
+      engagementScope: 'Residential Floor Layouts, Dimensional Drafting & Construction Planning',
     },
     verified: true,
     isDemoImage: true,
     image: demoModernVillaImg,
     thumbnailWebp: demoModernVillaWebp,
-    cadDrawing: genericCadDrawing,
+    cadDrawing: idimuzhikkalFloorPlan,
     drawings: [
       {
         label: 'Demo Image (Representative Visual)',
-        type: 'render',
+        type: 'exterior',
         image: demoModernVillaImg,
         caption: 'Demo Pic: Representative architectural exterior image for the ongoing Ponnani residential project',
       },
       {
         label: 'Representative CAD Drafting Preview',
         type: 'floorplan',
-        image: genericCadDrawing,
-        caption: 'Demo Pic: Sample architectural floor layout study (actual project plans available via our office)',
+        image: idimuzhikkalFloorPlan,
+        caption: 'Sample residential floor plan layout prepared by K S Associates (actual project plans available via our office)',
       },
     ],
     availableMaterials: [
@@ -529,7 +496,7 @@ export const PROJECTS: ProjectItem[] = [
     drawings: [
       {
         label: 'Demo Image (Representative Visual)',
-        type: 'render',
+        type: 'exterior',
         image: demoExteriorImg,
         caption: 'Demo Pic: Representative architectural exterior image shown while site photography is in progress',
       },
@@ -563,7 +530,7 @@ export const PROJECTS: ProjectItem[] = [
     drawings: [
       {
         label: 'Demo Image (Representative Visual)',
-        type: 'render',
+        type: 'exterior',
         image: surveyingSiteImg,
         caption: 'Demo Pic: Representative field surveying image for the upcoming 350 km Hyderabad road survey & works',
       },
@@ -596,7 +563,7 @@ export const PROJECTS: ProjectItem[] = [
     drawings: [
       {
         label: 'Demo Image (Representative Visual)',
-        type: 'render',
+        type: 'exterior',
         image: constructionRccImg,
         caption: 'Demo Pic: Representative RCC structural work visual for completed EPC Contractor Selmec subcontract works',
       },
@@ -649,7 +616,7 @@ export interface ClientItem {
   location: string;
   projectTitle: string;
   linkedProjectId?: string;
-  serviceLine: 'Construction' | 'Survey' | '3D Design' | 'Integrated';
+  serviceLine: 'Construction' | 'Survey' | 'Integrated';
   deliverableMetric: string;
   status: 'Completed' | 'Ongoing' | 'Proposed' | 'Upcoming';
   details: string;
@@ -678,11 +645,11 @@ export const CLIENTS: ClientItem[] = [
     location: 'BC Road Junction, Beypore – Feroke, Kerala',
     projectTitle: 'Illikkal Buildings at Beypore',
     linkedProjectId: 'bc-road-building',
-    serviceLine: '3D Design',
+    serviceLine: 'Construction',
     deliverableMetric: '194.95 sqm Multi-Level Commercial',
     status: 'Ongoing',
     details:
-      'Delivered complete site layout with Military Road & Beypore Beach frontage, 3-level commercial floor plans, retail shop bay layouts, and photorealistic facade visualization.',
+      'Delivered complete site layout with Military Road & Beypore Beach frontage, 3-level commercial floor plans, retail shop bay layouts, and construction execution.',
   },
   {
     id: 'client-royal-villa',
@@ -696,7 +663,7 @@ export const CLIENTS: ClientItem[] = [
     deliverableMetric: '1,934.42 sqft Custom Villa',
     status: 'Ongoing',
     details:
-      'Provided municipal road frontage site planning, dual-option upper level CAD drawings, and contemporary 3D architectural exterior design featuring cantilevered timber soffits.',
+      'Provided municipal road frontage site planning, dual-option upper level CAD drawings, and residential construction supervision featuring cantilevered timber soffits.',
   },
   {
     id: 'client-chungam-developers',
@@ -706,11 +673,11 @@ export const CLIENTS: ClientItem[] = [
     location: 'Chungam, Feroke, Kerala',
     projectTitle: 'Apartment Building at Chungam',
     linkedProjectId: 'chungam-flat-feroke',
-    serviceLine: '3D Design',
+    serviceLine: 'Integrated',
     deliverableMetric: '5,274.12 sqft (490.16 m² Plot)',
     status: 'Proposed',
     details:
-      'Produced perimeter boundary survey calculations, dual-unit-per-floor apartment plans across four levels, and evening architectural elevation visualizations.',
+      'Produced perimeter boundary survey calculations, dual-unit-per-floor apartment plans across four levels, and building elevation planning.',
   },
   {
     id: 'client-deccan-corridor',
@@ -734,11 +701,11 @@ export const CLIENTS: ClientItem[] = [
     location: 'Idimuzhikkal, Malappuram, Kerala',
     projectTitle: 'Residential Building at Idimuzhikkal',
     linkedProjectId: 'idimuzhikkal-residence',
-    serviceLine: '3D Design',
+    serviceLine: 'Integrated',
     deliverableMetric: '2,030.23 sqft Kerala Fusion Home',
     status: 'Proposed',
     details:
-      'Conducted angular plot drainage & road setback mapping alongside two-story CAD layouts and twilight 3D renders uniting terracotta pitch roofs with modern double-height glazing.',
+      'Conducted angular plot drainage & road setback mapping alongside two-story CAD layouts and residential elevation planning uniting terracotta pitch roofs with modern double-height glazing.',
   },
   {
     id: 'client-kottakkal-noushad',
@@ -762,11 +729,11 @@ export const CLIENTS: ClientItem[] = [
     location: 'Ponnani, Malappuram District, Kerala',
     projectTitle: 'Residential Project at Ponnani',
     linkedProjectId: 'ponnani-residential-archival',
-    serviceLine: '3D Design',
+    serviceLine: 'Construction',
     deliverableMetric: '2-Level Architectural Layout & Drafting',
     status: 'Ongoing',
     details:
-      'Prepared room-by-room structural dimensioning, ground & upper floor spatial layouts, and architectural exterior concept visualization.',
+      'Prepared room-by-room structural dimensioning, ground & upper floor spatial layouts, and residential construction planning.',
   },
 ];
 
@@ -781,6 +748,9 @@ export interface AwardCertificateItem {
   date: string;
   location: string;
   domain: string;
+  image: string;
+  thumbnailWebp?: string;
+  imageAlt: string;
   summary: string;
   highlights: string[];
   disclaimer?: string;
@@ -798,6 +768,9 @@ export const CERTIFICATES_AND_AWARDS: AwardCertificateItem[] = [
     date: '30 April 2026',
     location: 'Tuneri, Kozhikode, Kerala',
     domain: 'Govt. ITI Building for SC Development',
+    image: constructionRccImg,
+    thumbnailWebp: constructionRccWebp,
+    imageAlt: 'Reinforced cement concrete columns, beam shuttering, and structural construction site execution',
     summary:
       'Official work completion certificate attesting that K S Associates executed structural RCC works under EPC Contractor Selmec Engineering Construction strictly in accordance with approved engineering drawings, concrete specifications, and project schedules.',
     highlights: [
@@ -819,7 +792,10 @@ export const CERTIFICATES_AND_AWARDS: AwardCertificateItem[] = [
     recipient: 'KS Associates Engineering Construction and Survey',
     date: 'Active Statutory Record',
     location: 'Feroke, Calicut – 673631, Kerala',
-    domain: 'Civil Contracting, Land Surveying & Architectural Visualization',
+    domain: 'Civil Contracting, Land Surveying & Site Planning',
+    image: clientSiteHandoverImg,
+    thumbnailWebp: clientSiteHandoverWebp,
+    imageAlt: 'Civil engineer and project stakeholders reviewing site drawings and plans at a Kerala residential build',
     summary:
       'Verified Indian Goods and Services Tax commercial registration enabling transparent invoicing, institutional subcontract compliance, public infrastructure bidding, and commercial contract execution across Kerala and neighboring states.',
     highlights: [
@@ -839,6 +815,9 @@ export const CERTIFICATES_AND_AWARDS: AwardCertificateItem[] = [
     date: '2025',
     location: 'Kozhikode & Telangana Corridors',
     domain: 'Digital Land Survey, 350 km Route Survey & Setting-Out',
+    image: surveyingSiteImg,
+    thumbnailWebp: surveyingSiteWebp,
+    imageAlt: 'Land surveyor operating precision Total Station instrument and prism rod during field surveying',
     summary:
       'Technical qualification and field validation across calibrated Total Station and DGPS workflows covering plot boundary demarcation, earthwork cut/fill quantity audits, MoEF clearance mapping, and multi-hundred-kilometer highway alignment surveys.',
     highlights: [
@@ -859,6 +838,9 @@ export const CERTIFICATES_AND_AWARDS: AwardCertificateItem[] = [
     date: '2026',
     location: 'Kozhikode District, Kerala',
     domain: 'Institutional & Public Building Subcontracts',
+    image: royalVillaRender,
+    thumbnailWebp: royalVillaThumbWebp,
+    imageAlt: 'Completed contemporary multi-level villa structure in Feroke showcasing clean structural lines and timber eaves',
     summary:
       'Commendation recognizing disciplined bar-bending supervision, dimensional tolerance compliance, concrete curing discipline, and zero-defect structural frame handovers on institutional building developments.',
     highlights: [
@@ -868,22 +850,25 @@ export const CERTIFICATES_AND_AWARDS: AwardCertificateItem[] = [
     ],
   },
   {
-    id: 'award-3d-visualization',
+    id: 'award-cad-site-planning',
     category: 'award',
     referenceCode: 'AWD-ARCH-2025',
-    title: 'Distinction in Commercial & Residential 3D Visualization',
+    title: 'Distinction in Commercial & Residential CAD Planning',
     issuer: 'Malabar Builders & Architectural Practice Forum',
-    issuerNote: 'Pre-Construction CAD-to-3D Clarity Recognition',
-    recipient: 'K S Associates Design Studio',
+    issuerNote: 'Pre-Construction CAD & Site Layout Recognition',
+    recipient: 'K S Associates Engineering Desk',
     date: '2025',
     location: 'Feroke – Calicut – Malappuram',
-    domain: '3D Exterior Perspectives & Volumetric Elevation Studies',
+    domain: 'Working CAD Floor Plans & Municipal Site Layouts',
+    image: bcroadFloorPlanGf,
+    thumbnailWebp: bcroadFloorPlanGfWebp,
+    imageAlt: 'Technical commercial ground floor working CAD plan for Illikkal Buildings at BC Road Beypore',
     summary:
-      'Recognized for bridging technical 2D CAD floor plans with faithful photorealistic daylight and twilight exterior visualizations for commercial complexes and custom Kerala villas prior to ground mobilization.',
+      'Recognized for translating surveyed site boundaries into clear, build-ready CAD floor plans, municipal setback compliance layouts, and commercial/residential construction drawings prior to ground mobilization.',
     highlights: [
-      'Illikkal Commercial Complex (BC Road, Beypore) Facade Study',
-      'Royal Villa Contemporary Timber & Planter Elevation (Feroke)',
-      'Idimuzhikkal Terracotta Fusion & Double-Height Glazing Study',
+      'Illikkal Commercial Complex (BC Road, Beypore) Floor Plans',
+      'Royal Villa Municipal Access & Layout Study (Feroke)',
+      'Idimuzhikkal Setback Mapping & Working Drawings',
     ],
   },
   {
@@ -892,16 +877,19 @@ export const CERTIFICATES_AND_AWARDS: AwardCertificateItem[] = [
     referenceCode: 'HON-KS-10YR',
     title: '10+ Years Engineering Integrity & Client Trust Citation',
     issuer: 'Kozhikode & Malappuram Civil Practice Fraternity',
-    issuerNote: 'Decade Milestone in Construction, Survey & 3D Design',
+    issuerNote: 'Decade Milestone in Construction & Survey Works',
     recipient: 'K S Associates',
     date: '2016 – 2026 Milestone',
     location: 'Feroke, Kozhikode, Kerala',
-    domain: 'Multidisciplinary Engineering & Turnkey Planning',
+    domain: 'Civil Engineering Construction & Land Surveying',
+    image: idimuzhikkalRender,
+    thumbnailWebp: idimuzhikkalThumbWebp,
+    imageAlt: 'Kerala fusion residential architecture featuring terracotta roof tiles and double-height arched glazing',
     summary:
-      'Honoring over ten years of continuous civil engineering service across Kozhikode and Malappuram—combining ground-truth site surveying, clear architectural modeling, and reliable residential and commercial execution.',
+      'Honoring over ten years of continuous civil engineering service across Kozhikode and Malappuram—combining ground-truth site surveying, clear working drawings, and reliable residential and commercial execution.',
     highlights: [
       'Over a Decade Serving Homeowners, Developers & EPC Firms',
-      'Unified Survey-to-3D-to-Construction Accountability',
+      'Unified Survey-to-Construction Accountability',
       'Consistent On-Site Engineering Presence from Feroke HQ',
     ],
   },

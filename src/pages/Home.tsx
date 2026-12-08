@@ -10,15 +10,15 @@ import { PageRoute, ServiceCategory } from '../types/app';
 import { CertificatesAwardsSection } from '../components/CertificatesAwardsSection';
 import heroImg1 from '@/src/assets/images/ks_hero_render_1793621473732.jpg';
 import heroImg2 from '@/src/assets/images/ks_hero_exterior_2_1793621489483.jpg';
-import introVillaImg from '@/src/assets/images/ks_royal_villa_1793621531673.jpg';
+import ceoPortraitImg from '@/src/assets/images/ks_ceo_portrait_1796729518030.jpg';
+import managerPortraitImg from '@/src/assets/images/ks_manager_portrait_1796734220698.jpg';
 import heroImg1Webp from '@/src/assets/optimized/ks_hero_render.webp';
 import heroImg2Webp from '@/src/assets/optimized/ks_hero_exterior_2.webp';
-import introVillaWebp from '@/src/assets/optimized/ks_royal_villa.webp';
+import ceoPortraitWebp from '@/src/assets/optimized/ks_ceo_portrait.webp';
+import managerPortraitWebp from '@/src/assets/optimized/ks_manager_portrait.webp';
 import {
   ArrowRight,
-  Building2,
-  Compass,
-  Box,
+  CheckCircle2,
   MapPin,
   ArrowUpRight,
   UserCheck,
@@ -34,19 +34,18 @@ const HERO_SLIDES = [
   {
     img: heroImg1,
     webp: heroImg1Webp,
-    caption: 'Contemporary tropical modernist residence 3D exterior architectural visualization in Kerala',
+    caption: 'Contemporary tropical modernist residence exterior architecture in Kerala',
   },
   {
     img: heroImg2,
     webp: heroImg2Webp,
-    caption: 'Cantilevered residential architectural pavilion volumetric elevation rendering in Calicut',
+    caption: 'Cantilevered residential architectural pavilion exterior elevation in Calicut',
   },
 ] as const;
 
 const SERVICE_ID_TO_CATEGORY: Record<ServiceItem['id'], ServiceCategory> = {
   construction: 'Construction',
   survey: 'Survey',
-  '3d-design': '3D Design',
 };
 
 const ENGINEERING_PILLARS = [
@@ -66,9 +65,9 @@ const ENGINEERING_PILLARS = [
       'Documented subcontract structural works on major institutional buildings including RCC foundations, columns, beams, and slabs.',
   },
   {
-    title: 'Photorealistic Architectural 3D',
+    title: 'Precision Site Surveying & Mapping',
     description:
-      'High-fidelity visualizations enable clients and engineers to preview daylighting, elevations, and finishes before casting concrete.',
+      'Total Station and DGPS workflows verify property lines, levels, and corridor baselines prior to excavation and construction.',
   },
   {
     title: 'Attention to Structural Quality',
@@ -143,7 +142,7 @@ export const Home: React.FC<HomeProps> = ({
 
             {/* Supporting Text */}
             <p className="text-sm sm:text-base text-white/90 font-normal max-w-xl leading-snug sm:leading-relaxed">
-              10+ years of industry experience in construction, surveying &amp; 3D design.
+              10+ years of industry experience in civil construction &amp; land surveying.
             </p>
 
             {/* CTA Buttons */}
@@ -170,104 +169,168 @@ export const Home: React.FC<HomeProps> = ({
         </div>
       </section>
 
-      {/* ===================== COMPANY INTRODUCTION ===================== */}
-      <section id="intro-section" className="py-20 sm:py-28 bg-[#F5F4EF] border-b border-[#292B27]/10">
-        <div className="corporate-container">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-            {/* Text Column */}
-            <div className="lg:col-span-7 space-y-6">
-              <div className="space-y-2">
-                <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#9B7E38]">
-                  Engineering Practice · Feroke, Calicut
-                </span>
-                <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-heading font-semibold text-[#343A24] leading-tight">
-                  Engineering with Purpose. <br />
-                  Building with Precision.
-                </h2>
-              </div>
+      {/* ===================== VISION, MISSION & CORE VALUES ===================== */}
+      <section id="intro-section" className="py-16 sm:py-24 bg-[#F5F4EF] border-b border-[#292B27]/10">
+        <div className="corporate-container space-y-10">
+          {/* Clean Horizontal Section Header */}
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="space-y-2 max-w-2xl">
+              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#9B7E38]">
+                Engineering Purpose · Feroke, Calicut
+              </span>
+              <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-heading font-semibold text-[#343A24] leading-tight">
+                Vision, Mission &amp; Core Values
+              </h2>
+            </div>
 
-              <div className="space-y-4 text-[15px] sm:text-base text-[#4A4D46] leading-relaxed">
-                <p>
-                  <strong className="text-[#292B27]">{COMPANY_INFO.fullName}</strong> is a civil engineering and construction company committed to delivering high-quality construction solutions with excellence, reliability and professionalism across Kerala.
+            <button
+              type="button"
+              onClick={() => onNavigate('about')}
+              className="min-h-[44px] inline-flex items-center gap-2 text-xs uppercase tracking-widest font-semibold text-[#343A24] hover:text-[#9B7E38] transition-colors duration-150 group self-start md:self-auto focus:outline-none focus-visible:ring-2 focus-visible:ring-[#343A24]"
+            >
+              <span>About Leadership &amp; Practice</span>
+              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+            </button>
+          </div>
+
+          {/* Horizontal 3-Column Layout: Vision, Mission & Core Values */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+            {/* 01 · VISION */}
+            <div className="bg-white p-6 sm:p-7 rounded-[2px] border border-[#292B27]/10 border-t-2 border-t-[#C6A65B] flex flex-col justify-between space-y-4">
+              <div className="space-y-3">
+                <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#292B27]/10">
+                  <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#9B7E38]">
+                    Our Vision
+                  </span>
+                  <span className="font-numeric text-xs text-[#343A24]">01</span>
+                </div>
+                <p className="text-xs sm:text-sm text-[#4A4D46] leading-relaxed">
+                  To be among Kerala&apos;s most trusted civil engineering and land surveying practices—recognized for structural reliability, clear planning, and enduring landmarks built on strong foundations.
                 </p>
-                <p>
-                  Our services focus on planning, designing and executing construction projects with strict attention to quality, safety and customer satisfaction. We aim to turn our clients' visions into reality through innovative ideas, skilled workmanship and strong foundations.
-                </p>
               </div>
-
-              {/* 3 Core Pillars Pill-less Clean List */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-4 border-t border-[#292B27]/10">
-                <div className="space-y-1.5">
-                  <div className="flex items-center gap-2 text-xs font-semibold text-[#343A24]">
-                    <Building2 className="w-4 h-4 text-[#C6A65B] shrink-0" />
-                    <span><span className="font-numeric">01.</span> Construction</span>
-                  </div>
-                  <p className="text-xs text-[#595B53] leading-relaxed">
-                    RCC foundations, columns, beams, slabs, and planned structural execution.
-                  </p>
-                </div>
-
-                <div className="space-y-1.5">
-                  <div className="flex items-center gap-2 text-xs font-semibold text-[#343A24]">
-                    <Compass className="w-4 h-4 text-[#C6A65B] shrink-0" />
-                    <span><span className="font-numeric">02.</span> Survey</span>
-                  </div>
-                  <p className="text-xs text-[#595B53] leading-relaxed">
-                    Topographic site measurement, boundary demarcation, and baseline setting.
-                  </p>
-                </div>
-
-                <div className="space-y-1.5">
-                  <div className="flex items-center gap-2 text-xs font-semibold text-[#343A24]">
-                    <Box className="w-4 h-4 text-[#C6A65B] shrink-0" />
-                    <span><span className="font-numeric">03.</span> 3D Design</span>
-                  </div>
-                  <p className="text-xs text-[#595B53] leading-relaxed">
-                    Photorealistic 3D exterior renders and spatial volumetric analysis.
-                  </p>
-                </div>
-              </div>
-
-              <div className="pt-2">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('about')}
-                  className="min-h-[44px] inline-flex items-center gap-2 text-xs uppercase tracking-widest font-semibold text-[#343A24] hover:text-[#9B7E38] transition-colors duration-150 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#343A24]"
-                >
-                  <span>Learn About Our Approach & Credentials</span>
-                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                </button>
+              <div className="text-[11px] font-medium text-[#595B53]">
+                Enduring Landmarks &amp; Trust
               </div>
             </div>
 
-            {/* Architectural Visual Column — Distinct image from Hero */}
-            <div className="lg:col-span-5">
-              <div className="relative">
-                <div className="aspect-[4/3] rounded-[2px] overflow-hidden border border-[#292B27]/12 shadow-sm">
-                  <picture className="block w-full h-full">
-                    <source srcSet={introVillaWebp} type="image/webp" />
-                    <img
-                      src={introVillaImg}
-                      alt="Royal Villa contemporary architectural exterior concept in Feroke, Calicut by K S Associates"
-                      width={1376}
-                      height={768}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-full object-cover"
-                    />
-                  </picture>
-                </div>
-                {/* Architectural Fact Plate */}
-                <div className="mt-4 p-4 bg-white rounded-[2px] border border-[#292B27]/10 text-xs text-[#4A4D46] space-y-1">
-                  <span className="text-[10px] uppercase tracking-wider text-[#9B7E38] block font-semibold">
-                    Documented Structural Subcontract Works
+            {/* 02 · MISSION */}
+            <div className="bg-white p-6 sm:p-7 rounded-[2px] border border-[#292B27]/10 border-t-2 border-t-[#343A24] flex flex-col justify-between space-y-4">
+              <div className="space-y-3">
+                <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#292B27]/10">
+                  <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#9B7E38]">
+                    Our Mission
                   </span>
-                  <p className="font-medium text-[#292B27]">
-                    Govt. ITI Building SC Development, Tuneri, Kerala.
-                  </p>
-                  <p className="text-[11px] text-[#595B53]">
-                    Certified execution of RCC foundations, columns, beams, and slabs.
-                  </p>
+                  <span className="font-numeric text-xs text-[#343A24]">02</span>
+                </div>
+                <p className="text-xs sm:text-sm text-[#4A4D46] leading-relaxed">
+                  Excel in building construction and land surveying by applying practical engineering solutions, verified ground-truth measurements, and skilled workmanship across every phase.
+                </p>
+              </div>
+              <div className="text-[11px] font-medium text-[#595B53]">
+                Construction &amp; Precision Survey
+              </div>
+            </div>
+
+            {/* 03 · CORE VALUES */}
+            <div className="bg-white p-6 sm:p-7 rounded-[2px] border border-[#292B27]/10 border-t-2 border-t-[#C6A65B] flex flex-col justify-between space-y-4">
+              <div className="space-y-3">
+                <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#292B27]/10">
+                  <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#9B7E38]">
+                    Core Values
+                  </span>
+                  <span className="font-numeric text-xs text-[#343A24]">03</span>
+                </div>
+                <ul className="space-y-2.5 text-xs sm:text-sm text-[#4A4D46] leading-relaxed">
+                  <li className="flex items-start gap-2.5">
+                    <CheckCircle2 className="w-4 h-4 text-[#9B7E38] shrink-0 mt-0.5" />
+                    <span>Structural quality, material discipline, and lasting client value.</span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <CheckCircle2 className="w-4 h-4 text-[#9B7E38] shrink-0 mt-0.5" />
+                    <span>Transparent, ethical coordination from survey to handover.</span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <CheckCircle2 className="w-4 h-4 text-[#9B7E38] shrink-0 mt-0.5" />
+                    <span>Strict compliance with approved drawings and site safety.</span>
+                  </li>
+                </ul>
+              </div>
+              <div className="text-[11px] font-medium text-[#595B53]">
+                Quality, Ethics &amp; Compliance
+              </div>
+            </div>
+          </div>
+
+          {/* Executive Leadership Row: CEO & Manager */}
+          <div className="pt-8 border-t border-[#292B27]/12 grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+            {/* CEO Card */}
+            <div className="bg-[#242918] text-white rounded-[2px] border border-[#C6A65B]/30 p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center gap-5">
+              <div className="w-24 sm:w-28 aspect-[3/4] shrink-0 rounded-[2px] overflow-hidden border border-[#C6A65B]/45 bg-[#343A24]">
+                <picture className="block w-full h-full">
+                  <source srcSet={ceoPortraitWebp} type="image/webp" />
+                  <img
+                    src={ceoPortraitImg}
+                    alt="Chief Executive Officer and Managing Director at K S Associates architectural studio in Feroke"
+                    width={640}
+                    height={853}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover object-top"
+                  />
+                </picture>
+              </div>
+
+              <div className="flex-1 space-y-2">
+                <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C6A65B]">
+                  Chief Executive Officer
+                </div>
+                <h3 className="text-lg sm:text-xl font-heading font-semibold text-white leading-snug">
+                  From the CEO&apos;s Desk
+                </h3>
+                <p className="text-xs text-white/85 leading-relaxed">
+                  Steered from our Feroke headquarters for over a decade, delivering direct accountability across residential, commercial, and institutional RCC projects.
+                </p>
+                <div className="pt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[#DECA8D]">
+                  <span>Managing Director</span>
+                  <span aria-hidden="true" className="text-white/30">·</span>
+                  <span className="font-numeric text-white/85">10+ Years</span>
+                  <span aria-hidden="true" className="text-white/30">·</span>
+                  <span>Feroke, Kozhikode</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Manager Card */}
+            <div className="bg-[#242918] text-white rounded-[2px] border border-[#C6A65B]/30 p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center gap-5">
+              <div className="w-24 sm:w-28 aspect-[3/4] shrink-0 rounded-[2px] overflow-hidden border border-[#C6A65B]/45 bg-[#343A24]">
+                <picture className="block w-full h-full">
+                  <source srcSet={managerPortraitWebp} type="image/webp" />
+                  <img
+                    src={managerPortraitImg}
+                    alt="Operations and Engineering Manager at K S Associates reviewing architectural floor blueprints"
+                    width={640}
+                    height={853}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover object-top"
+                  />
+                </picture>
+              </div>
+
+              <div className="flex-1 space-y-2">
+                <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C6A65B]">
+                  Operations &amp; Site Lead
+                </div>
+                <h3 className="text-lg sm:text-xl font-heading font-semibold text-white leading-snug">
+                  Engineering Manager
+                </h3>
+                <p className="text-xs text-white/85 leading-relaxed">
+                  Directs daily field execution, Total Station &amp; DGPS land survey coordination, CAD working-drawing checks, and timely client handovers.
+                </p>
+                <div className="pt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[#DECA8D]">
+                  <span>Site &amp; Survey Operations</span>
+                  <span aria-hidden="true" className="text-white/30">·</span>
+                  <span>Kozhikode &amp; Malappuram</span>
                 </div>
               </div>
             </div>
@@ -286,12 +349,12 @@ export const Home: React.FC<HomeProps> = ({
               What We Do
             </h2>
             <p className="text-sm sm:text-base text-[#4A4D46] leading-relaxed">
-              We offer three integrated disciplines that ensure complete engineering control from initial site survey to structural construction and 3D architectural visualization.
+              We offer two integrated disciplines that ensure complete engineering control from initial site survey to structural civil execution.
             </p>
           </div>
 
-          {/* Exactly Three Primary Services */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {/* Primary Services */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {SERVICES.map((service) => (
               <div
                 key={service.id}
@@ -362,7 +425,7 @@ export const Home: React.FC<HomeProps> = ({
                 Selected Portfolio
               </span>
               <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-heading font-semibold text-[#343A24]">
-                Selected Projects
+                Our Projects
               </h2>
               <p className="text-sm sm:text-base text-[#4A4D46] leading-relaxed">
                 Actual architectural proposals, commercial developments, residential villas, and verified civil subcontract works.
@@ -404,7 +467,7 @@ export const Home: React.FC<HomeProps> = ({
                       )}
                       <img
                         src={project.image}
-                        alt={`${project.title} in ${project.location} — ${project.projectType} 3D architectural design and plans`}
+                        alt={`${project.title} in ${project.location} — ${project.projectType} elevation and site plans`}
                         width={1280}
                         height={778}
                         loading="lazy"
@@ -530,7 +593,7 @@ export const Home: React.FC<HomeProps> = ({
             Have a Project in Mind?
           </h2>
           <p className="text-sm sm:text-base text-white/85 max-w-2xl mx-auto leading-relaxed">
-            Let's discuss your next construction, surveying or 3D design requirement with our engineering team in Feroke, Calicut.
+            Let's discuss your next construction or land surveying requirement with our engineering team in Feroke, Calicut.
           </p>
 
           <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 max-w-md sm:max-w-none mx-auto">
@@ -555,12 +618,8 @@ export const Home: React.FC<HomeProps> = ({
 
           <div className="pt-6 text-xs text-white/75 flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
             <a href={`tel:${COMPANY_INFO.phone}`} className="hover:text-[#C6A65B] transition-colors">
-              Call: <strong className="text-white font-numeric">{COMPANY_INFO.displayPhone}</strong>
+              Call / WhatsApp: <strong className="text-white font-numeric">{COMPANY_INFO.displayPhone}</strong>
             </a>
-            <span aria-hidden="true">·</span>
-            <span>
-              WhatsApp: <strong className="text-[#25D366] font-numeric">{COMPANY_INFO.displayWhatsApp}</strong>
-            </span>
             <span aria-hidden="true">·</span>
             <span>Office: Farook Hospital Complex, Feroke</span>
             <span aria-hidden="true">·</span>
