@@ -6,7 +6,7 @@
 
 import React from 'react';
 import { PageRoute, getRoutePath } from '../types/app';
-import { ArrowLeft, Home, Mail, Compass } from 'lucide-react';
+import { Icon } from './Icon';
 
 interface NotFoundProps {
   onNavigate?: (page: PageRoute) => void;
@@ -24,18 +24,16 @@ export const NotFound: React.FC<NotFoundProps> = ({ onNavigate }) => {
   };
 
   return (
-    <div className="w-full pt-28 pb-24">
-      <section className="bg-[#343A24] text-white py-16 sm:py-20 mb-14 border-b border-[#C6A65B]/20">
+    <div className="ks-page-wrap">
+      <section className="ks-page-header">
         <div className="corporate-container">
-          <div className="max-w-2xl space-y-3">
-            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#C6A65B]">
-              <Compass className="w-4 h-4" />
-              <span>Error 404 · Route Unavailable</span>
+          <div className="ks-page-header__inner">
+            <span className="ks-kicker ks-kicker--light inline-flex items-center gap-2">
+              <Icon name="compass" className="ks-icon ks-icon--md ks-icon--gold" />
+              Error 404 · Route Unavailable
             </span>
-            <h1 className="text-4xl sm:text-5xl font-heading font-semibold text-white tracking-tight">
-              Page Not Found
-            </h1>
-            <p className="text-base text-white/85 leading-relaxed">
+            <h1 className="ks-page-header__title">Page Not Found</h1>
+            <p className="ks-page-header__desc">
               The page or project link you requested could not be found on K S Associates.
             </p>
           </div>
@@ -43,12 +41,10 @@ export const NotFound: React.FC<NotFoundProps> = ({ onNavigate }) => {
       </section>
 
       <div className="corporate-container">
-        <div className="max-w-2xl bg-white p-8 sm:p-10 rounded-[2px] border border-[#292B27]/12 space-y-6">
-          <div className="space-y-2">
-            <h2 className="text-xl sm:text-2xl font-heading font-semibold text-[#343A24]">
-              Where would you like to go next?
-            </h2>
-            <p className="text-sm text-[#4A4D46] leading-relaxed">
+        <section className="max-w-2xl ks-card p-8 sm:p-10 space-y-6">
+          <div className="ks-stack-sm">
+            <h2 className="ks-heading-md">Where would you like to go next?</h2>
+            <p className="ks-lead">
               The URL may have changed or been mistyped. Return to our homepage to explore our construction and land surveying services, or reach our engineering office directly.
             </p>
           </div>
@@ -57,31 +53,31 @@ export const NotFound: React.FC<NotFoundProps> = ({ onNavigate }) => {
             <a
               href={getRoutePath('home')}
               onClick={(e) => handleLinkClick(e, 'home')}
-              className="min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#343A24] text-[#C6A65B] hover:bg-[#242918] font-semibold text-xs uppercase tracking-wider rounded-[3px] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#343A24]"
+              className="ks-btn ks-btn--olive"
             >
-              <Home className="w-4 h-4" />
-              <span>Back to Home</span>
+              <Icon name="home" className="ks-icon ks-icon--md" />
+              Back to Home
             </a>
 
             <a
               href={getRoutePath('contact')}
               onClick={(e) => handleLinkClick(e, 'contact')}
-              className="min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#F5F4EF] text-[#292B27] hover:bg-[#ECEAE2] border border-[#292B27]/15 font-semibold text-xs uppercase tracking-wider rounded-[3px] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#343A24]"
+              className="ks-btn ks-btn--subtle"
             >
-              <Mail className="w-4 h-4 text-[#C6A65B]" />
-              <span>Contact Our Office</span>
+              <Icon name="mail" className="ks-icon ks-icon--md ks-icon--gold" />
+              Contact Our Office
             </a>
 
             <a
               href={getRoutePath('projects')}
               onClick={(e) => handleLinkClick(e, 'projects')}
-              className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-3 text-[#343A24] hover:text-[#C6A65B] font-semibold text-xs uppercase tracking-wider rounded-[3px] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#343A24]"
+              className="ks-link-action"
             >
-              <ArrowLeft className="w-4 h-4" />
-              <span>View Projects</span>
+              <Icon name="arrow-left" className="ks-icon ks-icon--md" />
+              View Projects
             </a>
           </div>
-        </div>
+        </section>
       </div>
     </div>
   );

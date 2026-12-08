@@ -7,14 +7,7 @@
 import React, { useState, useMemo } from 'react';
 import { PROJECTS, CREDENTIALS_DATA, ProjectItem } from '../data/company';
 import { PageRoute } from '../types/app';
-import {
-  MapPin,
-  ArrowRight,
-  ShieldCheck,
-  Eye,
-  Compass,
-  UserCheck,
-} from 'lucide-react';
+import { Icon } from '../components/Icon';
 
 interface ProjectsProps {
   onOpenProjectModal: (project: ProjectItem) => void;
@@ -63,23 +56,18 @@ export const Projects: React.FC<ProjectsProps> = ({
   }, [activeFilter, statusFilter]);
 
   return (
-    <div className="w-full pt-28 pb-20">
-      {/* Header Banner */}
-      <header className="ks-page-header mb-12">
+    <div className="ks-page-wrap">
+      <section className="ks-page-header mb-12">
         <div className="corporate-container">
-          <div className="max-w-3xl space-y-3">
-            <span className="ks-kicker ks-kicker--light">
-              Architectural Drawings &amp; Civil Works
-            </span>
-            <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-heading font-semibold text-white tracking-tight">
-              Projects &amp; Portfolio
-            </h1>
-            <p className="text-base sm:text-lg text-white/85 font-normal leading-relaxed">
+          <div className="ks-page-header__inner">
+            <span className="ks-kicker ks-kicker--light">Architectural Drawings &amp; Civil Works</span>
+            <h1 className="ks-page-header__title">Projects &amp; Portfolio</h1>
+            <p className="ks-page-header__desc">
               Explore our commercial developments, residential villas, land surveying assignments, and documented civil subcontract works.
             </p>
           </div>
         </div>
-      </header>
+      </section>
 
       <div className="corporate-container space-y-12">
         {/* Interactive Filter Bars — Horizontally scrollable on narrow viewports */}
@@ -191,20 +179,20 @@ export const Projects: React.FC<ProjectsProps> = ({
                       </svg>
                       <div className="relative z-10 flex flex-col items-center space-y-2">
                         <div className="w-10 h-10 rounded-[2px] bg-[#343A24] border border-[#C6A65B]/45 flex items-center justify-center text-[#C6A65B]">
-                          <Compass className="w-5 h-5" />
+                          <Icon name="compass" className="ks-icon ks-icon--lg" />
                         </div>
                         <span className="text-xs font-semibold text-white tracking-wide">
                           Plans available on request
                         </span>
                       </div>
 
-                      <div className="absolute top-3 left-3 bg-[#343A24] text-white text-[11px] px-2 py-0.5 rounded-[2px] flex items-center gap-1.5 font-medium border border-[#C6A65B]/25">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#C6A65B]" />
+                      <div className="ks-card__badge">
+                        <span className="ks-status-dot" />
                         <span>{project.status}</span>
                       </div>
                     </div>
                   ) : (
-                    <div className="relative aspect-[16/10] overflow-hidden bg-black/5">
+                    <div className="ks-card__media">
                       <picture className="block w-full h-full">
                         {project.thumbnailWebp && (
                           <source srcSet={project.thumbnailWebp} type="image/webp" />
@@ -216,20 +204,20 @@ export const Projects: React.FC<ProjectsProps> = ({
                           height={778}
                           loading="lazy"
                           decoding="async"
-                          className="w-full h-full object-cover"
+                          className="ks-card__img"
                         />
                       </picture>
 
-                      <div className="absolute top-3 left-3 bg-[#343A24] text-white text-[11px] px-2 py-0.5 rounded-[2px] flex items-center gap-1.5 font-medium">
+                      <div className="ks-card__badge">
                         <span
-                          className={`w-1.5 h-1.5 rounded-full ${
+                          className={`ks-status-dot ${
                             project.status === 'Completed'
-                              ? 'bg-emerald-400'
+                              ? 'ks-status-dot--completed'
                               : project.status === 'Ongoing'
-                                ? 'bg-amber-400'
+                                ? 'ks-status-dot--ongoing'
                                 : project.status === 'Upcoming'
-                                  ? 'bg-sky-400'
-                                  : 'bg-[#C6A65B]'
+                                  ? 'ks-status-dot--upcoming'
+                                  : ''
                           }`}
                         />
                         <span>{project.status}</span>
@@ -237,55 +225,45 @@ export const Projects: React.FC<ProjectsProps> = ({
 
                       <div className="absolute inset-0 bg-black/35 opacity-0 group-hover:opacity-100 transition-opacity duration-150 flex items-center justify-center">
                         <span className="px-3.5 py-1.5 bg-[#343A24] text-[#C6A65B] rounded-[2px] text-xs font-semibold uppercase tracking-wider flex items-center gap-2 border border-[#C6A65B]/40">
-                          <Eye className="w-3.5 h-3.5" />
+                          <Icon name="eye" />
                           <span>Inspect Details</span>
                         </span>
                       </div>
                     </div>
                   )}
 
-                  {/* Card Content */}
-                  <div className="p-6 space-y-2.5">
-                    <div className="flex flex-wrap items-center gap-2 text-xs text-[#595B53]">
-                      <span className="font-semibold text-[#9B7E38] uppercase tracking-wider">
-                        {project.projectType}
-                      </span>
+                  <div className="ks-card__body">
+                    <div className="ks-card__meta">
+                      <span className="ks-card__type">{project.projectType}</span>
                       <span aria-hidden="true">·</span>
                       <span className="flex items-center gap-1 truncate">
-                        <MapPin className="w-3.5 h-3.5 text-[#C6A65B] shrink-0" />
+                        <Icon name="map-pin" className="ks-icon ks-icon--gold" />
                         {project.location}
                       </span>
                     </div>
 
-                    <h2 className="text-xl font-heading font-semibold text-[#343A24] group-hover:text-[#9B7E38] transition-colors duration-150 leading-snug">
-                      {project.title}
-                    </h2>
+                    <h2 className="ks-card__title">{project.title}</h2>
 
-                    <div className="flex flex-wrap items-center gap-1.5 text-xs text-[#343A24] font-medium">
-                      <UserCheck className="w-3.5 h-3.5 text-[#9B7E38] shrink-0" />
+                    <div className="ks-card__client">
+                      <Icon name="user-check" className="ks-icon ks-icon--accent" />
                       <span>{project.client.name}</span>
-                      <span aria-hidden="true" className="text-[#595B53]">·</span>
-                      <span className="text-[#595B53] font-normal">{project.client.sector}</span>
+                      <span aria-hidden="true">·</span>
+                      <span className="ks-card__note">{project.client.sector}</span>
                     </div>
 
-                    <p className="text-xs sm:text-sm text-[#4A4D46] line-clamp-3 leading-relaxed">
-                      {project.description}
-                    </p>
+                    <p className="ks-body-copy ks-clamp-3">{project.description}</p>
                   </div>
                 </div>
 
-                {/* Card Footer */}
-                <div className="px-6 py-3.5 bg-[#F5F4EF] border-t border-[#292B27]/10 flex items-center justify-between text-xs text-[#292B27]">
+                <div className="ks-card__footer">
                   {project.hasBlueprintPlaceholder ? (
-                    <span className="text-[11px] font-medium text-[#595B53]">
-                      Plans available on request
-                    </span>
+                    <span className="ks-card__note">Plans available on request</span>
                   ) : project.totalArea ? (
                     <span className="font-numeric text-[#4A4D46] text-[11px]">
                       Built-up: <strong className="text-[#292B27] font-bold">{project.totalArea}</strong>
                     </span>
                   ) : (
-                    <span className="text-[11px] text-[#595B53]">
+                    <span className="ks-card__note">
                       {project.category === 'construction'
                         ? 'EPC / Structural Subcontract'
                         : project.category === 'survey'
@@ -314,8 +292,8 @@ export const Projects: React.FC<ProjectsProps> = ({
                         }}
                         className="ks-link-action relative z-10"
                       >
-                        <span>Request Plans</span>
-                        <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                        Request Plans
+                        <Icon name="arrow-right" />
                       </button>
                     </>
                   ) : (
@@ -324,8 +302,8 @@ export const Projects: React.FC<ProjectsProps> = ({
                       onClick={() => onOpenProjectModal(project)}
                       className="ks-link-action ks-stretched-trigger"
                     >
-                      <span>View Details</span>
-                      <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      View Details
+                      <Icon name="arrow-right" />
                     </button>
                   )}
                 </div>
@@ -334,25 +312,20 @@ export const Projects: React.FC<ProjectsProps> = ({
           </div>
         )}
 
-        {/* Subcontract Credential Callout */}
         <section className="p-6 sm:p-8 bg-white rounded-[2px] border border-[#292B27]/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="space-y-1.5 max-w-2xl">
             <div className="flex items-center gap-2 ks-kicker">
-              <ShieldCheck className="w-4 h-4 text-[#C6A65B]" aria-hidden="true" />
+              <Icon name="shield-check" className="ks-icon ks-icon--md ks-icon--gold" />
               <span>Documented Subcontract Certification</span>
             </div>
-            <h2 className="text-2xl font-heading font-semibold text-[#343A24]">
+            <h2 className="ks-heading-md">
               Government ITI Building SC Development, Tuneri
             </h2>
-            <p className="text-xs sm:text-sm text-[#4A4D46] leading-relaxed">
-              Certificate dated {CREDENTIALS_DATA.certificate.issueDate} issued by {CREDENTIALS_DATA.certificate.issuer} records K S Associates' subcontract execution of RCC foundations, columns, beams, and slabs in compliance with approved drawings.
+            <p className="ks-body-copy">
+              Certificate dated {CREDENTIALS_DATA.certificate.issueDate} issued by {CREDENTIALS_DATA.certificate.issuer} records K S Associates&apos; subcontract execution of RCC foundations, columns, beams, and slabs in compliance with approved drawings.
             </p>
           </div>
-          <button
-            type="button"
-            onClick={onOpenContactModal}
-            className="ks-btn ks-btn--olive"
-          >
+          <button type="button" onClick={onOpenContactModal} className="ks-btn ks-btn--olive">
             Enquire for Subcontracts
           </button>
         </section>

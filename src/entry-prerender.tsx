@@ -9,6 +9,7 @@ import { renderToString } from 'react-dom/server';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { WhatsAppButton } from './components/WhatsAppButton';
+import { SvgSprite } from './components/Icon';
 import { Home } from './pages/Home';
 import { About } from './pages/About';
 import { Services } from './pages/Services';
@@ -32,15 +33,13 @@ export function prerenderRoute(route: AppRoute) {
   const jsonLd = buildPageJsonLd(route);
 
   const appHtml = renderToString(
-    <div className="ks-app-shell selection:bg-[#C6A65B] selection:text-[#292B27]">
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-2.5 focus:bg-[#C6A65B] focus:text-[#292B27] focus:font-semibold focus:text-xs focus:uppercase focus:tracking-wider focus:rounded-[3px] focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#343A24]"
-      >
+    <div className="ks-app-shell">
+      <SvgSprite />
+      <a href="#main-content" className="ks-skip-link">
         Skip to main content
       </a>
       <Navbar currentPage={route} onNavigate={noop} onOpenContactModal={noop} />
-      <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
+      <main id="main-content" tabIndex={-1} className="ks-main">
         {route === 'home' && (
           <Home onNavigate={noop} onOpenProjectModal={noop} onOpenContactModal={noop} />
         )}

@@ -17,9 +17,7 @@ import heroImg1Webp from '@/src/assets/optimized/ks_hero_render.webp';
 import constructionRccWebp from '@/src/assets/optimized/ks_construction_rcc.webp';
 import surveyingSiteWebp from '@/src/assets/optimized/ks_surveying_site.webp';
 import cadDrawingWebp from '@/src/assets/optimized/royalvilla_floorplan.webp';
-import {
-  CheckCircle2,
-} from 'lucide-react';
+import { Icon } from '../components/Icon';
 
 interface AboutProps {
   onNavigate: (page: PageRoute, hashSection?: string) => void;
@@ -32,23 +30,20 @@ export const About: React.FC<AboutProps> = ({
   onOpenProjectModal,
 }) => {
   return (
-    <div className="w-full pt-28 pb-20">
-      {/* Header Banner */}
-      <header className="ks-page-header">
+    <div className="ks-page-wrap">
+      <section className="ks-page-header">
         <div className="corporate-container">
-          <div className="max-w-3xl space-y-3">
+          <div className="ks-page-header__inner">
             <span className="ks-kicker ks-kicker--light">
-              Practice Profile · Engineering Construction & Surveying
+              Practice Profile · Engineering Construction &amp; Surveying
             </span>
-            <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-heading font-semibold text-white tracking-tight">
-              About K S Associates
-            </h1>
-            <p className="text-base sm:text-lg text-white/85 font-normal leading-relaxed">
+            <h1 className="ks-page-header__title">About K S Associates</h1>
+            <p className="ks-page-header__desc">
               An engineering-led practice integrating precision land surveying, CAD site planning, and structural civil execution.
             </p>
           </div>
         </div>
-      </header>
+      </section>
 
       <div className="corporate-container space-y-20 sm:space-y-24">
         {/* SECTION 1: Company Introduction */}
@@ -217,15 +212,15 @@ export const About: React.FC<AboutProps> = ({
                   </div>
                   <ul className="sm:col-span-8 space-y-2.5 text-sm text-white/85 leading-relaxed">
                     <li className="flex items-start gap-2.5">
-                      <CheckCircle2 className="w-4 h-4 text-[#C6A65B] shrink-0 mt-1" />
+                      <Icon name="check-circle" className="ks-icon ks-icon--md ks-icon--gold mt-1" />
                       <span>Continuous commitment to structural quality, material discipline, and client value.</span>
                     </li>
                     <li className="flex items-start gap-2.5">
-                      <CheckCircle2 className="w-4 h-4 text-[#C6A65B] shrink-0 mt-1" />
+                      <Icon name="check-circle" className="ks-icon ks-icon--md ks-icon--gold mt-1" />
                       <span>Transparent, ethical, and responsive coordination from initial survey to handover.</span>
                     </li>
                     <li className="flex items-start gap-2.5">
-                      <CheckCircle2 className="w-4 h-4 text-[#C6A65B] shrink-0 mt-1" />
+                      <Icon name="check-circle" className="ks-icon ks-icon--md ks-icon--gold mt-1" />
                       <span>Strict compliance with approved drawings, site safety, and environmental norms.</span>
                     </li>
                   </ul>
@@ -243,17 +238,15 @@ export const About: React.FC<AboutProps> = ({
 
         {/* SECTION 3: Our Approach */}
         <section className="bg-white p-6 sm:p-12 rounded-[2px] border border-[#292B27]/10 space-y-8">
-          <header className="max-w-3xl space-y-2">
+          <div className="ks-section-head__copy">
             <span className="ks-kicker">
               Section <span className="font-numeric">03</span> · Operational Methodology
             </span>
-            <h2 className="ks-heading-lg">
-              Our Approach
-            </h2>
+            <h2 className="ks-heading-lg">Our Approach</h2>
             <p className="ks-lead">
               How accurate surveying, build-ready CAD planning, and rigorous civil engineering synchronize to minimize construction risks.
             </p>
-          </header>
+          </div>
 
           <ol className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <li className="ks-pillar-card space-y-2.5">
@@ -353,19 +346,19 @@ export const About: React.FC<AboutProps> = ({
               </p>
               <ul className="space-y-3 text-xs sm:text-sm text-[#292B27]">
                 <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#C6A65B] shrink-0 mt-0.5" />
+                  <Icon name="check-circle" className="ks-icon ks-icon--md ks-icon--gold mt-0.5" />
                   <span>
                     <strong>Reinforced Concrete (RCC) Subcontracts:</strong> Execution of foundations, load-bearing columns, floor beams, and structural slabs for public and institutional buildings.
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#C6A65B] shrink-0 mt-0.5" />
+                  <Icon name="check-circle" className="ks-icon ks-icon--md ks-icon--gold mt-0.5" />
                   <span>
-                    <strong>Engineering Surveying & Demarcation:</strong> Establishing site boundaries, property dimensions, and coordinate baselines.
+                    <strong>Engineering Surveying &amp; Demarcation:</strong> Establishing site boundaries, property dimensions, and coordinate baselines.
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#C6A65B] shrink-0 mt-0.5" />
+                  <Icon name="check-circle" className="ks-icon ks-icon--md ks-icon--gold mt-0.5" />
                   <span>
                     <strong>Working CAD Drafting &amp; Site Plans:</strong> Translating site survey measurements into build-ready residential and commercial floor plans and setback drawings.
                   </span>

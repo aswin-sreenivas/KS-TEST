@@ -1,14 +1,14 @@
 /**
  * @license
  * SPDX-License-Identifier: Apache-2.0
- * K S Associates – Corporate Contact Modal (Refined Standard)
+ * K S Associates – Corporate Contact Modal
  */
 
 import React, { useId, useRef } from 'react';
 import { WhatsAppDirectDesk } from './WhatsAppDirectDesk';
 import { ServiceCategory } from '../types/app';
 import { useDialogBehavior } from '../hooks/useDialogBehavior';
-import { X } from 'lucide-react';
+import { Icon } from './Icon';
 
 interface ContactModalProps {
   isOpen: boolean;
@@ -41,27 +41,25 @@ export const ContactModal: React.FC<ContactModalProps> = ({
         onClick={(e) => e.stopPropagation()}
         className="relative my-auto w-full max-w-xl bg-[#F5F4EF] rounded-[3px] border border-[#292B27]/20 shadow-2xl overflow-hidden focus:outline-none"
       >
-        {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 bg-[#343A24] text-white border-b border-[#C6A65B]/20">
           <div>
-            <h3 id={titleId} className="font-heading text-lg sm:text-xl font-semibold tracking-normal text-white">
+            <h3 id={titleId} className="font-heading text-lg sm:text-xl font-semibold text-white">
               Direct WhatsApp Consultation
             </h3>
-            <p className="text-[11px] text-[#C6A65B] uppercase tracking-wider font-semibold">
+            <p className="ks-kicker ks-kicker--light ks-kicker--compact">
               K S Associates · Instant Engineering Brief
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="min-w-[44px] min-h-[44px] p-2 flex items-center justify-center text-white/80 hover:text-white rounded-[2px] hover:bg-white/10 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A65B]"
+            className="ks-icon-btn"
             aria-label="Close dialog"
           >
-            <X className="w-5 h-5" />
+            <Icon name="x" className="ks-icon ks-icon--lg" />
           </button>
         </div>
 
-        {/* Direct WhatsApp Dispatch Body */}
         <div className="p-5 sm:p-6 max-h-[84vh] overflow-y-auto">
           <WhatsAppDirectDesk defaultService={defaultService} variant="modal" />
         </div>

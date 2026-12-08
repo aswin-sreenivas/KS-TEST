@@ -11,12 +11,7 @@ import constructionRccImg from '@/src/assets/images/ks_construction_rcc_17936215
 import surveyingSiteImg from '@/src/assets/images/ks_surveying_site_1793621570744.jpg';
 import constructionRccWebp from '@/src/assets/optimized/ks_construction_rcc.webp';
 import surveyingSiteWebp from '@/src/assets/optimized/ks_surveying_site.webp';
-import {
-  CheckCircle2,
-  ArrowRight,
-  ShieldCheck,
-  Phone,
-} from 'lucide-react';
+import { Icon } from '../components/Icon';
 
 interface ServicesProps {
   onNavigate: (page: PageRoute, hashSection?: string) => void;
@@ -42,23 +37,18 @@ export const Services: React.FC<ServicesProps> = ({
   }, []);
 
   return (
-    <div className="w-full pt-28 pb-20">
-      {/* Services Header Banner */}
-      <header className="ks-page-header">
+    <div className="ks-page-wrap">
+      <section className="ks-page-header">
         <div className="corporate-container">
-          <div className="max-w-3xl space-y-3">
-            <span className="ks-kicker ks-kicker--light">
-              Multidisciplinary Engineering Practice
-            </span>
-            <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-heading font-semibold text-white tracking-tight">
-              Our Core Services
-            </h1>
-            <p className="text-base sm:text-lg text-white/85 font-normal leading-relaxed">
+          <div className="ks-page-header__inner">
+            <span className="ks-kicker ks-kicker--light">Multidisciplinary Engineering Practice</span>
+            <h1 className="ks-page-header__title">Our Core Services</h1>
+            <p className="ks-page-header__desc">
               Two synchronized disciplines providing end-to-end technical clarity: structural building construction and precision land surveying.
             </p>
           </div>
         </div>
-      </header>
+      </section>
 
       <div className="corporate-container space-y-24 sm:space-y-28">
         {/* ===================== SERVICE 01: CONSTRUCTION ===================== */}
@@ -98,7 +88,7 @@ export const Services: React.FC<ServicesProps> = ({
                     'Quality Concrete Curing & Testing Control',
                   ].map((item, idx) => (
                     <li key={idx} className="flex items-center gap-2 p-2.5 bg-[#F5F4EF] rounded-[2px] border border-[#292B27]/8">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#C6A65B] shrink-0" />
+                      <Icon name="check-circle" className="ks-icon ks-icon--gold" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -108,11 +98,11 @@ export const Services: React.FC<ServicesProps> = ({
               {/* Subcontract Note */}
               <div className="p-4 bg-white rounded-[2px] border border-[#292B27]/10 text-xs text-[#4A4D46] space-y-1">
                 <div className="flex items-center gap-1.5 font-semibold text-[#343A24]">
-                  <ShieldCheck className="w-4 h-4 text-[#C6A65B]" />
+                  <Icon name="shield-check" className="ks-icon ks-icon--md ks-icon--gold" />
                   <span>Documented Structural Subcontract</span>
                 </div>
                 <p>
-                  Subcontract structural execution on the "{CREDENTIALS_DATA.certificate.project}" (certificate issued by {CREDENTIALS_DATA.certificate.issuer}, an ISO 9001:2015 certified firm).
+                  Subcontract structural execution on the &ldquo;{CREDENTIALS_DATA.certificate.project}&rdquo; (certificate issued by {CREDENTIALS_DATA.certificate.issuer}, an ISO 9001:2015 certified firm).
                 </p>
               </div>
 
@@ -122,8 +112,8 @@ export const Services: React.FC<ServicesProps> = ({
                   onClick={() => onOpenContactModal('Construction')}
                   className="ks-btn ks-btn--olive"
                 >
-                  <span>Enquire for Construction Works</span>
-                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  Enquire for Construction Works
+                  <Icon name="arrow-right" />
                 </button>
                 <button
                   type="button"
@@ -214,7 +204,7 @@ export const Services: React.FC<ServicesProps> = ({
                     'As-Built Building Documentation & PMC Layout',
                   ].map((item, idx) => (
                     <li key={idx} className="flex items-center gap-2 p-2.5 bg-[#F5F4EF] rounded-[2px] border border-[#292B27]/8">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#C6A65B] shrink-0" />
+                      <Icon name="check-circle" className="ks-icon ks-icon--gold" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -227,14 +217,11 @@ export const Services: React.FC<ServicesProps> = ({
                   onClick={() => onOpenContactModal('Survey')}
                   className="ks-btn ks-btn--olive"
                 >
-                  <span>Enquire for Surveying</span>
-                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  Enquire for Surveying
+                  <Icon name="arrow-right" />
                 </button>
-                <a
-                  href={`tel:${COMPANY_INFO.phone}`}
-                  className="ks-btn ks-btn--subtle"
-                >
-                  <Phone className="w-3.5 h-3.5 text-[#C6A65B]" aria-hidden="true" />
+                <a href={`tel:${COMPANY_INFO.phone}`} className="ks-btn ks-btn--subtle">
+                  <Icon name="phone" className="ks-icon ks-icon--gold" />
                   <span>
                     Call: <strong className="font-numeric">{COMPANY_INFO.displayPhone}</strong>
                   </span>

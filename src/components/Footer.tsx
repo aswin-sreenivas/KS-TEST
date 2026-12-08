@@ -6,10 +6,10 @@
 
 import React from 'react';
 import { Logo } from './Logo';
+import { Icon } from './Icon';
 import { COMPANY_INFO, SERVICES } from '../data/company';
 import { PageRoute, getRoutePath } from '../types/app';
 import { preloadPageComponent } from '../utils/pageLoader';
-import { Mail, MapPin, ArrowRight } from 'lucide-react';
 
 interface FooterProps {
   onNavigate: (page: PageRoute, hashSection?: string) => void;
@@ -29,21 +29,19 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   return (
     <footer className="ks-footer">
       <div className="corporate-container">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 pb-12 border-b border-white/10">
-          {/* Brand Info & Identity */}
-          <div className="lg:col-span-5 space-y-4">
+        <div className="ks-footer-grid">
+          <div>
             <Logo variant="light" size="md" showTagline={true} />
-            <p className="text-white/80 text-xs sm:text-sm leading-relaxed max-w-md pt-1">
+            <p className="ks-footer-about">
               {COMPANY_INFO.name} delivers multidisciplinary civil engineering, precision land surveying,
               and building construction solutions across Kerala, grounded in meticulous planning,
               structural integrity, and quality execution.
             </p>
           </div>
 
-          {/* Core Services with direct section anchor links */}
-          <nav aria-label="Services Navigation" className="lg:col-span-3 space-y-3">
-            <h2 className="ks-footer-heading">Primary Services</h2>
-            <ul className="space-y-1 text-xs sm:text-[13px]">
+          <section aria-label="Services Links">
+            <p className="ks-footer-heading">Primary Services</p>
+            <ul className="ks-footer-list">
               {SERVICES.map((s) => (
                 <li key={s.id}>
                   <a
@@ -60,14 +58,12 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                     }}
                     className="ks-footer-link"
                   >
-                    <span className="text-[#C6A65B] font-numeric text-[11px] font-bold">
-                      {s.number}
-                    </span>
-                    <span>{s.title}</span>
+                    <strong className="font-numeric text-[#C6A65B]">{s.number}</strong>
+                    {s.title}
                   </a>
                 </li>
               ))}
-              <li className="pt-1">
+              <li>
                 <a
                   href={getRoutePath('projects')}
                   onMouseEnter={() => {
@@ -80,19 +76,18 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                     e.preventDefault();
                     onNavigate('projects');
                   }}
-                  className="ks-footer-link text-xs"
+                  className="ks-footer-link"
                 >
-                  <ArrowRight className="w-3.5 h-3.5 text-[#C6A65B]" />
-                  <span>Selected Projects Archive</span>
+                  <Icon name="arrow-right" className="ks-icon ks-icon--gold" />
+                  Selected Projects Archive
                 </a>
               </li>
             </ul>
-          </nav>
+          </section>
 
-          {/* Quick Navigation */}
-          <nav aria-label="Footer Navigation" className="lg:col-span-2 space-y-3">
-            <h2 className="ks-footer-heading">Navigation</h2>
-            <ul className="space-y-1 text-xs sm:text-[13px]">
+          <nav aria-label="Footer Navigation">
+            <p className="ks-footer-heading">Navigation</p>
+            <ul className="ks-footer-list">
               {FOOTER_NAV_ITEMS.map((item) => (
                 <li key={item.id}>
                   <a
@@ -107,7 +102,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                       e.preventDefault();
                       onNavigate(item.id);
                     }}
-                    className="ks-footer-link hover:text-white"
+                    className="ks-footer-link"
                   >
                     {item.label}
                   </a>
@@ -116,69 +111,60 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </ul>
           </nav>
 
-          {/* Official Contact Info */}
-          <div className="lg:col-span-2 space-y-3">
-            <h2 className="ks-footer-heading">Office</h2>
-            <address className="not-italic space-y-2.5 text-xs text-white/80">
+          <div>
+            <p className="ks-footer-heading">Office</p>
+            <address className="ks-footer-addr">
               <a
                 href={`https://wa.me/${COMPANY_INFO.whatsappNumber}?text=${encodeURIComponent(
                   COMPANY_INFO.whatsappMessage
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-[44px] flex items-start gap-2.5 py-1 hover:text-[#25D366] transition-colors"
+                className="ks-footer-contact-item"
               >
-                <span className="w-3.5 h-3.5 text-[#25D366] shrink-0 mt-0.5 flex items-center justify-center font-bold text-xs">
-                  WA
-                </span>
+                <Icon name="whatsapp" className="ks-icon ks-icon--md text-[#25D366]" />
                 <span>
-                  <span className="block text-[10px] text-white/65 uppercase">WhatsApp</span>
-                  <span className="font-numeric text-[#25D366] text-[13px] font-bold">
-                    {COMPANY_INFO.displayWhatsApp}
-                  </span>
+                  <span className="ks-footer-label">WhatsApp</span>
+                  <strong className="font-numeric text-[#25D366]">{COMPANY_INFO.displayWhatsApp}</strong>
                 </span>
               </a>
 
-              <a
-                href={`mailto:${COMPANY_INFO.email}`}
-                className="min-h-[44px] flex items-start gap-2.5 py-1 hover:text-[#C6A65B] transition-colors"
-              >
-                <Mail className="w-3.5 h-3.5 text-[#C6A65B] shrink-0 mt-0.5" />
+              <a href={`mailto:${COMPANY_INFO.email}`} className="ks-footer-contact-item">
+                <Icon name="mail" className="ks-icon ks-icon--gold" />
                 <span className="break-all">
-                  <span className="block text-[10px] text-white/65 uppercase">Email</span>
-                  <span className="text-white">{COMPANY_INFO.email}</span>
+                  <span className="ks-footer-label">Email</span>
+                  {COMPANY_INFO.email}
                 </span>
               </a>
 
-              <div className="flex items-start gap-2.5 pt-0.5">
-                <MapPin className="w-3.5 h-3.5 text-[#C6A65B] shrink-0 mt-0.5" />
-                <p className="leading-relaxed text-[11px]">
-                  <span className="block text-[10px] text-white/65 uppercase">Address</span>
-                  <span>{COMPANY_INFO.address.line1}, {COMPANY_INFO.address.landmark}</span>
+              <div className="ks-footer-contact-item">
+                <Icon name="map-pin" className="ks-icon ks-icon--gold" />
+                <p>
+                  <span className="ks-footer-label">Address</span>
+                  {COMPANY_INFO.address.line1}, {COMPANY_INFO.address.landmark}
                   <br />
-                  <span>{COMPANY_INFO.address.postOffice}, {COMPANY_INFO.address.city} – {COMPANY_INFO.address.pincode}</span>
+                  {COMPANY_INFO.address.postOffice}, {COMPANY_INFO.address.city} – {COMPANY_INFO.address.pincode}
                   <br />
-                  <span className="text-[#C6A65B]">{COMPANY_INFO.address.state}, {COMPANY_INFO.address.country}</span>
+                  {COMPANY_INFO.address.state}, {COMPANY_INFO.address.country}
                 </p>
               </div>
             </address>
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="pt-8 flex flex-col md:flex-row items-center justify-between text-xs text-white/70 gap-4">
-          <p className="text-center md:text-left">
-            © {currentYear} <strong className="text-white font-medium">K S Associates</strong>. All rights reserved. Engineering Construction & Surveying.
+        <div className="ks-footer-bottom">
+          <p>
+            © {currentYear} <strong className="text-white">K S Associates</strong>. All rights reserved. Engineering Construction &amp; Surveying.
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-[11px]">
+          <p className="ks-footer-legal">
             <span>GSTIN: {COMPANY_INFO.gstin}</span>
-            <span aria-hidden="true" className="text-white/25">·</span>
+            <span aria-hidden="true">·</span>
             <span>Feroke, Calicut, Kerala</span>
-            <span aria-hidden="true" className="text-white/25">·</span>
+            <span aria-hidden="true">·</span>
             <span>
-              Website built by <strong className="text-[#C6A65B] font-medium">ShadowStack.web</strong>
+              Website built by <strong className="text-[#C6A65B]">ShadowStack.web</strong>
             </span>
-          </div>
+          </p>
         </div>
       </div>
     </footer>

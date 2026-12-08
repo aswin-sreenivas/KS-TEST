@@ -6,11 +6,11 @@
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Logo } from './Logo';
+import { Icon } from './Icon';
 import { COMPANY_INFO } from '../data/company';
 import { AppRoute, PageRoute, getRoutePath } from '../types/app';
 import { useDialogBehavior } from '../hooks/useDialogBehavior';
 import { preloadPageComponent } from '../utils/pageLoader';
-import { Phone, Menu, X, MessageSquare } from 'lucide-react';
 
 interface NavbarProps {
   currentPage: AppRoute;
@@ -61,79 +61,65 @@ export const Navbar: React.FC<NavbarProps> = ({
   return (
     <>
       <header className={`ks-navbar ${isTransparent ? 'ks-navbar--hero' : 'ks-navbar--solid'}`}>
-        <div className="corporate-container">
-          <div className="flex items-center justify-between gap-2">
-            {/* Official Logo */}
+        <div className="corporate-container ks-navbar-row">
+          <button
+            type="button"
+            onClick={() => handleNavClick('home')}
+            className="ks-brand-trigger"
+            aria-label="K S Associates – Return to Homepage"
+          >
+            <Logo variant="light" size="md" showTagline={true} />
+          </button>
+
+          <nav aria-label="Primary Navigation" className="ks-nav-desktop">
+            {NAV_LINKS.map((link) => {
+              const isActive = currentPage === link.id;
+              return (
+                <a
+                  key={link.id}
+                  href={getRoutePath(link.id)}
+                  onMouseEnter={() => {
+                    void preloadPageComponent(link.id);
+                  }}
+                  onFocus={() => {
+                    void preloadPageComponent(link.id);
+                  }}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleNavClick(link.id);
+                  }}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`ks-nav-link ${isActive ? 'ks-nav-link--active' : ''}`}
+                >
+                  {link.label}
+                </a>
+              );
+            })}
+          </nav>
+
+          <div className="ks-mobile-controls">
+            <a
+              href={`tel:${COMPANY_INFO.phone}`}
+              className="ks-icon-btn ks-icon-btn--gold"
+              aria-label={`Call K S Associates on ${COMPANY_INFO.displayPhone}`}
+              title={`Call ${COMPANY_INFO.displayPhone}`}
+            >
+              <Icon name="phone" className="ks-icon ks-icon--lg" />
+            </a>
             <button
               type="button"
-              onClick={() => handleNavClick('home')}
-              className="min-h-[44px] text-left rounded-[2px] focus-visible:outline-2 focus-visible:outline-[#C6A65B]"
-              aria-label="K S Associates – Return to Homepage"
+              onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+              aria-expanded={isMobileMenuOpen}
+              aria-controls={isMobileMenuOpen ? 'mobile-nav-drawer' : undefined}
+              className="ks-icon-btn"
+              aria-label={isMobileMenuOpen ? 'Close Menu' : 'Open Navigation Menu'}
             >
-              <Logo
-                variant="light"
-                size="md"
-                showTagline={true}
-              />
+              <Icon name={isMobileMenuOpen ? 'x' : 'menu'} className="ks-icon ks-icon--lg" />
             </button>
-
-            {/* Desktop Navigation Links */}
-            <nav aria-label="Primary Navigation" className="hidden md:flex items-center gap-6 lg:gap-8">
-              {NAV_LINKS.map((link) => {
-                const isActive = currentPage === link.id;
-                return (
-                  <a
-                    key={link.id}
-                    href={getRoutePath(link.id)}
-                    onMouseEnter={() => {
-                      void preloadPageComponent(link.id);
-                    }}
-                    onFocus={() => {
-                      void preloadPageComponent(link.id);
-                    }}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      handleNavClick(link.id);
-                    }}
-                    aria-current={isActive ? 'page' : undefined}
-                    className={`ks-nav-link ${isActive ? 'ks-nav-link--active' : ''}`}
-                  >
-                    {link.label}
-                  </a>
-                );
-              })}
-            </nav>
-
-            {/* Mobile Controls */}
-            <div className="flex md:hidden items-center gap-1 shrink-0">
-              <a
-                href={`tel:${COMPANY_INFO.phone}`}
-                className="min-w-[44px] min-h-[44px] p-2.5 flex items-center justify-center text-[#C6A65B] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A65B] rounded-[2px]"
-                aria-label={`Call K S Associates on ${COMPANY_INFO.displayPhone}`}
-                title={`Call ${COMPANY_INFO.displayPhone}`}
-              >
-                <Phone className="w-5 h-5" />
-              </a>
-              <button
-                type="button"
-                onClick={() => setIsMobileMenuOpen((prev) => !prev)}
-                aria-expanded={isMobileMenuOpen}
-                aria-controls={isMobileMenuOpen ? 'mobile-nav-drawer' : undefined}
-                className="min-w-[44px] min-h-[44px] p-2.5 flex items-center justify-center text-white hover:text-[#C6A65B] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A65B] rounded-[2px]"
-                aria-label={isMobileMenuOpen ? 'Close Menu' : 'Open Navigation Menu'}
-              >
-                {isMobileMenuOpen ? (
-                  <X className="w-6 h-6" />
-                ) : (
-                  <Menu className="w-6 h-6" />
-                )}
-              </button>
-            </div>
           </div>
         </div>
       </header>
 
-      {/* Mobile Drawer Menu */}
       {isMobileMenuOpen && (
         <div
           className="fixed inset-0 z-50 bg-black/60 md:hidden"
@@ -155,10 +141,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <button
                   type="button"
                   onClick={closeMobileMenu}
-                  className="min-w-[44px] min-h-[44px] p-2 flex items-center justify-center text-white/80 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A65B] rounded-[2px]"
+                  className="ks-icon-btn"
                   aria-label="Close navigation"
                 >
-                  <X className="w-6 h-6" />
+                  <Icon name="x" className="ks-icon ks-icon--lg" />
                 </button>
               </div>
 
@@ -174,7 +160,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                         handleNavClick(link.id);
                       }}
                       aria-current={isActive ? 'page' : undefined}
-                      className={`min-h-[44px] flex items-center w-full text-left text-base font-heading py-3 transition-colors border-b border-white/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A65B] ${
+                      className={`min-h-[44px] flex items-center w-full text-left text-base font-heading py-3 transition-colors border-b border-white/5 ${
                         isActive
                           ? 'text-[#C6A65B] font-semibold pl-3 border-l-2 border-l-[#C6A65B]'
                           : 'text-white/90 hover:text-white'
@@ -188,21 +174,17 @@ export const Navbar: React.FC<NavbarProps> = ({
             </div>
 
             <div className="pt-6 border-t border-white/10 space-y-3 text-xs text-white/80">
-              <div>
-                <p className="font-semibold text-white mb-0.5">Office Location:</p>
-                <p>{COMPANY_INFO.address.line1}, {COMPANY_INFO.address.landmark}</p>
-                <p>{COMPANY_INFO.address.city} – {COMPANY_INFO.address.pincode}</p>
-              </div>
+              <p>
+                <strong className="text-white block mb-0.5">Office Location:</strong>
+                {COMPANY_INFO.address.line1}, {COMPANY_INFO.address.landmark}
+                <br />
+                {COMPANY_INFO.address.city} – {COMPANY_INFO.address.pincode}
+              </p>
 
               <div className="space-y-1">
-                <a
-                  href={`tel:${COMPANY_INFO.phone}`}
-                  className="min-h-[44px] flex items-center gap-2 text-[#C6A65B] hover:underline py-1"
-                >
-                  <Phone className="w-4 h-4 shrink-0" />
-                  <span>
-                    Call: <strong className="font-numeric text-white">{COMPANY_INFO.displayPhone}</strong>
-                  </span>
+                <a href={`tel:${COMPANY_INFO.phone}`} className="min-h-[44px] flex items-center gap-2 text-[#C6A65B]">
+                  <Icon name="phone" className="ks-icon ks-icon--md" />
+                  Call: <strong className="font-numeric text-white">{COMPANY_INFO.displayPhone}</strong>
                 </a>
                 <a
                   href={`https://wa.me/${COMPANY_INFO.whatsappNumber}?text=${encodeURIComponent(
@@ -210,10 +192,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="min-h-[44px] flex items-center gap-2 text-[#25D366] hover:underline py-1"
+                  className="min-h-[44px] flex items-center gap-2 text-[#25D366]"
                 >
-                  <MessageSquare className="w-4 h-4 shrink-0" />
-                  <span className="font-semibold">Message on WhatsApp</span>
+                  <Icon name="message-square" className="ks-icon ks-icon--md" />
+                  <strong className="font-semibold">Message on WhatsApp</strong>
                 </a>
               </div>
 
@@ -227,7 +209,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     handleNavClick('contact');
                   }
                 }}
-                className="min-h-[44px] w-full py-3 px-4 bg-[#C6A65B] text-[#292B27] font-semibold text-center rounded-[3px] uppercase tracking-wider text-xs hover:bg-[#DECA8D] transition-colors"
+                className="ks-btn ks-btn--gold w-full"
               >
                 Discuss Your Project
               </button>

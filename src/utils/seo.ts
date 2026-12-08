@@ -115,7 +115,7 @@ export function getPageSeoConfig(pageKey: string): {
 }
 
 export function buildPageJsonLd(pageKey: AppRoute): Record<string, unknown> {
-  const { config, canonicalUrl } = getPageSeoConfig(pageKey);
+  const { canonicalUrl } = getPageSeoConfig(pageKey);
   const orgId = `${OFFICIAL_SITE_ORIGIN}/#organization`;
   const websiteId = `${OFFICIAL_SITE_ORIGIN}/#website`;
 
@@ -145,27 +145,15 @@ export function buildPageJsonLd(pageKey: AppRoute): Record<string, unknown> {
         '@id': orgId,
         name: COMPANY_INFO.name,
         legalName: COMPANY_INFO.fullName,
-        alternateName: [
-          'KS Associates',
-          'K.S. Associates',
-          'K S Associates Engineering Construction & Surveying',
-        ],
         slogan: COMPANY_INFO.tagline,
         url: `${OFFICIAL_SITE_ORIGIN}/`,
-        logo: {
-          '@type': 'ImageObject',
-          url: `${OFFICIAL_SITE_ORIGIN}/assets/aistudio/Dark_Olive_Compass_Engineering_Logo_4658eaa5.png`,
-        },
-        image: [
-          `${OFFICIAL_SITE_ORIGIN}/og-image.jpg`,
-          `${OFFICIAL_SITE_ORIGIN}/og-construction.jpg`,
-          `${OFFICIAL_SITE_ORIGIN}/og-surveying.jpg`,
-          `${OFFICIAL_SITE_ORIGIN}/og-projects.jpg`,
-        ],
+        logo: `${OFFICIAL_SITE_ORIGIN}/assets/aistudio/Dark_Olive_Compass_Engineering_Logo_4658eaa5.png`,
+        image: `${OFFICIAL_SITE_ORIGIN}/og-image.jpg`,
         description:
-          'Civil engineering and construction company providing building construction services, RCC structural works, and land surveying services in Feroke, Calicut (Kozhikode), and across Kerala.',
+          'Civil engineering and construction company providing building construction, RCC structural works, and land surveying services in Feroke, Calicut, Kerala.',
         telephone: COMPANY_INFO.phone,
         email: COMPANY_INFO.email,
+        taxID: COMPANY_INFO.gstin,
         address: {
           '@type': 'PostalAddress',
           streetAddress: `${COMPANY_INFO.address.line1}, ${COMPANY_INFO.address.landmark}, ${COMPANY_INFO.address.postOffice}`,
@@ -179,87 +167,14 @@ export function buildPageJsonLd(pageKey: AppRoute): Record<string, unknown> {
           latitude: COMPANY_INFO.coordinates.lat,
           longitude: COMPANY_INFO.coordinates.lng,
         },
-        hasMap: COMPANY_INFO.mapUrl,
-        taxID: COMPANY_INFO.gstin,
-        contactPoint: {
-          '@type': 'ContactPoint',
-          telephone: COMPANY_INFO.phone,
-          email: COMPANY_INFO.email,
-          contactType: 'customer service',
-          areaServed: 'IN',
-          availableLanguage: ['en', 'ml'],
-        },
-        areaServed: [
-          { '@type': 'City', name: 'Feroke' },
-          { '@type': 'City', name: 'Kozhikode' },
-          { '@type': 'City', name: 'Calicut' },
-          { '@type': 'AdministrativeArea', name: 'Malappuram' },
-          { '@type': 'State', name: 'Kerala' },
-        ],
-        knowsAbout: [
-          'Building Construction Services & RCC Structural Works',
-          'Land Surveying Services & Boundary Demarcation',
-          'CAD Floor Plans & Municipal Site Layouts',
-          'Commercial & Residential Building Construction',
-        ],
-        hasOfferCatalog: {
-          '@type': 'OfferCatalog',
-          name: 'Engineering Construction & Surveying Services',
-          itemListElement: [
-            {
-              '@type': 'Offer',
-              itemOffered: {
-                '@type': 'Service',
-                serviceType: 'Construction',
-                name: 'Building Construction & RCC Structural Works',
-                description:
-                  'Planned building construction and structural civil subcontract works including RCC foundations, columns, beams, and suspended slabs.',
-                provider: { '@id': orgId },
-                areaServed: { '@type': 'State', name: 'Kerala' },
-              },
-            },
-            {
-              '@type': 'Offer',
-              itemOffered: {
-                '@type': 'Service',
-                serviceType: 'Land Surveying',
-                name: 'Land Surveying & Site Measurement Services',
-                description:
-                  'Plot boundary demarcation, topographic site measurements, building approval site plan verification, and structural grid baselines.',
-                provider: { '@id': orgId },
-                areaServed: { '@type': 'City', name: 'Kozhikode' },
-              },
-            },
-          ],
-        },
+        areaServed: ['Feroke', 'Kozhikode', 'Calicut', 'Malappuram', 'Kerala'],
       },
       {
         '@type': 'WebSite',
         '@id': websiteId,
         url: `${OFFICIAL_SITE_ORIGIN}/`,
         name: COMPANY_INFO.name,
-        alternateName: 'KS Associates',
-        description:
-          'Official corporate website of K S Associates – Construction & Land Surveying in Feroke, Calicut, Kerala.',
         publisher: { '@id': orgId },
-        inLanguage: 'en-IN',
-      },
-      {
-        '@type':
-          pageKey === 'contact'
-            ? 'ContactPage'
-            : pageKey === 'about'
-              ? 'AboutPage'
-              : pageKey === 'projects'
-                ? 'CollectionPage'
-                : 'WebPage',
-        '@id': `${canonicalUrl}#webpage`,
-        url: canonicalUrl,
-        name: config.title,
-        description: config.description,
-        isPartOf: { '@id': websiteId },
-        about: { '@id': orgId },
-        breadcrumb: { '@id': `${canonicalUrl}#breadcrumb` },
         inLanguage: 'en-IN',
       },
       {

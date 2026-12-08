@@ -19,7 +19,7 @@ import {
   parseProjectIdFromPathname,
   parseRouteFromLocation,
 } from './types/app';
-import { ArrowUp } from 'lucide-react';
+import { Icon, SvgSprite } from './components/Icon';
 import { SpeedInsights } from '@vercel/speed-insights/react';
 import { updatePageSeo } from './utils/seo';
 import { getLoadedPageComponent, preloadPageComponent } from './utils/pageLoader';
@@ -218,24 +218,19 @@ export default function App() {
 
   return (
     <ErrorBoundary>
-      <div className="ks-app-shell selection:bg-[#C6A65B] selection:text-[#292B27]">
-        {/* Skip to Main Content Accessibility Link */}
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-2.5 focus:bg-[#C6A65B] focus:text-[#292B27] focus:font-semibold focus:text-xs focus:uppercase focus:tracking-wider focus:rounded-[3px] focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#343A24]"
-        >
+      <div className="ks-app-shell">
+        <SvgSprite />
+        <a href="#main-content" className="ks-skip-link">
           Skip to main content
         </a>
 
-        {/* Global Navigation */}
         <Navbar
           currentPage={currentPage}
           onNavigate={handleNavigate}
           onOpenContactModal={() => handleOpenContactModal()}
         />
 
-        {/* Main Content Router */}
-        <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
+        <main id="main-content" tabIndex={-1} className="ks-main">
           {currentPage === 'home' && (
             <Home
               onNavigate={handleNavigate}
@@ -332,11 +327,11 @@ export default function App() {
           <button
             type="button"
             onClick={handleScrollToTop}
-            className="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-40 min-w-[44px] min-h-[44px] w-11 h-11 rounded-[2px] bg-[#343A24] text-[#C6A65B] border border-[#C6A65B]/35 flex items-center justify-center hover:bg-[#242918] transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A65B]"
+            className="ks-back-top"
             aria-label="Back to top"
             title="Back to top"
           >
-            <ArrowUp className="w-4 h-4" />
+            <Icon name="arrow-up" className="ks-icon ks-icon--md" />
           </button>
         )}
 
