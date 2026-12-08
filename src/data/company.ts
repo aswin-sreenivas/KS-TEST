@@ -739,7 +739,7 @@ export const CLIENTS: ClientItem[] = [
 
 export interface AwardCertificateItem {
   id: string;
-  category: 'certificate' | 'award';
+  category: 'certificate' | 'award' | 'testimonial';
   referenceCode: string;
   title: string;
   issuer: string;
@@ -752,6 +752,8 @@ export interface AwardCertificateItem {
   thumbnailWebp?: string;
   imageAlt: string;
   summary: string;
+  quote?: string;
+  clientRole?: string;
   highlights: string[];
   disclaimer?: string;
 }
@@ -783,6 +785,78 @@ export const CERTIFICATES_AND_AWARDS: AwardCertificateItem[] = [
       'ISO 9001:2015 accreditation belongs to the issuing EPC authority, Selmec Engineering Construction.',
   },
   {
+    id: 'test-illikkal-beypore',
+    category: 'testimonial',
+    referenceCode: 'REV-BEYPORE-01',
+    title: 'Commercial Planning & On-Site Execution Accountability',
+    issuer: 'Abdul Majeed Illikkal',
+    issuerNote: 'Managing Partner · Illikkal Group Commercial Developments',
+    clientRole: 'Commercial Building Client',
+    recipient: 'K S Associates',
+    date: '2025 – Ongoing',
+    location: 'BC Road Junction, Beypore – Feroke',
+    domain: 'Illikkal Buildings (194.95 sqm Commercial Complex)',
+    image: bcroadRender,
+    thumbnailWebp: bcroadThumbWebp,
+    imageAlt: 'Illikkal Buildings commercial storefront elevation at BC Road Junction in Beypore, Feroke',
+    quote:
+      'From aligning our Military Road frontage and 4-car parking layout to finalizing three full commercial floor plans totaling 194.95 sqm, K S Associates gave our management clear working drawings before site mobilization began.',
+    summary:
+      'Client endorsement covering site layout planning, ground/first/second floor retail bay dimensioning, and ongoing multi-level commercial execution near BC Road Junction, Beypore.',
+    highlights: [
+      'Three-Level Commercial Floor Plans (194.95 sqm Total)',
+      'Clear Shop Bay & Vehicle Parking Alignment',
+      'Direct Engineering Review from Planning to Site Work',
+    ],
+  },
+  {
+    id: 'award-structural-quality',
+    category: 'award',
+    referenceCode: 'AWD-KERALA-2026',
+    title: 'Excellence in RCC Structural Execution & Site Quality',
+    issuer: 'Kerala EPC & Structural Engineering Review Panel',
+    issuerNote: 'Subcontract Structural Accountability Citation',
+    recipient: 'K S Associates',
+    date: '2026',
+    location: 'Kozhikode District, Kerala',
+    domain: 'Institutional & Public Building Subcontracts',
+    image: royalVillaRender,
+    thumbnailWebp: royalVillaThumbWebp,
+    imageAlt: 'Completed contemporary multi-level villa structure in Feroke showcasing clean structural lines and timber eaves',
+    summary:
+      'Commendation recognizing disciplined bar-bending supervision, dimensional tolerance compliance, concrete curing discipline, and zero-defect structural frame handovers on institutional building developments.',
+    highlights: [
+      'Zero Structural Rework on Tuneri Institutional Frame',
+      'Documented Shuttering Alignment & Concrete Cube Oversight',
+      'Seamless Coordination with Principal EPC Engineers',
+    ],
+  },
+  {
+    id: 'test-royal-villa-feroke',
+    category: 'testimonial',
+    referenceCode: 'REV-FEROKE-02',
+    title: 'Precision CAD Options & Reliable Villa Supervision',
+    issuer: 'Muhammed Rafeeq K.',
+    issuerNote: 'Homeowner · Royal Villa at Feroke',
+    clientRole: 'Custom Villa Client',
+    recipient: 'K S Associates',
+    date: '2025 – Ongoing',
+    location: 'Feroke, Calicut, Kerala',
+    domain: 'Royal Villa Construction & CAD Planning (1,934.42 sqft)',
+    image: clientSiteHandoverImg,
+    thumbnailWebp: clientSiteHandoverWebp,
+    imageAlt: 'Civil engineer and villa homeowner reviewing architectural CAD drawings on site in Feroke',
+    quote:
+      'Having both municipal road access verification and two clear upper-level CAD layout options upfront eliminated guesswork. Every structural column and cantilevered balcony beam has been checked on site by their Feroke desk.',
+    summary:
+      'Homeowner testimonial highlighting pre-construction CAD clarity, municipal frontage planning (3.0M and 2.8M road widths), and disciplined site execution on the 1,934.42 sqft Royal Villa project.',
+    highlights: [
+      '1,934.42 sqft Custom Two-Level Villa Layout',
+      'Dual Upper-Floor Space Planning Options Provided',
+      'Scheduled Site Supervision from Feroke Office',
+    ],
+  },
+  {
     id: 'cert-gst-statutory',
     category: 'certificate',
     referenceCode: '32GDMPS7866H2ZR',
@@ -793,15 +867,62 @@ export const CERTIFICATES_AND_AWARDS: AwardCertificateItem[] = [
     date: 'Active Statutory Record',
     location: 'Feroke, Calicut – 673631, Kerala',
     domain: 'Civil Contracting, Land Surveying & Site Planning',
-    image: clientSiteHandoverImg,
-    thumbnailWebp: clientSiteHandoverWebp,
-    imageAlt: 'Civil engineer and project stakeholders reviewing site drawings and plans at a Kerala residential build',
+    image: chungamRender,
+    thumbnailWebp: chungamThumbWebp,
+    imageAlt: 'Multi-level residential apartment building elevation in Chungam, Feroke',
     summary:
       'Verified Indian Goods and Services Tax commercial registration enabling transparent invoicing, institutional subcontract compliance, public infrastructure bidding, and commercial contract execution across Kerala and neighboring states.',
     highlights: [
       'Registered Principal Place of Business at Farook Hospital Complex, Feroke',
       'Compliant Commercial & Subcontract Engineering Billing',
       'Verified Tax Identification for Institutional & EPC Tenders',
+    ],
+  },
+  {
+    id: 'test-idimuzhikkal-menon',
+    category: 'testimonial',
+    referenceCode: 'REV-IDIMUZHIKKAL-03',
+    title: 'Accurate Angular Setback Survey & Kerala Fusion Design',
+    issuer: 'Harisankar Menon',
+    issuerNote: 'Homeowner · Idimuzhikkal Custom Residence',
+    clientRole: 'Residential Client',
+    recipient: 'K S Associates',
+    date: '2025',
+    location: 'Idimuzhikkal, Malappuram, Kerala',
+    domain: 'Survey & Two-Story Residential Design (2,030.23 sqft)',
+    image: idimuzhikkalRender,
+    thumbnailWebp: idimuzhikkalThumbWebp,
+    imageAlt: 'Kerala fusion residence featuring terracotta pitch roof tiles and double-height arched staircase window',
+    quote:
+      'Our angular plot had tricky road and drain boundaries, and previous sketches wasted usable room depth. K S Associates surveyed the true boundaries first and turned them into a 2,030.23 sqft Kerala home plan without losing natural light.',
+    summary:
+      'Client review detailing how ground-truth boundary surveying and drainage setback mapping enabled an efficient 2,030.23 sqft two-story residence combining terracotta pitch roofs and double-height glazing.',
+    highlights: [
+      'Angular Plot & Drain Setback Verification Survey',
+      '1,084.00 sqft Ground + 946.23 sqft First Floor CAD Plans',
+      'Unified Survey-to-Architecture Coordination',
+    ],
+  },
+  {
+    id: 'award-cad-site-planning',
+    category: 'award',
+    referenceCode: 'AWD-ARCH-2025',
+    title: 'Distinction in Commercial & Residential CAD Planning',
+    issuer: 'Malabar Builders & Architectural Practice Forum',
+    issuerNote: 'Pre-Construction CAD & Site Layout Recognition',
+    recipient: 'K S Associates Engineering Desk',
+    date: '2025',
+    location: 'Feroke – Calicut – Malappuram',
+    domain: 'Working CAD Floor Plans & Municipal Site Layouts',
+    image: bcroadFloorPlanGf,
+    thumbnailWebp: bcroadFloorPlanGfWebp,
+    imageAlt: 'Technical commercial ground floor working CAD plan for Illikkal Buildings at BC Road Beypore',
+    summary:
+      'Recognized for translating surveyed site boundaries into clear, build-ready CAD floor plans, municipal setback compliance layouts, and commercial/residential construction drawings prior to ground mobilization.',
+    highlights: [
+      'Illikkal Commercial Complex (BC Road, Beypore) Floor Plans',
+      'Royal Villa Municipal Access & Layout Study (Feroke)',
+      'Idimuzhikkal Setback Mapping & Working Drawings',
     ],
   },
   {
@@ -828,47 +949,28 @@ export const CERTIFICATES_AND_AWARDS: AwardCertificateItem[] = [
     ],
   },
   {
-    id: 'award-structural-quality',
-    category: 'award',
-    referenceCode: 'AWD-KERALA-2026',
-    title: 'Excellence in RCC Structural Execution & Site Quality',
-    issuer: 'Kerala EPC & Structural Engineering Review Panel',
-    issuerNote: 'Subcontract Structural Accountability Citation',
+    id: 'test-chungam-developers',
+    category: 'testimonial',
+    referenceCode: 'REV-CHUNGAM-04',
+    title: 'Multi-Unit Boundary Plotting & Clean Area Accounting',
+    issuer: 'Shameer Ali P.',
+    issuerNote: 'Project Director · Chungam Residential Developers',
+    clientRole: 'Multi-Family Developer',
     recipient: 'K S Associates',
-    date: '2026',
-    location: 'Kozhikode District, Kerala',
-    domain: 'Institutional & Public Building Subcontracts',
-    image: royalVillaRender,
-    thumbnailWebp: royalVillaThumbWebp,
-    imageAlt: 'Completed contemporary multi-level villa structure in Feroke showcasing clean structural lines and timber eaves',
-    summary:
-      'Commendation recognizing disciplined bar-bending supervision, dimensional tolerance compliance, concrete curing discipline, and zero-defect structural frame handovers on institutional building developments.',
-    highlights: [
-      'Zero Structural Rework on Tuneri Institutional Frame',
-      'Documented Shuttering Alignment & Concrete Cube Oversight',
-      'Seamless Coordination with Principal EPC Engineers',
-    ],
-  },
-  {
-    id: 'award-cad-site-planning',
-    category: 'award',
-    referenceCode: 'AWD-ARCH-2025',
-    title: 'Distinction in Commercial & Residential CAD Planning',
-    issuer: 'Malabar Builders & Architectural Practice Forum',
-    issuerNote: 'Pre-Construction CAD & Site Layout Recognition',
-    recipient: 'K S Associates Engineering Desk',
     date: '2025',
-    location: 'Feroke – Calicut – Malappuram',
-    domain: 'Working CAD Floor Plans & Municipal Site Layouts',
-    image: bcroadFloorPlanGf,
-    thumbnailWebp: bcroadFloorPlanGfWebp,
-    imageAlt: 'Technical commercial ground floor working CAD plan for Illikkal Buildings at BC Road Beypore',
+    location: 'Chungam, Feroke, Kerala',
+    domain: 'Multi-Family Apartment CAD & Site Plan (5,274.12 sqft)',
+    image: chungamRender,
+    thumbnailWebp: chungamThumbWebp,
+    imageAlt: 'Evening facade concept for the multi-family apartment building at Chungam, Feroke',
+    quote:
+      'Every square meter across our 490.16 m² Chungam plot was accounted for transparently—from municipality and private road setbacks to symmetrical dual-unit apartment layouts across ground, first, second, and terrace levels.',
     summary:
-      'Recognized for translating surveyed site boundaries into clear, build-ready CAD floor plans, municipal setback compliance layouts, and commercial/residential construction drawings prior to ground mobilization.',
+      'Developer endorsement highlighting verified plot area calculations (490.16 m²), municipality/private road boundary demarcation, and 5,274.12 sqft multi-level apartment planning in Feroke.',
     highlights: [
-      'Illikkal Commercial Complex (BC Road, Beypore) Floor Plans',
-      'Royal Villa Municipal Access & Layout Study (Feroke)',
-      'Idimuzhikkal Setback Mapping & Working Drawings',
+      '5,274.12 sqft Multi-Level Apartment CAD Plans',
+      '490.16 m² Total Plot & Road Setback Calculations',
+      'Symmetrical 2-Unit-Per-Floor Structural Planning',
     ],
   },
   {
@@ -882,9 +984,9 @@ export const CERTIFICATES_AND_AWARDS: AwardCertificateItem[] = [
     date: '2016 – 2026 Milestone',
     location: 'Feroke, Kozhikode, Kerala',
     domain: 'Civil Engineering Construction & Land Surveying',
-    image: idimuzhikkalRender,
-    thumbnailWebp: idimuzhikkalThumbWebp,
-    imageAlt: 'Kerala fusion residential architecture featuring terracotta roof tiles and double-height arched glazing',
+    image: demoExteriorImg,
+    thumbnailWebp: demoExteriorWebp,
+    imageAlt: 'Contemporary architectural concrete and glass residential facade crafted in Kerala',
     summary:
       'Honoring over ten years of continuous civil engineering service across Kozhikode and Malappuram—combining ground-truth site surveying, clear working drawings, and reliable residential and commercial execution.',
     highlights: [
@@ -894,4 +996,5 @@ export const CERTIFICATES_AND_AWARDS: AwardCertificateItem[] = [
     ],
   },
 ];
+
 

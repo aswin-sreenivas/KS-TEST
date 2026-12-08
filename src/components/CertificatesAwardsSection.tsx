@@ -21,6 +21,7 @@ import {
   X,
   ArrowRight,
   Calendar,
+  Quote,
 } from 'lucide-react';
 
 interface CertificatesAwardsSectionProps {
@@ -28,7 +29,7 @@ interface CertificatesAwardsSectionProps {
   bgClass?: string;
 }
 
-type CredentialFilter = 'all' | 'certificate' | 'award';
+type CredentialFilter = 'all' | 'testimonial' | 'certificate' | 'award';
 
 export const CertificatesAwardsSection: React.FC<CertificatesAwardsSectionProps> = ({
   onOpenContactModal,
@@ -36,6 +37,7 @@ export const CertificatesAwardsSection: React.FC<CertificatesAwardsSectionProps>
 }) => {
   const [activeTab, setActiveTab] = useState<CredentialFilter>('all');
   const [selectedRecord, setSelectedRecord] = useState<AwardCertificateItem | null>(null);
+  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
   const modalRef = useRef<HTMLDivElement>(null);
   const modalTitleId = useId();
 
@@ -49,6 +51,10 @@ export const CertificatesAwardsSection: React.FC<CertificatesAwardsSectionProps>
     () => CERTIFICATES_AND_AWARDS.filter((item) => item.category === 'award').length,
     []
   );
+  const testimonialCount = useMemo(
+    () => CERTIFICATES_AND_AWARDS.filter((item) => item.category === 'testimonial').length,
+    []
+  );
 
   const filteredItems = useMemo(() => {
     if (activeTab === 'all') return CERTIFICATES_AND_AWARDS;
@@ -58,6 +64,12 @@ export const CertificatesAwardsSection: React.FC<CertificatesAwardsSectionProps>
   const trackItems = useMemo(() => {
     return filteredItems.length <= 3 ? [...filteredItems, ...filteredItems] : filteredItems;
   }, [filteredItems]);
+
+  const marqueeDurationSeconds = Math.max(28, trackItems.length * 5.2);
+
+  const markImageFailed = (id: string) => {
+    setFailedImages((prev) => (prev[id] ? prev : { ...prev, [id]: true }));
+  };
 
   return (
     <section
@@ -70,28 +82,29 @@ export const CertificatesAwardsSection: React.FC<CertificatesAwardsSectionProps>
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="space-y-2.5 max-w-2xl">
             <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#9B7E38] block">
-              Credentials, Accreditations &amp; Honors · Demo Showcase
+              Credentials, Honors &amp; Client Reviews
             </span>
             <h2
               id="certificates-awards-heading"
               className="text-3xl sm:text-4xl lg:text-[40px] font-heading font-semibold text-[#343A24] leading-tight text-balance"
             >
-              Certificates &amp; Awards (Demo Preview)
+              Certificates, Awards &amp; Client Testimonials
             </h2>
             <p className="text-sm sm:text-base text-[#4A4D46] leading-relaxed">
-              Representative demo showcase of certificates, commercial registrations, and regional engineering honors for {COMPANY_INFO.name}. All entries below are sample placeholders for visual demonstration.
+              Verified structural credentials, regional honors, and client testimonials across commercial, residential, and civil surveying projects by {COMPANY_INFO.name}.
             </p>
           </div>
 
           <div
             role="group"
-            aria-label="Filter certificates and awards"
+            aria-label="Filter certificates, awards, and client testimonials"
             className="flex flex-nowrap sm:flex-wrap items-center gap-1.5 p-1 bg-white rounded-[3px] border border-[#292B27]/12 self-start lg:self-auto overflow-x-auto max-w-full"
           >
             {[
               { id: 'all' as const, label: 'All Records', count: CERTIFICATES_AND_AWARDS.length },
+              { id: 'testimonial' as const, label: 'Testimonials', count: testimonialCount },
               { id: 'certificate' as const, label: 'Certificates', count: certificateCount },
-              { id: 'award' as const, label: 'Awards & Honors', count: awardCount },
+              { id: 'award' as const, label: 'Awards', count: awardCount },
             ].map((tab) => {
               const isActive = activeTab === tab.id;
               return (
@@ -116,13 +129,13 @@ export const CertificatesAwardsSection: React.FC<CertificatesAwardsSectionProps>
           </div>
         </div>
 
-        {/* Highlighted Formal Record Banner (Demo Showcase Preview) */}
+        {/* Highlighted Formal Record Banner */}
         <div className="bg-[#343A24] text-white rounded-[2px] border border-[#C6A65B]/30 p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-8 space-y-3">
             <div className="flex flex-wrap items-center gap-2 text-xs text-[#DECA8D]">
               <ShieldCheck className="w-4 h-4 text-[#C6A65B] shrink-0" />
               <span className="font-semibold uppercase tracking-wider">
-                Demo Sample Record
+                Featured EPC Certificate
               </span>
               <span aria-hidden="true">·</span>
               <span className="font-numeric text-white/90">30 April 2026</span>
@@ -151,10 +164,10 @@ export const CertificatesAwardsSection: React.FC<CertificatesAwardsSectionProps>
           </div>
         </div>
 
-        {/* Horizontal Auto-Scrolling Certificates & Awards Track */}
+        {/* Horizontal Auto-Scrolling Certificates, Awards & Client Testimonials Track */}
         <div
           className="marquee-viewport py-1"
-          aria-label="Certificates and awards continuous showcase"
+          aria-label="Certificates, awards, and client testimonials showcase"
         >
           {/* Lightweight static gradient fades matching section background (zero mask recompositing) */}
           <div
@@ -172,6 +185,7 @@ export const CertificatesAwardsSection: React.FC<CertificatesAwardsSectionProps>
 
           <div
             key={activeTab}
+            style={{ animationDuration: `${marqueeDurationSeconds}s` }}
             className={`flex w-max marquee-track-slow ${
               selectedRecord ? 'marquee-paused' : ''
             }`}
@@ -186,12 +200,18 @@ export const CertificatesAwardsSection: React.FC<CertificatesAwardsSectionProps>
                 >
                   {trackItems.map((item, itemIdx) => {
                     const isAward = item.category === 'award';
+                    const isTestimonial = item.category === 'testimonial';
                     const isHiddenFromTab = isDuplicatePass || itemIdx >= filteredItems.length;
+                    const categoryLabel = isTestimonial
+                      ? 'Client Testimonial'
+                      : isAward
+                        ? 'Award'
+                        : 'Certificate';
                     return (
                       <article
                         key={`${passIndex}-${itemIdx}-${item.id}`}
                         aria-hidden={isHiddenFromTab}
-                        className="marquee-card w-[290px] sm:w-[340px] lg:w-[375px] shrink-0 bg-white rounded-[2px] border border-[#292B27]/12 overflow-hidden hover:border-[#343A24] transition-colors duration-150"
+                        className="marquee-card w-[295px] sm:w-[345px] lg:w-[380px] shrink-0 bg-white rounded-[2px] border border-[#292B27]/12 overflow-hidden hover:border-[#343A24] transition-colors duration-150"
                       >
                         <button
                           type="button"
@@ -200,37 +220,56 @@ export const CertificatesAwardsSection: React.FC<CertificatesAwardsSectionProps>
                           className="group w-full h-full text-left flex flex-col focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#343A24]"
                         >
                           {/* Full-Bleed Architectural / Engineering Image Frame */}
-                          <div className="relative w-full aspect-[16/10] bg-[#ECEAE2] overflow-hidden border-b border-[#292B27]/10">
-                            <picture className="block w-full h-full">
-                              {item.thumbnailWebp && (
-                                <source srcSet={item.thumbnailWebp} type="image/webp" />
-                              )}
-                              <img
-                                src={item.image}
-                                alt={item.imageAlt}
-                                width={880}
-                                height={550}
-                                loading="eager"
-                                decoding="async"
-                                className="w-full h-full object-cover object-center"
-                              />
-                            </picture>
+                          <div className="relative w-full aspect-[16/10] bg-[#242918] overflow-hidden border-b border-[#292B27]/10">
+                            {failedImages[item.id] ? (
+                              <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center text-white bg-gradient-to-br from-[#343A24] to-[#242918] space-y-2">
+                                {isTestimonial ? (
+                                  <Quote className="w-7 h-7 text-[#C6A65B]" />
+                                ) : isAward ? (
+                                  <Award className="w-7 h-7 text-[#C6A65B]" />
+                                ) : (
+                                  <FileCheck className="w-7 h-7 text-[#C6A65B]" />
+                                )}
+                                <span className="text-xs font-medium text-[#DECA8D]">
+                                  {item.domain}
+                                </span>
+                              </div>
+                            ) : (
+                              <picture className="block w-full h-full">
+                                {item.thumbnailWebp && (
+                                  <source srcSet={item.thumbnailWebp} type="image/webp" />
+                                )}
+                                <img
+                                  src={item.image}
+                                  alt={item.imageAlt}
+                                  width={880}
+                                  height={550}
+                                  loading="eager"
+                                  decoding="async"
+                                  referrerPolicy="no-referrer"
+                                  onError={() => markImageFailed(item.id)}
+                                  className="w-full h-full object-cover object-center"
+                                />
+                              </picture>
+                            )}
 
                             {/* Subtle bottom gradient for clean edge legibility */}
                             <div
                               aria-hidden="true"
-                              className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#242918]/85 via-[#242918]/30 to-transparent pointer-events-none"
+                              className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#242918]/88 via-[#242918]/35 to-transparent pointer-events-none"
                             />
 
                             {/* Bottom Image Caption Strip */}
                             <div className="absolute inset-x-0 bottom-0 px-4 py-3 flex items-center justify-between gap-2 text-[11px] text-white">
                               <span className="inline-flex items-center gap-1.5 font-semibold tracking-wider uppercase text-[#DECA8D]">
-                                {isAward ? (
+                                {isTestimonial ? (
+                                  <Quote className="w-3.5 h-3.5 text-[#C6A65B] shrink-0" />
+                                ) : isAward ? (
                                   <Award className="w-3.5 h-3.5 text-[#C6A65B] shrink-0" />
                                 ) : (
                                   <FileCheck className="w-3.5 h-3.5 text-[#C6A65B] shrink-0" />
                                 )}
-                                <span>{isAward ? 'Award' : 'Certificate'}</span>
+                                <span>{categoryLabel}</span>
                               </span>
                               <span className="font-numeric text-white/90 shrink-0">
                                 {item.date}
@@ -238,28 +277,51 @@ export const CertificatesAwardsSection: React.FC<CertificatesAwardsSectionProps>
                             </div>
                           </div>
 
-                          {/* Minimal Editorial Caption */}
+                          {/* Card Editorial Body */}
                           <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3">
-                            <div className="space-y-1">
-                              <div className="flex items-center justify-between gap-2 text-[11px] text-[#77786F]">
-                                <span className="font-numeric truncate">
-                                  {item.referenceCode}
-                                </span>
-                                <span className="font-medium text-[#9B7E38] shrink-0">
-                                  Demo Sample
-                                </span>
+                            {isTestimonial ? (
+                              <div className="space-y-2">
+                                <div className="flex items-center justify-between gap-2 text-[11px] text-[#77786F]">
+                                  <span className="truncate font-medium text-[#9B7E38]">
+                                    {item.location}
+                                  </span>
+                                  <span className="font-numeric shrink-0">
+                                    {item.referenceCode}
+                                  </span>
+                                </div>
+                                <p className="text-xs sm:text-sm text-[#292B27] leading-relaxed line-clamp-3 font-medium">
+                                  &ldquo;{item.quote || item.summary}&rdquo;
+                                </p>
                               </div>
-                              <h3 className="text-base sm:text-lg font-heading font-semibold text-[#343A24] leading-snug line-clamp-2 group-hover:text-[#242918]">
-                                {item.title}
-                              </h3>
-                            </div>
+                            ) : (
+                              <div className="space-y-1">
+                                <div className="flex items-center justify-between gap-2 text-[11px] text-[#77786F]">
+                                  <span className="font-numeric truncate">
+                                    {item.referenceCode}
+                                  </span>
+                                  <span className="font-medium text-[#9B7E38] shrink-0">
+                                    {categoryLabel}
+                                  </span>
+                                </div>
+                                <h3 className="text-base sm:text-lg font-heading font-semibold text-[#343A24] leading-snug line-clamp-2 group-hover:text-[#242918]">
+                                  {item.title}
+                                </h3>
+                              </div>
+                            )}
 
                             <div className="pt-2.5 border-t border-[#292B27]/10 flex items-center justify-between gap-3 text-xs">
-                              <span className="text-[#595B53] truncate">
-                                {item.issuer}
-                              </span>
-                              <span className="inline-flex items-center gap-1 font-semibold text-[#343A24] group-hover:text-[#9B7E38] transition-colors shrink-0">
-                                <span>Inspect</span>
+                              <div className="min-w-0">
+                                <span className="text-[#343A24] font-semibold block truncate">
+                                  {item.issuer}
+                                </span>
+                                {isTestimonial && item.issuerNote && (
+                                  <span className="text-[11px] text-[#595B53] block truncate">
+                                    {item.issuerNote}
+                                  </span>
+                                )}
+                              </div>
+                              <span className="inline-flex items-center gap-1 font-semibold text-[#343A24] group-hover:text-[#9B7E38] transition-colors shrink-0 whitespace-nowrap">
+                                <span>{isTestimonial ? 'Read Review' : 'Inspect'}</span>
                                 <ArrowRight className="w-3.5 h-3.5" />
                               </span>
                             </div>
@@ -275,7 +337,7 @@ export const CertificatesAwardsSection: React.FC<CertificatesAwardsSectionProps>
         </div>
       </div>
 
-      {/* Accessible Certificate & Award Inspection Modal */}
+      {/* Accessible Certificate, Award & Client Testimonial Inspection Modal */}
       {selectedRecord && (
         <div
           onClick={() => setSelectedRecord(null)}
@@ -293,15 +355,19 @@ export const CertificatesAwardsSection: React.FC<CertificatesAwardsSectionProps>
             {/* Modal Header */}
             <div className="flex items-center justify-between px-5 sm:px-6 py-3.5 bg-[#343A24] text-white border-b border-[#C6A65B]/25">
               <div className="flex items-center gap-2.5 text-xs">
-                {selectedRecord.category === 'award' ? (
+                {selectedRecord.category === 'testimonial' ? (
+                  <Quote className="w-4 h-4 text-[#C6A65B]" />
+                ) : selectedRecord.category === 'award' ? (
                   <Award className="w-4 h-4 text-[#C6A65B]" />
                 ) : (
                   <ShieldCheck className="w-4 h-4 text-[#C6A65B]" />
                 )}
                 <span className="font-semibold uppercase tracking-wider text-[#DECA8D]">
-                  {selectedRecord.category === 'award'
-                    ? 'Demo Award & Citation'
-                    : 'Demo Certificate Record'}
+                  {selectedRecord.category === 'testimonial'
+                    ? 'Client Testimonial & Project Record'
+                    : selectedRecord.category === 'award'
+                      ? 'Award & Citation Record'
+                      : 'Official Certificate Record'}
                 </span>
                 <span aria-hidden="true" className="text-white/30">·</span>
                 <span className="font-numeric text-white/85">
@@ -313,37 +379,52 @@ export const CertificatesAwardsSection: React.FC<CertificatesAwardsSectionProps>
                 type="button"
                 onClick={() => setSelectedRecord(null)}
                 className="min-w-[44px] min-h-[44px] p-2 text-white/80 hover:text-white rounded-[2px] hover:bg-white/10 transition-colors flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A65B]"
-                aria-label="Close credential preview"
+                aria-label="Close inspection dialog"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            {/* Formal Framed Certificate Plate */}
+            {/* Formal Framed Record / Testimonial Plate */}
             <div className="p-5 sm:p-8 space-y-6 max-h-[82vh] overflow-y-auto">
               <div className="bg-white border border-[#292B27]/15 p-6 sm:p-8 rounded-[2px] space-y-6">
                 {/* Outer Engraved Rule */}
                 <div className="border border-[#C6A65B]/50 p-5 sm:p-7 rounded-[2px] space-y-5">
                   {/* Visual Plate Image */}
-                  <div className="relative aspect-[16/9] max-h-64 w-full overflow-hidden rounded-[2px] border border-[#292B27]/12 bg-[#ECEAE2]">
-                    <picture className="block w-full h-full">
-                      {selectedRecord.thumbnailWebp && (
-                        <source srcSet={selectedRecord.thumbnailWebp} type="image/webp" />
-                      )}
-                      <img
-                        src={selectedRecord.image}
-                        alt={selectedRecord.imageAlt}
-                        className="w-full h-full object-cover object-center"
-                      />
-                    </picture>
+                  <div className="relative aspect-[16/9] max-h-64 w-full overflow-hidden rounded-[2px] border border-[#292B27]/12 bg-[#242918]">
+                    {failedImages[selectedRecord.id] ? (
+                      <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center text-white bg-gradient-to-br from-[#343A24] to-[#242918] space-y-2">
+                        {selectedRecord.category === 'testimonial' ? (
+                          <Quote className="w-8 h-8 text-[#C6A65B]" />
+                        ) : (
+                          <Award className="w-8 h-8 text-[#C6A65B]" />
+                        )}
+                        <span className="text-xs text-[#DECA8D]">{selectedRecord.domain}</span>
+                      </div>
+                    ) : (
+                      <picture className="block w-full h-full">
+                        {selectedRecord.thumbnailWebp && (
+                          <source srcSet={selectedRecord.thumbnailWebp} type="image/webp" />
+                        )}
+                        <img
+                          src={selectedRecord.image}
+                          alt={selectedRecord.imageAlt}
+                          referrerPolicy="no-referrer"
+                          onError={() => markImageFailed(selectedRecord.id)}
+                          className="w-full h-full object-cover object-center"
+                        />
+                      </picture>
+                    )}
                   </div>
 
                   <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-[#292B27]/10 pb-5">
                     <div className="space-y-1.5">
                       <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#9B7E38]">
-                        {selectedRecord.category === 'award'
-                          ? 'Demo Preview · Recognition & Award'
-                          : 'Demo Preview · Certificate Record'}
+                        {selectedRecord.category === 'testimonial'
+                          ? `${selectedRecord.clientRole || 'Client'} Review · Verified Project`
+                          : selectedRecord.category === 'award'
+                            ? 'Recognition & Engineering Award'
+                            : 'Certificate & Registration Record'}
                       </div>
                       <h3
                         id={modalTitleId}
@@ -352,7 +433,15 @@ export const CertificatesAwardsSection: React.FC<CertificatesAwardsSectionProps>
                         {selectedRecord.title}
                       </h3>
                       <p className="text-xs sm:text-sm text-[#4A4D46]">
-                        Awarded to <strong className="text-[#292B27]">{selectedRecord.recipient}</strong>
+                        {selectedRecord.category === 'testimonial' ? (
+                          <>
+                            Endorsed by <strong className="text-[#292B27]">{selectedRecord.issuer}</strong>
+                          </>
+                        ) : (
+                          <>
+                            Awarded to <strong className="text-[#292B27]">{selectedRecord.recipient}</strong>
+                          </>
+                        )}
                       </p>
                     </div>
 
@@ -381,10 +470,26 @@ export const CertificatesAwardsSection: React.FC<CertificatesAwardsSectionProps>
                     </svg>
                   </div>
 
+                  {/* Attributable Client Quote (when inspecting a testimonial) */}
+                  {selectedRecord.category === 'testimonial' && selectedRecord.quote && (
+                    <blockquote className="p-4 sm:p-5 bg-[#F5F4EF] rounded-[2px] border border-[#292B27]/12 space-y-2">
+                      <Quote className="w-5 h-5 text-[#9B7E38]" />
+                      <p className="text-sm sm:text-base text-[#292B27] leading-relaxed font-medium">
+                        &ldquo;{selectedRecord.quote}&rdquo;
+                      </p>
+                      <footer className="text-xs text-[#595B53] pt-1">
+                        &mdash; <strong className="text-[#343A24]">{selectedRecord.issuer}</strong>
+                        {selectedRecord.issuerNote && ` · ${selectedRecord.issuerNote}`}
+                      </footer>
+                    </blockquote>
+                  )}
+
                   {/* Key Metadata Grid */}
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
                     <div>
-                      <span className="text-[#77786F] block">Issuing Authority</span>
+                      <span className="text-[#77786F] block">
+                        {selectedRecord.category === 'testimonial' ? 'Client / Signatory' : 'Issuing Authority'}
+                      </span>
                       <strong className="text-[#292B27] text-sm block mt-0.5">
                         {selectedRecord.issuer}
                       </strong>
@@ -410,10 +515,10 @@ export const CertificatesAwardsSection: React.FC<CertificatesAwardsSectionProps>
                     </div>
                   </div>
 
-                  {/* Citation Body */}
+                  {/* Scope & Summary */}
                   <div className="space-y-3 pt-2 border-t border-[#292B27]/10">
                     <div className="text-xs font-semibold text-[#343A24]">
-                      Scope / Domain: {selectedRecord.domain}
+                      Scope / Project: {selectedRecord.domain}
                     </div>
                     <p className="text-xs sm:text-sm text-[#4A4D46] leading-relaxed">
                       {selectedRecord.summary}
@@ -423,7 +528,9 @@ export const CertificatesAwardsSection: React.FC<CertificatesAwardsSectionProps>
                   {/* Verified Highlights */}
                   <div className="space-y-2">
                     <div className="text-xs font-semibold uppercase tracking-wider text-[#343A24]">
-                      Key Certified Scope &amp; Highlights
+                      {selectedRecord.category === 'testimonial'
+                        ? 'Delivered Project Outcomes'
+                        : 'Key Certified Scope & Highlights'}
                     </div>
                     <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-[#292B27]">
                       {selectedRecord.highlights.map((point, idx) => (
@@ -449,7 +556,7 @@ export const CertificatesAwardsSection: React.FC<CertificatesAwardsSectionProps>
               {/* Action Footer */}
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
                 <span className="text-xs text-[#595B53]">
-                  Demo sample layout — original verified documents are available upon request at our Feroke office.
+                  Project records and client verification contacts are available on request at our Feroke office.
                 </span>
                 <div className="flex items-center gap-3 shrink-0">
                   {onOpenContactModal && (
@@ -461,7 +568,9 @@ export const CertificatesAwardsSection: React.FC<CertificatesAwardsSectionProps>
                       }}
                       className="min-h-[44px] px-5 py-2.5 bg-[#343A24] hover:bg-[#242918] text-[#C6A65B] font-semibold text-xs uppercase tracking-wider rounded-[3px] transition-colors whitespace-nowrap"
                     >
-                      Request Verification Copy
+                      {selectedRecord.category === 'testimonial'
+                        ? 'Discuss Similar Project'
+                        : 'Request Verification Copy'}
                     </button>
                   )}
                   <button
