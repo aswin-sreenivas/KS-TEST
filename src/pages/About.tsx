@@ -34,10 +34,10 @@ export const About: React.FC<AboutProps> = ({
   return (
     <div className="w-full pt-28 pb-20">
       {/* Header Banner */}
-      <section className="bg-[#343A24] text-white py-16 sm:py-20 mb-16 border-b border-[#C6A65B]/20">
+      <header className="ks-page-header">
         <div className="corporate-container">
           <div className="max-w-3xl space-y-3">
-            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#C6A65B]">
+            <span className="ks-kicker ks-kicker--light">
               Practice Profile · Engineering Construction & Surveying
             </span>
             <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-heading font-semibold text-white tracking-tight">
@@ -48,17 +48,17 @@ export const About: React.FC<AboutProps> = ({
             </p>
           </div>
         </div>
-      </section>
+      </header>
 
       <div className="corporate-container space-y-20 sm:space-y-24">
         {/* SECTION 1: Company Introduction */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-7 space-y-6">
             <div className="space-y-2">
-              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#9B7E38]">
+              <span className="ks-kicker">
                 Section <span className="font-numeric">01</span> · Corporate Profile
               </span>
-              <h2 className="text-3xl sm:text-4xl font-heading font-semibold text-[#343A24]">
+              <h2 className="ks-heading-lg">
                 Company Introduction
               </h2>
             </div>
@@ -243,55 +243,49 @@ export const About: React.FC<AboutProps> = ({
 
         {/* SECTION 3: Our Approach */}
         <section className="bg-white p-6 sm:p-12 rounded-[2px] border border-[#292B27]/10 space-y-8">
-          <div className="max-w-3xl space-y-2">
-            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#9B7E38]">
+          <header className="max-w-3xl space-y-2">
+            <span className="ks-kicker">
               Section <span className="font-numeric">03</span> · Operational Methodology
             </span>
-            <h2 className="text-3xl sm:text-4xl font-heading font-semibold text-[#343A24]">
+            <h2 className="ks-heading-lg">
               Our Approach
             </h2>
-            <p className="text-sm sm:text-base text-[#4A4D46] leading-relaxed">
+            <p className="ks-lead">
               How accurate surveying, build-ready CAD planning, and rigorous civil engineering synchronize to minimize construction risks.
             </p>
-          </div>
+          </header>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="p-6 bg-[#F5F4EF] rounded-[2px] border border-[#292B27]/8 space-y-2.5">
-              <div className="w-8 h-8 bg-[#343A24] text-[#C6A65B] flex items-center justify-center font-numeric font-bold text-xs rounded-[2px]">
-                01
-              </div>
+          <ol className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <li className="ks-pillar-card space-y-2.5">
+              <span className="ks-index-badge">01</span>
               <h3 className="font-heading font-semibold text-lg text-[#343A24]">
-                Phase 1: Ground Truth & Survey
+                Phase 1: Ground Truth &amp; Survey
               </h3>
               <p className="text-xs sm:text-sm text-[#4A4D46] leading-relaxed">
                 Before architectural lines are finalized, the physical boundaries, levels, setbacks, and contours of the plot are verified. This helps avoid boundary discrepancies and foundation level errors.
               </p>
-            </div>
+            </li>
 
-            <div className="p-6 bg-[#F5F4EF] rounded-[2px] border border-[#292B27]/8 space-y-2.5">
-              <div className="w-8 h-8 bg-[#343A24] text-[#C6A65B] flex items-center justify-center font-numeric font-bold text-xs rounded-[2px]">
-                02
-              </div>
+            <li className="ks-pillar-card space-y-2.5">
+              <span className="ks-index-badge">02</span>
               <h3 className="font-heading font-semibold text-lg text-[#343A24]">
                 Phase 2: Architectural CAD Planning
               </h3>
               <p className="text-xs sm:text-sm text-[#4A4D46] leading-relaxed">
                 Survey data is translated into true-to-scale CAD floor plans and municipal site layouts. Stakeholders inspect setbacks, room proportions, access roads, and structural grids prior to mobilization.
               </p>
-            </div>
+            </li>
 
-            <div className="p-6 bg-[#F5F4EF] rounded-[2px] border border-[#292B27]/8 space-y-2.5">
-              <div className="w-8 h-8 bg-[#343A24] text-[#C6A65B] flex items-center justify-center font-numeric font-bold text-xs rounded-[2px]">
-                03
-              </div>
+            <li className="ks-pillar-card space-y-2.5">
+              <span className="ks-index-badge">03</span>
               <h3 className="font-heading font-semibold text-lg text-[#343A24]">
                 Phase 3: Structural Execution
               </h3>
               <p className="text-xs sm:text-sm text-[#4A4D46] leading-relaxed">
                 Execution follows approved structural drawings strictly. Steel reinforcement, formwork tolerances, concrete grades, and curing cycles are systematically monitored to support long-term structural performance.
               </p>
-            </div>
-          </div>
+            </li>
+          </ol>
         </section>
 
         {/* SECTION 4: Our Expertise */}
@@ -450,7 +444,7 @@ export const About: React.FC<AboutProps> = ({
           <button
             type="button"
             onClick={() => onOpenContactModal()}
-            className="min-h-[44px] px-6 py-3 bg-[#C6A65B] text-[#292B27] hover:bg-[#DECA8D] font-semibold text-xs uppercase tracking-wider rounded-[3px] transition-colors whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            className="ks-btn ks-btn--gold"
           >
             Request Consultation
           </button>

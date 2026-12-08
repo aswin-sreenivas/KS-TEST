@@ -218,7 +218,7 @@ export default function App() {
 
   return (
     <ErrorBoundary>
-      <div className="min-h-screen flex flex-col bg-[#F5F4EF] text-[#292B27] antialiased selection:bg-[#C6A65B] selection:text-[#292B27] overflow-x-clip">
+      <div className="ks-app-shell selection:bg-[#C6A65B] selection:text-[#292B27]">
         {/* Skip to Main Content Accessibility Link */}
         <a
           href="#main-content"

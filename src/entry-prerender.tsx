@@ -32,7 +32,7 @@ export function prerenderRoute(route: AppRoute) {
   const jsonLd = buildPageJsonLd(route);
 
   const appHtml = renderToString(
-    <div className="min-h-screen flex flex-col bg-[#F5F4EF] text-[#292B27] antialiased selection:bg-[#C6A65B] selection:text-[#292B27] overflow-x-clip">
+    <div className="ks-app-shell selection:bg-[#C6A65B] selection:text-[#292B27]">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-2.5 focus:bg-[#C6A65B] focus:text-[#292B27] focus:font-semibold focus:text-xs focus:uppercase focus:tracking-wider focus:rounded-[3px] focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#343A24]"

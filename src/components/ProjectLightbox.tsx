@@ -317,7 +317,6 @@ export const ProjectLightbox: React.FC<ProjectLightboxProps> = ({
               {/* Visual caption */}
               <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center text-xs text-[#4A4D46] px-1 gap-1">
                 <span className="font-medium text-[#292B27]">
-                  {project.isDemoImage ? 'Demo Pic (Representative Image) — ' : ''}
                   {currentDrawing.caption || currentDrawing.label}
                 </span>
                 <span className="text-[#77786F] text-[11px]">

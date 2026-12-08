@@ -65,21 +65,21 @@ export const Projects: React.FC<ProjectsProps> = ({
   return (
     <div className="w-full pt-28 pb-20">
       {/* Header Banner */}
-      <section className="bg-[#343A24] text-white py-16 sm:py-20 mb-12 border-b border-[#C6A65B]/20">
+      <header className="ks-page-header mb-12">
         <div className="corporate-container">
           <div className="max-w-3xl space-y-3">
-            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#C6A65B]">
-              Architectural Drawings & Civil Works
+            <span className="ks-kicker ks-kicker--light">
+              Architectural Drawings &amp; Civil Works
             </span>
             <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-heading font-semibold text-white tracking-tight">
-              Projects & Portfolio
+              Projects &amp; Portfolio
             </h1>
             <p className="text-base sm:text-lg text-white/85 font-normal leading-relaxed">
               Explore our commercial developments, residential villas, land surveying assignments, and documented civil subcontract works.
             </p>
           </div>
         </div>
-      </section>
+      </header>
 
       <div className="corporate-container space-y-12">
         {/* Interactive Filter Bars — Horizontally scrollable on narrow viewports */}
@@ -88,23 +88,22 @@ export const Projects: React.FC<ProjectsProps> = ({
           <div
             role="group"
             aria-label="Filter projects by category"
-            className="flex flex-nowrap md:flex-wrap items-center gap-1.5 p-1 bg-[#ECEAE2] rounded-[3px] border border-[#292B27]/8 overflow-x-auto max-w-full"
+            className="ks-tab-bar"
           >
-            {CATEGORY_TABS.map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                aria-pressed={activeFilter === tab.id}
-                onClick={() => setActiveFilter(tab.id)}
-                className={`shrink-0 min-h-[44px] px-3.5 py-2 text-xs font-medium rounded-[2px] transition-colors duration-150 whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#343A24] ${
-                  activeFilter === tab.id
-                    ? 'bg-[#343A24] text-[#C6A65B] font-semibold'
-                    : 'text-[#4A4D46] hover:text-[#292B27]'
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
+            {CATEGORY_TABS.map((tab) => {
+              const isActive = activeFilter === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  aria-pressed={isActive}
+                  onClick={() => setActiveFilter(tab.id)}
+                  className={`ks-tab-btn ${isActive ? 'ks-tab-btn--active' : ''}`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
           </div>
 
           {/* Status Filter */}
@@ -157,7 +156,7 @@ export const Projects: React.FC<ProjectsProps> = ({
                 setActiveFilter('all');
                 setStatusFilter('all');
               }}
-              className="min-h-[44px] mt-1 px-5 py-2.5 bg-[#343A24] text-[#C6A65B] hover:bg-[#242918] text-xs font-semibold uppercase tracking-wider rounded-[3px] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#343A24]"
+              className="ks-btn ks-btn--olive mt-1"
             >
               Show All Projects
             </button>
@@ -165,19 +164,9 @@ export const Projects: React.FC<ProjectsProps> = ({
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {filteredProjects.map((project) => (
-              <div
+              <article
                 key={project.id}
-                role="button"
-                tabIndex={0}
-                aria-label={`Inspect drawings and details for ${project.title}`}
-                onClick={() => onOpenProjectModal(project)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    onOpenProjectModal(project);
-                  }
-                }}
-                className="group cursor-pointer bg-white rounded-[2px] overflow-hidden border border-[#292B27]/12 hover:border-[#343A24] transition-colors duration-150 flex flex-col justify-between focus:outline-none focus-visible:ring-2 focus-visible:ring-[#343A24]"
+                className="ks-card ks-interactive-card group"
               >
                 <div>
                   {/* Image Showcase or Clean Blueprint Placeholder */}
@@ -246,12 +235,6 @@ export const Projects: React.FC<ProjectsProps> = ({
                         <span>{project.status}</span>
                       </div>
 
-                      {project.isDemoImage && (
-                        <div className="absolute top-3 right-3 bg-black/80 text-white text-[10px] px-2 py-0.5 rounded-[2px] font-medium tracking-wide border border-white/20">
-                          Demo Pic (Representative)
-                        </div>
-                      )}
-
                       <div className="absolute inset-0 bg-black/35 opacity-0 group-hover:opacity-100 transition-opacity duration-150 flex items-center justify-center">
                         <span className="px-3.5 py-1.5 bg-[#343A24] text-[#C6A65B] rounded-[2px] text-xs font-semibold uppercase tracking-wider flex items-center gap-2 border border-[#C6A65B]/40">
                           <Eye className="w-3.5 h-3.5" />
@@ -312,38 +295,50 @@ export const Projects: React.FC<ProjectsProps> = ({
                   )}
 
                   {project.hasBlueprintPlaceholder ? (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => onOpenProjectModal(project)}
+                        className="sr-only ks-stretched-trigger"
+                      >
+                        Inspect drawings for {project.title}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (onNavigate) {
+                            onNavigate('contact');
+                          } else {
+                            onOpenContactModal();
+                          }
+                        }}
+                        className="ks-link-action relative z-10"
+                      >
+                        <span>Request Plans</span>
+                        <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      </button>
+                    </>
+                  ) : (
                     <button
                       type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        if (onNavigate) {
-                          onNavigate('contact');
-                        } else {
-                          onOpenContactModal();
-                        }
-                      }}
-                      className="min-h-[36px] text-[#343A24] font-semibold hover:text-[#9B7E38] flex items-center gap-1 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#343A24]"
+                      onClick={() => onOpenProjectModal(project)}
+                      className="ks-link-action ks-stretched-trigger"
                     >
-                      <span>Request Plans</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
-                  ) : (
-                    <span className="text-[#343A24] font-medium group-hover:text-[#9B7E38] flex items-center gap-1 transition-colors">
                       <span>View Details</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </span>
+                      <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </button>
                   )}
                 </div>
-              </div>
+              </article>
             ))}
           </div>
         )}
 
         {/* Subcontract Credential Callout */}
-        <div className="p-6 sm:p-8 bg-white rounded-[2px] border border-[#292B27]/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <section className="p-6 sm:p-8 bg-white rounded-[2px] border border-[#292B27]/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="space-y-1.5 max-w-2xl">
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#9B7E38]">
-              <ShieldCheck className="w-4 h-4 text-[#C6A65B]" />
+            <div className="flex items-center gap-2 ks-kicker">
+              <ShieldCheck className="w-4 h-4 text-[#C6A65B]" aria-hidden="true" />
               <span>Documented Subcontract Certification</span>
             </div>
             <h2 className="text-2xl font-heading font-semibold text-[#343A24]">
@@ -356,11 +351,11 @@ export const Projects: React.FC<ProjectsProps> = ({
           <button
             type="button"
             onClick={onOpenContactModal}
-            className="min-h-[44px] px-5 py-3 bg-[#343A24] text-[#C6A65B] hover:bg-[#242918] font-semibold text-xs uppercase tracking-wider rounded-[3px] transition-colors duration-150 whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#343A24]"
+            className="ks-btn ks-btn--olive"
           >
             Enquire for Subcontracts
           </button>
-        </div>
+        </section>
       </div>
     </div>
   );

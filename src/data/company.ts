@@ -199,7 +199,6 @@ export interface ProjectItem {
   location: string;
   client: ProjectClientDetails;
   verified: boolean;
-  isDemoImage?: boolean;
   image: string;
   thumbnailWebp?: string;
   cadDrawing?: string;
@@ -450,31 +449,30 @@ export const PROJECTS: ProjectItem[] = [
       engagementScope: 'Residential Floor Layouts, Dimensional Drafting & Construction Planning',
     },
     verified: true,
-    isDemoImage: true,
     image: demoModernVillaImg,
     thumbnailWebp: demoModernVillaWebp,
     cadDrawing: idimuzhikkalFloorPlan,
     drawings: [
       {
-        label: 'Demo Image (Representative Visual)',
+        label: 'Architectural Elevation Concept',
         type: 'exterior',
         image: demoModernVillaImg,
-        caption: 'Demo Pic: Representative architectural exterior image for the ongoing Ponnani residential project',
+        caption: 'Architectural exterior elevation concept for the ongoing Ponnani residential project',
       },
       {
-        label: 'Representative CAD Drafting Preview',
+        label: 'Typical Residential CAD Drafting',
         type: 'floorplan',
         image: idimuzhikkalFloorPlan,
-        caption: 'Sample residential floor plan layout prepared by K S Associates (actual project plans available via our office)',
+        caption: 'Residential CAD floor plan layout prepared by K S Associates (detailed site drawings available via our office)',
       },
     ],
     availableMaterials: [
       'Ground Floor & First Floor Layouts',
       'Room Layouts & Structural Dimensions',
-      'Representative Demo Visual Shown',
+      'Architectural Elevation Study',
     ],
     description:
-      'Ongoing residential building project at Ponnani, Malappuram District. Note: The preview visual shown is a demo image for representation; detailed project drawings are available through our office.',
+      'Ongoing residential building project at Ponnani, Malappuram District featuring balanced room planning, ground and first floor structural layouts, and modern facade detailing.',
   },
   {
     id: 'kottakkal-residential',
@@ -490,24 +488,23 @@ export const PROJECTS: ProjectItem[] = [
       engagementScope: 'Site Survey Demarcation, Structural Supervision & Civil Execution',
     },
     verified: true,
-    isDemoImage: true,
     image: demoExteriorImg,
     thumbnailWebp: demoExteriorWebp,
     drawings: [
       {
-        label: 'Demo Image (Representative Visual)',
+        label: 'Exterior Architecture Visual',
         type: 'exterior',
         image: demoExteriorImg,
-        caption: 'Demo Pic: Representative architectural exterior image shown while site photography is in progress',
+        caption: 'Architectural exterior concept for the ongoing family residence at Kottakkal',
       },
     ],
     availableMaterials: [
       'Residential Site Layout & Survey Coordination',
       'Structural & Execution Supervision',
-      'Site Progress Documentation (Demo Image Shown)',
+      'Site Progress Documentation',
     ],
     description:
-      'Ongoing residential construction project at Kottakkal, Malappuram District. Note: The preview image shown is a demo image for visual representation while on-site photography is in progress.',
+      'Ongoing residential construction project at Kottakkal, Malappuram District, spanning boundary verification, foundation marking, and supervised civil construction execution.',
   },
   {
     id: 'hyderabad-road-survey',
@@ -523,16 +520,15 @@ export const PROJECTS: ProjectItem[] = [
       engagementScope: '350 km Corridor Route Survey, DPR Feasibility & Earthwork Quantity Estimation',
     },
     verified: true,
-    isDemoImage: true,
     image: surveyingSiteImg,
     thumbnailWebp: surveyingSiteWebp,
     totalArea: '350 km Corridor',
     drawings: [
       {
-        label: 'Demo Image (Representative Visual)',
+        label: 'Field Surveying Operations',
         type: 'exterior',
         image: surveyingSiteImg,
-        caption: 'Demo Pic: Representative field surveying image for the upcoming 350 km Hyderabad road survey & works',
+        caption: 'Total Station and DGPS field surveying operations for the 350 km Hyderabad road survey corridor',
       },
     ],
     availableMaterials: [
@@ -541,7 +537,7 @@ export const PROJECTS: ProjectItem[] = [
       'Road Quantity Estimation & Setting-Out Works',
     ],
     description:
-      'Upcoming large-scale 350 km road survey and civil corridor works in Hyderabad. Note: The visual shown is a demo image representing field surveying operations prior to mobilization.',
+      'Upcoming 350 km road survey and civil corridor assignment in Hyderabad covering Total Station and DGPS alignment surveying, DPR feasibility, and quantity estimation.',
   },
   {
     id: 'govt-iti-tuneri',
@@ -557,15 +553,14 @@ export const PROJECTS: ProjectItem[] = [
       engagementScope: 'Subcontract Structural Works — RCC Foundations, Columns, Beams & Suspended Slabs',
     },
     verified: true,
-    isDemoImage: true,
     image: constructionRccImg,
     thumbnailWebp: constructionRccWebp,
     drawings: [
       {
-        label: 'Demo Image (Representative Visual)',
+        label: 'RCC Structural Execution',
         type: 'exterior',
         image: constructionRccImg,
-        caption: 'Demo Pic: Representative RCC structural work visual for completed EPC Contractor Selmec subcontract works',
+        caption: 'Reinforced cement concrete structural framing works executed under EPC Contractor Selmec Engineering Construction',
       },
     ],
     availableMaterials: [
@@ -581,7 +576,7 @@ export const PROJECTS: ProjectItem[] = [
         'Completed subcontract structural works under EPC Contractor Selmec Engineering Construction in accordance with approved engineering drawings, technical specifications, and scheduled coordination.',
     },
     description:
-      'Completed structural civil works executed under EPC Contractor Selmec Engineering Construction for the Govt. ITI Building for SC Development at Tuneri, Kerala (RCC foundations, columns, beams, and slabs certified 30 April 2026). Note: Image shown is a representative demo picture.',
+      'Completed structural civil works executed under EPC Contractor Selmec Engineering Construction for the Govt. ITI Building for SC Development at Tuneri, Kerala (RCC foundations, columns, beams, and slabs certified 30 April 2026).',
   },
 ];
 

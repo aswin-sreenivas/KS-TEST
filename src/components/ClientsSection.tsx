@@ -4,7 +4,7 @@
  * K S Associates – Client Roster & Project Partnerships Showcase
  */
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { CLIENTS, PROJECTS, ClientItem, ProjectItem } from '../data/company';
 import { ServiceCategory } from '../types/app';
 import clientHandoverImg from '@/src/assets/images/client_site_handover_1796557233076.jpg';
@@ -42,6 +42,11 @@ export const ClientsSection: React.FC<ClientsSectionProps> = ({
 }) => {
   const [activeSector, setActiveSector] = useState<SectorFilter>('all');
   const [imageFailed, setImageFailed] = useState(false);
+  const [isHydrated, setIsHydrated] = useState(false);
+
+  useEffect(() => {
+    setIsHydrated(true);
+  }, []);
 
   const filteredClients = useMemo(() => {
     if (activeSector === 'all') return CLIENTS;
@@ -63,28 +68,28 @@ export const ClientsSection: React.FC<ClientsSectionProps> = ({
     return PROJECTS.find((p) => p.id === projectId);
   };
 
+  const renderPasses = isHydrated ? [0, 1] : [0];
+  const isWhiteSection = bgClass === 'bg-white';
+
   return (
     <section
       id="clients-section"
       aria-labelledby="clients-heading"
-      className={`py-20 sm:py-28 ${bgClass} border-b border-[#292B27]/10 scroll-mt-24`}
+      className={`ks-section ${bgClass} scroll-mt-24`}
     >
       <div className="corporate-container space-y-12">
         {/* Top Header & Site Collaboration Visual */}
         {variant === 'default' ? (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-            <div className="lg:col-span-6 flex flex-col justify-between space-y-6">
+            <header className="lg:col-span-6 flex flex-col justify-between space-y-6">
               <div className="space-y-3">
-                <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#9B7E38] block">
+                <span className="ks-kicker">
                   Client Roster &amp; Engagements
                 </span>
-                <h2
-                  id="clients-heading"
-                  className="text-3xl sm:text-4xl lg:text-[40px] font-heading font-semibold text-[#343A24] leading-tight text-balance"
-                >
+                <h2 id="clients-heading" className="ks-heading-lg">
                   Trusted by Institutional, Commercial &amp; Residential Clients
                 </h2>
-                <p className="text-sm sm:text-base text-[#4A4D46] leading-relaxed">
+                <p className="ks-lead">
                   From EPC structural subcontracts on public infrastructure and 350 km highway route surveys to custom villas and commercial complexes across Kerala, our engineering desk partners directly with clients from ground survey to handover.
                 </p>
               </div>
@@ -110,13 +115,13 @@ export const ClientsSection: React.FC<ClientsSectionProps> = ({
                   <div className="text-xs text-[#595B53] mt-0.5">Engineering Practice</div>
                 </div>
               </div>
-            </div>
+            </header>
 
             <div className="lg:col-span-6">
-              <div className="relative h-full min-h-[260px] rounded-[2px] overflow-hidden border border-[#292B27]/12 bg-[#242918]">
+              <figure className="relative h-full min-h-[260px] rounded-[2px] overflow-hidden border border-[#292B27]/12 bg-[#242918]">
                 {imageFailed ? (
                   <div className="w-full h-full min-h-[260px] flex flex-col items-center justify-center p-8 text-center text-white bg-gradient-to-br from-[#343A24] to-[#242918] space-y-3">
-                    <Compass className="w-8 h-8 text-[#C6A65B]" />
+                    <Compass className="w-8 h-8 text-[#C6A65B]" aria-hidden="true" />
                     <p className="text-sm font-heading font-semibold">
                       Direct Client &amp; Engineering Coordination
                     </p>
@@ -140,21 +145,21 @@ export const ClientsSection: React.FC<ClientsSectionProps> = ({
                     />
                   </picture>
                 )}
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent p-5 text-white">
+                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent p-5 text-white">
                   <div className="text-xs text-[#DECA8D] font-medium">
                     On-Site Client Consultation · Feroke, Kozhikode &amp; Malappuram
                   </div>
                   <p className="text-xs sm:text-sm text-white/90 mt-0.5">
                     Transparent CAD drawing reviews, site plan sign-offs, and scheduled field inspections.
                   </p>
-                </div>
-              </div>
+                </figcaption>
+              </figure>
             </div>
           </div>
         ) : (
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <header className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2 max-w-2xl">
-              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#9B7E38] block">
+              <span className="ks-kicker">
                 Client Roster &amp; Engagements
               </span>
               <h2
@@ -163,18 +168,18 @@ export const ClientsSection: React.FC<ClientsSectionProps> = ({
               >
                 Client Names &amp; Project Details
               </h2>
-              <p className="text-xs sm:text-sm text-[#4A4D46] leading-relaxed">
+              <p className="ks-lead">
                 Verified institutional contractors, commercial developers, infrastructure partners, and residential clients served by K S Associates.
               </p>
             </div>
-          </div>
+          </header>
         )}
 
         {/* Interactive Sector Filter Bar */}
         <div
           role="group"
           aria-label="Filter clients by sector"
-          className="flex flex-nowrap md:flex-wrap items-center gap-1.5 p-1 bg-[#F5F4EF] rounded-[3px] border border-[#292B27]/10 overflow-x-auto max-w-full"
+          className="ks-tab-bar"
         >
           {SECTOR_TABS.map((tab) => {
             const count =
@@ -188,11 +193,7 @@ export const ClientsSection: React.FC<ClientsSectionProps> = ({
                 type="button"
                 aria-pressed={isActive}
                 onClick={() => setActiveSector(tab.id)}
-                className={`shrink-0 min-h-[44px] px-3.5 py-2 text-xs font-medium rounded-[2px] transition-colors duration-150 whitespace-nowrap flex items-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#343A24] ${
-                  isActive
-                    ? 'bg-[#343A24] text-[#C6A65B] font-semibold'
-                    : 'text-[#4A4D46] hover:text-[#292B27]'
-                }`}
+                className={`ks-tab-btn ${isActive ? 'ks-tab-btn--active' : ''}`}
               >
                 <span>{tab.label}</span>
                 <span className={`font-numeric text-[11px] ${isActive ? 'text-white/90' : 'text-[#77786F]'}`}>
@@ -211,18 +212,18 @@ export const ClientsSection: React.FC<ClientsSectionProps> = ({
           <div
             aria-hidden="true"
             className={`pointer-events-none absolute inset-y-0 left-0 w-8 sm:w-12 z-10 bg-gradient-to-r ${
-              bgClass === 'bg-white' ? 'from-white' : 'from-[#F5F4EF]'
+              isWhiteSection ? 'from-white' : 'from-[#F5F4EF]'
             } to-transparent`}
           />
           <div
             aria-hidden="true"
             className={`pointer-events-none absolute inset-y-0 right-0 w-8 sm:w-12 z-10 bg-gradient-to-l ${
-              bgClass === 'bg-white' ? 'from-white' : 'from-[#F5F4EF]'
+              isWhiteSection ? 'from-white' : 'from-[#F5F4EF]'
             } to-transparent`}
           />
 
-          <div key={activeSector} className="flex w-max marquee-track-slow">
-            {[0, 1].map((passIndex) => {
+          <div key={activeSector} className={`flex w-max ${isHydrated ? 'marquee-track-slow' : ''}`}>
+            {renderPasses.map((passIndex) => {
               const isDuplicatePass = passIndex === 1;
               return (
                 <div
@@ -238,12 +239,11 @@ export const ClientsSection: React.FC<ClientsSectionProps> = ({
                       <article
                         key={`${passIndex}-${itemIdx}-${client.id}`}
                         aria-hidden={isHiddenFromTab}
-                        className={`marquee-card w-[300px] sm:w-[360px] lg:w-[400px] shrink-0 ${
-                          bgClass === 'bg-white' ? 'bg-[#F5F4EF]' : 'bg-white'
-                        } rounded-[2px] border border-[#292B27]/12 p-5 sm:p-6 flex flex-col justify-between space-y-4 hover:border-[#343A24] transition-colors duration-150`}
+                        className={`marquee-card ks-card ${
+                          isWhiteSection ? 'ks-card--ivory' : ''
+                        } w-[300px] sm:w-[360px] lg:w-[400px] shrink-0 p-5 sm:p-6 space-y-4`}
                       >
                         <div className="space-y-3">
-                          {/* Top Unboxed Metadata Row (Zero Pills) */}
                           <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#595B53] pb-3 border-b border-[#292B27]/10">
                             <div className="flex flex-wrap items-center gap-2">
                               <span className="font-numeric text-[#343A24] font-bold">
@@ -259,27 +259,25 @@ export const ClientsSection: React.FC<ClientsSectionProps> = ({
                             </span>
                           </div>
 
-                          {/* Client Name & Representative */}
                           <div className="space-y-1">
                             <h3 className="text-lg font-heading font-semibold text-[#343A24] leading-snug line-clamp-1">
                               {client.clientName}
                             </h3>
-                            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#4A4D46]">
+                            <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#4A4D46]">
                               <span className="inline-flex items-center gap-1.5 truncate max-w-full">
-                                <UserCheck className="w-3.5 h-3.5 text-[#9B7E38] shrink-0" />
+                                <UserCheck className="w-3.5 h-3.5 text-[#9B7E38] shrink-0" aria-hidden="true" />
                                 <span className="truncate">{client.contactPerson}</span>
                               </span>
                               <span className="inline-flex items-center gap-1.5 truncate max-w-full">
-                                <MapPin className="w-3.5 h-3.5 text-[#9B7E38] shrink-0" />
+                                <MapPin className="w-3.5 h-3.5 text-[#9B7E38] shrink-0" aria-hidden="true" />
                                 <span className="truncate">{client.location}</span>
                               </span>
-                            </div>
+                            </p>
                           </div>
 
-                          {/* Project Assignment & Scope */}
                           <div className="p-3 bg-[#F5F4EF]/70 rounded-[2px] border border-[#292B27]/10 space-y-1 text-xs">
                             <div className="flex items-center gap-1.5 font-semibold text-[#343A24]">
-                              <Building2 className="w-3.5 h-3.5 text-[#C6A65B] shrink-0" />
+                              <Building2 className="w-3.5 h-3.5 text-[#C6A65B] shrink-0" aria-hidden="true" />
                               <span className="truncate">{client.projectTitle}</span>
                             </div>
                             <div className="font-numeric text-[#9B7E38] text-[11px] truncate">
@@ -287,23 +285,21 @@ export const ClientsSection: React.FC<ClientsSectionProps> = ({
                             </div>
                           </div>
 
-                          {/* Client Project Details */}
                           <p className="text-xs text-[#4A4D46] leading-relaxed line-clamp-2">
                             {client.details}
                           </p>
                         </div>
 
-                        {/* Action Row */}
                         <div className="pt-3 border-t border-[#292B27]/10 flex items-center justify-between gap-2 text-xs">
                           {linkedProject && onOpenProjectModal ? (
                             <button
                               type="button"
                               tabIndex={isHiddenFromTab ? -1 : undefined}
                               onClick={() => onOpenProjectModal(linkedProject)}
-                              className="min-h-[44px] inline-flex items-center gap-1.5 font-semibold text-[#343A24] hover:text-[#9B7E38] transition-colors whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#343A24]"
+                              className="ks-link-action"
                             >
                               <span>Inspect Drawings</span>
-                              <ArrowRight className="w-3.5 h-3.5" />
+                              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                             </button>
                           ) : (
                             <span className="text-[#595B53] text-xs">Client Record</span>
@@ -314,10 +310,10 @@ export const ClientsSection: React.FC<ClientsSectionProps> = ({
                               type="button"
                               tabIndex={isHiddenFromTab ? -1 : undefined}
                               onClick={() => onOpenContactModal(SERVICE_MAP[client.serviceLine])}
-                              className="min-h-[44px] px-2.5 py-2 text-[#9B7E38] hover:text-[#343A24] font-semibold inline-flex items-center gap-1 transition-colors whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#343A24]"
+                              className="ks-link-action text-[#9B7E38]"
                             >
                               <span>Enquire</span>
-                              <ArrowUpRight className="w-3.5 h-3.5" />
+                              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                             </button>
                           )}
                         </div>

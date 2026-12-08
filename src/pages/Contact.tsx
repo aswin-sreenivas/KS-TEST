@@ -21,11 +21,11 @@ export const Contact: React.FC = () => {
   return (
     <div className="w-full pt-28 pb-24 sm:pb-20">
       {/* Header Banner */}
-      <section className="bg-[#343A24] text-white py-16 sm:py-20 mb-14 border-b border-[#C6A65B]/20">
+      <header className="ks-page-header mb-14">
         <div className="corporate-container">
           <div className="max-w-3xl space-y-3">
-            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#C6A65B]">
-              Engineering Consultation & Desk
+            <span className="ks-kicker ks-kicker--light">
+              Engineering Consultation &amp; Desk
             </span>
             <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-heading font-semibold text-white tracking-tight">
               Contact Us
@@ -35,14 +35,14 @@ export const Contact: React.FC = () => {
             </p>
           </div>
         </div>
-      </section>
+      </header>
 
       <div className="corporate-container space-y-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
           {/* Official Information Column */}
           <div className="lg:col-span-5 space-y-6">
             <div>
-              <span className="text-xs font-semibold uppercase tracking-widest text-[#9B7E38]">
+              <span className="ks-kicker">
                 Official Registered Office
               </span>
               <h2 className="text-2xl sm:text-3xl font-heading font-semibold text-[#343A24] mt-1">
@@ -110,7 +110,7 @@ export const Contact: React.FC = () => {
                   <div className="text-[11px] uppercase tracking-wider text-[#595B53]">
                     Office Location
                   </div>
-                  <p className="text-sm text-[#292B27] leading-relaxed font-medium mt-1">
+                  <address className="not-italic text-sm text-[#292B27] leading-relaxed font-medium mt-1">
                     {COMPANY_INFO.address.line1}, {COMPANY_INFO.address.landmark}
                     <br />
                     {COMPANY_INFO.address.postOffice}, {COMPANY_INFO.address.city} – {COMPANY_INFO.address.pincode}
@@ -118,7 +118,7 @@ export const Contact: React.FC = () => {
                     <span className="text-[#595B53] font-normal">
                       {COMPANY_INFO.address.state}, {COMPANY_INFO.address.country}
                     </span>
-                  </p>
+                  </address>
                 </div>
               </div>
 

@@ -44,10 +44,10 @@ export const Services: React.FC<ServicesProps> = ({
   return (
     <div className="w-full pt-28 pb-20">
       {/* Services Header Banner */}
-      <section className="bg-[#343A24] text-white py-16 sm:py-20 mb-16 border-b border-[#C6A65B]/20">
+      <header className="ks-page-header">
         <div className="corporate-container">
           <div className="max-w-3xl space-y-3">
-            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#C6A65B]">
+            <span className="ks-kicker ks-kicker--light">
               Multidisciplinary Engineering Practice
             </span>
             <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-heading font-semibold text-white tracking-tight">
@@ -58,17 +58,15 @@ export const Services: React.FC<ServicesProps> = ({
             </p>
           </div>
         </div>
-      </section>
+      </header>
 
       <div className="corporate-container space-y-24 sm:space-y-28">
         {/* ===================== SERVICE 01: CONSTRUCTION ===================== */}
         <section id="construction" className="scroll-mt-24 space-y-6">
           <div className="flex items-center gap-3">
-            <span className="w-7 h-7 bg-[#343A24] text-[#C6A65B] flex items-center justify-center font-numeric font-bold text-xs rounded-[2px]">
-              01
-            </span>
-            <span className="text-xs font-semibold uppercase tracking-widest text-[#9B7E38]">
-              Primary Service <span className="font-numeric">01</span> · Civil & Structural
+            <span className="ks-index-badge">01</span>
+            <span className="ks-kicker">
+              Primary Service <span className="font-numeric">01</span> · Civil &amp; Structural
             </span>
           </div>
 
@@ -122,15 +120,15 @@ export const Services: React.FC<ServicesProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenContactModal('Construction')}
-                  className="min-h-[44px] px-5 py-2.5 bg-[#343A24] hover:bg-[#242918] text-[#C6A65B] font-semibold text-xs uppercase tracking-wider rounded-[3px] transition-colors duration-150 flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#343A24]"
+                  className="ks-btn ks-btn--olive"
                 >
                   <span>Enquire for Construction Works</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>
                 <button
                   type="button"
                   onClick={() => onNavigate('projects')}
-                  className="min-h-[44px] px-5 py-2.5 bg-[#F5F4EF] hover:bg-[#ECEAE2] text-[#292B27] font-medium text-xs uppercase tracking-wider rounded-[3px] transition-colors duration-150 border border-[#292B27]/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#343A24]"
+                  className="ks-btn ks-btn--subtle"
                 >
                   View Structural Projects
                 </button>
@@ -162,11 +160,9 @@ export const Services: React.FC<ServicesProps> = ({
         {/* ===================== SERVICE 02: SURVEY ===================== */}
         <section id="survey" className="scroll-mt-24 space-y-6 pt-12 border-t border-[#292B27]/10">
           <div className="flex items-center gap-3">
-            <span className="w-7 h-7 bg-[#343A24] text-[#C6A65B] flex items-center justify-center font-numeric font-bold text-xs rounded-[2px]">
-              02
-            </span>
-            <span className="text-xs font-semibold uppercase tracking-widest text-[#9B7E38]">
-              Primary Service <span className="font-numeric">02</span> · Land Survey & Baselines
+            <span className="ks-index-badge">02</span>
+            <span className="ks-kicker">
+              Primary Service <span className="font-numeric">02</span> · Land Survey &amp; Baselines
             </span>
           </div>
 
@@ -229,16 +225,16 @@ export const Services: React.FC<ServicesProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenContactModal('Survey')}
-                  className="min-h-[44px] px-5 py-2.5 bg-[#343A24] hover:bg-[#242918] text-[#C6A65B] font-semibold text-xs uppercase tracking-wider rounded-[3px] transition-colors duration-150 flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#343A24]"
+                  className="ks-btn ks-btn--olive"
                 >
                   <span>Enquire for Surveying</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>
                 <a
                   href={`tel:${COMPANY_INFO.phone}`}
-                  className="min-h-[44px] px-5 py-2.5 bg-white text-[#292B27] hover:text-[#9B7E38] text-xs uppercase tracking-wider rounded-[3px] transition-colors duration-150 border border-[#292B27]/15 flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#343A24]"
+                  className="ks-btn ks-btn--subtle"
                 >
-                  <Phone className="w-3.5 h-3.5 text-[#C6A65B]" />
+                  <Phone className="w-3.5 h-3.5 text-[#C6A65B]" aria-hidden="true" />
                   <span>
                     Call: <strong className="font-numeric">{COMPANY_INFO.displayPhone}</strong>
                   </span>

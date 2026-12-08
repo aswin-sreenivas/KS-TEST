@@ -27,9 +27,8 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#343A24] text-white pt-16 pb-24 md:pb-12 border-t border-[#C6A65B]/20">
+    <footer className="ks-footer">
       <div className="corporate-container">
-        {/* Main Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 pb-12 border-b border-white/10">
           {/* Brand Info & Identity */}
           <div className="lg:col-span-5 space-y-4">
@@ -42,10 +41,8 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           </div>
 
           {/* Core Services with direct section anchor links */}
-          <div className="lg:col-span-3 space-y-3">
-            <h2 className="font-heading text-sm font-semibold text-white tracking-wider uppercase">
-              Primary Services
-            </h2>
+          <nav aria-label="Services Navigation" className="lg:col-span-3 space-y-3">
+            <h2 className="ks-footer-heading">Primary Services</h2>
             <ul className="space-y-1 text-xs sm:text-[13px]">
               {SERVICES.map((s) => (
                 <li key={s.id}>
@@ -61,7 +58,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                       e.preventDefault();
                       onNavigate('services', s.id);
                     }}
-                    className="min-h-[44px] py-2 text-white/80 hover:text-[#C6A65B] transition-colors flex items-center gap-2 text-left focus:outline-none focus-visible:ring-1 focus-visible:ring-[#C6A65B]"
+                    className="ks-footer-link"
                   >
                     <span className="text-[#C6A65B] font-numeric text-[11px] font-bold">
                       {s.number}
@@ -83,20 +80,18 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                     e.preventDefault();
                     onNavigate('projects');
                   }}
-                  className="min-h-[44px] py-2 text-white/80 hover:text-[#C6A65B] transition-colors flex items-center gap-1.5 text-left text-xs focus:outline-none focus-visible:ring-1 focus-visible:ring-[#C6A65B]"
+                  className="ks-footer-link text-xs"
                 >
                   <ArrowRight className="w-3.5 h-3.5 text-[#C6A65B]" />
                   <span>Selected Projects Archive</span>
                 </a>
               </li>
             </ul>
-          </div>
+          </nav>
 
           {/* Quick Navigation */}
-          <div className="lg:col-span-2 space-y-3">
-            <h2 className="font-heading text-sm font-semibold text-white tracking-wider uppercase">
-              Navigation
-            </h2>
+          <nav aria-label="Footer Navigation" className="lg:col-span-2 space-y-3">
+            <h2 className="ks-footer-heading">Navigation</h2>
             <ul className="space-y-1 text-xs sm:text-[13px]">
               {FOOTER_NAV_ITEMS.map((item) => (
                 <li key={item.id}>
@@ -112,21 +107,19 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                       e.preventDefault();
                       onNavigate(item.id);
                     }}
-                    className="min-h-[44px] py-2 text-white/80 hover:text-white transition-colors text-left inline-flex items-center focus:outline-none focus-visible:ring-1 focus-visible:ring-[#C6A65B]"
+                    className="ks-footer-link hover:text-white"
                   >
                     {item.label}
                   </a>
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
           {/* Official Contact Info */}
           <div className="lg:col-span-2 space-y-3">
-            <h2 className="font-heading text-sm font-semibold text-white tracking-wider uppercase">
-              Office
-            </h2>
-            <div className="space-y-2.5 text-xs text-white/80">
+            <h2 className="ks-footer-heading">Office</h2>
+            <address className="not-italic space-y-2.5 text-xs text-white/80">
               <a
                 href={`https://wa.me/${COMPANY_INFO.whatsappNumber}?text=${encodeURIComponent(
                   COMPANY_INFO.whatsappMessage
@@ -135,15 +128,15 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 rel="noopener noreferrer"
                 className="min-h-[44px] flex items-start gap-2.5 py-1 hover:text-[#25D366] transition-colors"
               >
-                <div className="w-3.5 h-3.5 text-[#25D366] shrink-0 mt-0.5 flex items-center justify-center font-bold text-xs">
+                <span className="w-3.5 h-3.5 text-[#25D366] shrink-0 mt-0.5 flex items-center justify-center font-bold text-xs">
                   WA
-                </div>
-                <div>
-                  <div className="text-[10px] text-white/65 uppercase">WhatsApp</div>
+                </span>
+                <span>
+                  <span className="block text-[10px] text-white/65 uppercase">WhatsApp</span>
                   <span className="font-numeric text-[#25D366] text-[13px] font-bold">
                     {COMPANY_INFO.displayWhatsApp}
                   </span>
-                </div>
+                </span>
               </a>
 
               <a
@@ -151,24 +144,24 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 className="min-h-[44px] flex items-start gap-2.5 py-1 hover:text-[#C6A65B] transition-colors"
               >
                 <Mail className="w-3.5 h-3.5 text-[#C6A65B] shrink-0 mt-0.5" />
-                <div className="break-all">
-                  <div className="text-[10px] text-white/65 uppercase">Email</div>
+                <span className="break-all">
+                  <span className="block text-[10px] text-white/65 uppercase">Email</span>
                   <span className="text-white">{COMPANY_INFO.email}</span>
-                </div>
+                </span>
               </a>
 
               <div className="flex items-start gap-2.5 pt-0.5">
                 <MapPin className="w-3.5 h-3.5 text-[#C6A65B] shrink-0 mt-0.5" />
-                <div className="leading-relaxed text-[11px]">
-                  <div className="text-[10px] text-white/65 uppercase">Address</div>
+                <p className="leading-relaxed text-[11px]">
+                  <span className="block text-[10px] text-white/65 uppercase">Address</span>
                   <span>{COMPANY_INFO.address.line1}, {COMPANY_INFO.address.landmark}</span>
                   <br />
                   <span>{COMPANY_INFO.address.postOffice}, {COMPANY_INFO.address.city} – {COMPANY_INFO.address.pincode}</span>
                   <br />
                   <span className="text-[#C6A65B]">{COMPANY_INFO.address.state}, {COMPANY_INFO.address.country}</span>
-                </div>
+                </p>
               </div>
-            </div>
+            </address>
           </div>
         </div>
 

@@ -4,7 +4,7 @@
  * K S Associates – Certificates & Awards Showcase with Detail Inspector
  */
 
-import React, { useMemo, useRef, useState, useId } from 'react';
+import React, { useEffect, useMemo, useRef, useState, useId } from 'react';
 import {
   CERTIFICATES_AND_AWARDS,
   COMPANY_INFO,
@@ -38,8 +38,13 @@ export const CertificatesAwardsSection: React.FC<CertificatesAwardsSectionProps>
   const [activeTab, setActiveTab] = useState<CredentialFilter>('all');
   const [selectedRecord, setSelectedRecord] = useState<AwardCertificateItem | null>(null);
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
+  const [isHydrated, setIsHydrated] = useState(false);
   const modalRef = useRef<HTMLDivElement>(null);
   const modalTitleId = useId();
+
+  useEffect(() => {
+    setIsHydrated(true);
+  }, []);
 
   useDialogBehavior(Boolean(selectedRecord), () => setSelectedRecord(null), modalRef);
 
@@ -71,26 +76,23 @@ export const CertificatesAwardsSection: React.FC<CertificatesAwardsSectionProps>
     setFailedImages((prev) => (prev[id] ? prev : { ...prev, [id]: true }));
   };
 
+  const renderPasses = isHydrated ? [0, 1] : [0];
+
   return (
     <section
       id="certificates-awards-section"
       aria-labelledby="certificates-awards-heading"
-      className={`py-20 sm:py-28 ${bgClass} border-b border-[#292B27]/10 scroll-mt-24`}
+      className={`ks-section ${bgClass} scroll-mt-24`}
     >
       <div className="corporate-container space-y-12">
         {/* Section Heading & Interactive Filter Bar */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <header className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="space-y-2.5 max-w-2xl">
-            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#9B7E38] block">
-              Credentials, Honors &amp; Client Reviews
-            </span>
-            <h2
-              id="certificates-awards-heading"
-              className="text-3xl sm:text-4xl lg:text-[40px] font-heading font-semibold text-[#343A24] leading-tight text-balance"
-            >
+            <span className="ks-kicker">Credentials, Honors &amp; Client Reviews</span>
+            <h2 id="certificates-awards-heading" className="ks-heading-lg">
               Certificates, Awards &amp; Client Testimonials
             </h2>
-            <p className="text-sm sm:text-base text-[#4A4D46] leading-relaxed">
+            <p className="ks-lead">
               Verified structural credentials, regional honors, and client testimonials across commercial, residential, and civil surveying projects by {COMPANY_INFO.name}.
             </p>
           </div>
@@ -98,7 +100,7 @@ export const CertificatesAwardsSection: React.FC<CertificatesAwardsSectionProps>
           <div
             role="group"
             aria-label="Filter certificates, awards, and client testimonials"
-            className="flex flex-nowrap sm:flex-wrap items-center gap-1.5 p-1 bg-white rounded-[3px] border border-[#292B27]/12 self-start lg:self-auto overflow-x-auto max-w-full"
+            className="ks-tab-bar self-start lg:self-auto"
           >
             {[
               { id: 'all' as const, label: 'All Records', count: CERTIFICATES_AND_AWARDS.length },
@@ -113,11 +115,7 @@ export const CertificatesAwardsSection: React.FC<CertificatesAwardsSectionProps>
                   type="button"
                   aria-pressed={isActive}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`shrink-0 min-h-[44px] px-3.5 py-2 text-xs font-medium rounded-[2px] transition-colors duration-150 whitespace-nowrap flex items-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#343A24] ${
-                    isActive
-                      ? 'bg-[#343A24] text-[#C6A65B] font-semibold'
-                      : 'text-[#4A4D46] hover:text-[#292B27]'
-                  }`}
+                  className={`ks-tab-btn ${isActive ? 'ks-tab-btn--active' : ''}`}
                 >
                   <span>{tab.label}</span>
                   <span className={`font-numeric text-[11px] ${isActive ? 'text-white/90' : 'text-[#77786F]'}`}>
@@ -127,21 +125,19 @@ export const CertificatesAwardsSection: React.FC<CertificatesAwardsSectionProps>
               );
             })}
           </div>
-        </div>
+        </header>
 
         {/* Highlighted Formal Record Banner */}
-        <div className="bg-[#343A24] text-white rounded-[2px] border border-[#C6A65B]/30 p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <article className="bg-[#343A24] text-white rounded-[2px] border border-[#C6A65B]/30 p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-8 space-y-3">
-            <div className="flex flex-wrap items-center gap-2 text-xs text-[#DECA8D]">
-              <ShieldCheck className="w-4 h-4 text-[#C6A65B] shrink-0" />
-              <span className="font-semibold uppercase tracking-wider">
-                Featured EPC Certificate
-              </span>
+            <p className="flex flex-wrap items-center gap-2 text-xs text-[#DECA8D]">
+              <ShieldCheck className="w-4 h-4 text-[#C6A65B] shrink-0" aria-hidden="true" />
+              <span className="font-semibold uppercase tracking-wider">Featured EPC Certificate</span>
               <span aria-hidden="true">·</span>
               <span className="font-numeric text-white/90">30 April 2026</span>
               <span aria-hidden="true">·</span>
               <span>Tuneri, Kozhikode</span>
-            </div>
+            </p>
 
             <h3 className="text-2xl sm:text-3xl font-heading font-semibold text-white leading-snug">
               Govt. ITI Building Structural Completion Certificate
@@ -156,20 +152,19 @@ export const CertificatesAwardsSection: React.FC<CertificatesAwardsSectionProps>
             <button
               type="button"
               onClick={() => setSelectedRecord(CERTIFICATES_AND_AWARDS[0])}
-              className="min-h-[44px] px-5 py-3 bg-[#C6A65B] hover:bg-[#DECA8D] text-[#292B27] font-semibold text-xs uppercase tracking-wider rounded-[3px] transition-colors duration-150 inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="ks-btn ks-btn--gold"
             >
               <span>Inspect Official Record</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
           </div>
-        </div>
+        </article>
 
         {/* Horizontal Auto-Scrolling Certificates, Awards & Client Testimonials Track */}
         <div
           className="marquee-viewport py-1"
           aria-label="Certificates, awards, and client testimonials showcase"
         >
-          {/* Lightweight static gradient fades matching section background (zero mask recompositing) */}
           <div
             aria-hidden="true"
             className={`pointer-events-none absolute inset-y-0 left-0 w-8 sm:w-12 z-10 bg-gradient-to-r ${
@@ -185,12 +180,12 @@ export const CertificatesAwardsSection: React.FC<CertificatesAwardsSectionProps>
 
           <div
             key={activeTab}
-            style={{ animationDuration: `${marqueeDurationSeconds}s` }}
-            className={`flex w-max marquee-track-slow ${
+            style={isHydrated ? { animationDuration: `${marqueeDurationSeconds}s` } : undefined}
+            className={`flex w-max ${isHydrated ? 'marquee-track-slow' : ''} ${
               selectedRecord ? 'marquee-paused' : ''
             }`}
           >
-            {[0, 1].map((passIndex) => {
+            {renderPasses.map((passIndex) => {
               const isDuplicatePass = passIndex === 1;
               return (
                 <div
@@ -211,34 +206,24 @@ export const CertificatesAwardsSection: React.FC<CertificatesAwardsSectionProps>
                       <article
                         key={`${passIndex}-${itemIdx}-${item.id}`}
                         aria-hidden={isHiddenFromTab}
-                        className="marquee-card w-[295px] sm:w-[345px] lg:w-[380px] shrink-0 bg-white rounded-[2px] border border-[#292B27]/12 overflow-hidden hover:border-[#343A24] transition-colors duration-150"
+                        className="marquee-card ks-card ks-interactive-card group w-[295px] sm:w-[345px] lg:w-[380px] shrink-0"
                       >
-                        <button
-                          type="button"
-                          tabIndex={isHiddenFromTab ? -1 : undefined}
-                          onClick={() => setSelectedRecord(item)}
-                          className="group w-full h-full text-left flex flex-col focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#343A24]"
-                        >
-                          {/* Full-Bleed Architectural / Engineering Image Frame */}
-                          <div className="relative w-full aspect-[16/10] bg-[#242918] overflow-hidden border-b border-[#292B27]/10">
+                        <div>
+                          <figure className="relative w-full aspect-[16/10] bg-[#242918] overflow-hidden border-b border-[#292B27]/10">
                             {failedImages[item.id] ? (
                               <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center text-white bg-gradient-to-br from-[#343A24] to-[#242918] space-y-2">
                                 {isTestimonial ? (
-                                  <Quote className="w-7 h-7 text-[#C6A65B]" />
+                                  <Quote className="w-7 h-7 text-[#C6A65B]" aria-hidden="true" />
                                 ) : isAward ? (
-                                  <Award className="w-7 h-7 text-[#C6A65B]" />
+                                  <Award className="w-7 h-7 text-[#C6A65B]" aria-hidden="true" />
                                 ) : (
-                                  <FileCheck className="w-7 h-7 text-[#C6A65B]" />
+                                  <FileCheck className="w-7 h-7 text-[#C6A65B]" aria-hidden="true" />
                                 )}
-                                <span className="text-xs font-medium text-[#DECA8D]">
-                                  {item.domain}
-                                </span>
+                                <span className="text-xs font-medium text-[#DECA8D]">{item.domain}</span>
                               </div>
                             ) : (
                               <picture className="block w-full h-full">
-                                {item.thumbnailWebp && (
-                                  <source srcSet={item.thumbnailWebp} type="image/webp" />
-                                )}
+                                {item.thumbnailWebp && <source srcSet={item.thumbnailWebp} type="image/webp" />}
                                 <img
                                   src={item.image}
                                   alt={item.imageAlt}
@@ -253,80 +238,71 @@ export const CertificatesAwardsSection: React.FC<CertificatesAwardsSectionProps>
                               </picture>
                             )}
 
-                            {/* Subtle bottom gradient for clean edge legibility */}
                             <div
                               aria-hidden="true"
                               className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#242918]/88 via-[#242918]/35 to-transparent pointer-events-none"
                             />
 
-                            {/* Bottom Image Caption Strip */}
-                            <div className="absolute inset-x-0 bottom-0 px-4 py-3 flex items-center justify-between gap-2 text-[11px] text-white">
+                            <figcaption className="absolute inset-x-0 bottom-0 px-4 py-3 flex items-center justify-between gap-2 text-[11px] text-white">
                               <span className="inline-flex items-center gap-1.5 font-semibold tracking-wider uppercase text-[#DECA8D]">
                                 {isTestimonial ? (
-                                  <Quote className="w-3.5 h-3.5 text-[#C6A65B] shrink-0" />
+                                  <Quote className="w-3.5 h-3.5 text-[#C6A65B] shrink-0" aria-hidden="true" />
                                 ) : isAward ? (
-                                  <Award className="w-3.5 h-3.5 text-[#C6A65B] shrink-0" />
+                                  <Award className="w-3.5 h-3.5 text-[#C6A65B] shrink-0" aria-hidden="true" />
                                 ) : (
-                                  <FileCheck className="w-3.5 h-3.5 text-[#C6A65B] shrink-0" />
+                                  <FileCheck className="w-3.5 h-3.5 text-[#C6A65B] shrink-0" aria-hidden="true" />
                                 )}
                                 <span>{categoryLabel}</span>
                               </span>
-                              <span className="font-numeric text-white/90 shrink-0">
-                                {item.date}
-                              </span>
-                            </div>
-                          </div>
+                              <span className="font-numeric text-white/90 shrink-0">{item.date}</span>
+                            </figcaption>
+                          </figure>
 
-                          {/* Card Editorial Body */}
-                          <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3">
+                          <div className="p-4 sm:p-5 space-y-2">
                             {isTestimonial ? (
-                              <div className="space-y-2">
-                                <div className="flex items-center justify-between gap-2 text-[11px] text-[#77786F]">
-                                  <span className="truncate font-medium text-[#9B7E38]">
-                                    {item.location}
-                                  </span>
-                                  <span className="font-numeric shrink-0">
-                                    {item.referenceCode}
-                                  </span>
-                                </div>
-                                <p className="text-xs sm:text-sm text-[#292B27] leading-relaxed line-clamp-3 font-medium">
+                              <>
+                                <p className="flex items-center justify-between gap-2 text-[11px] text-[#77786F]">
+                                  <span className="truncate font-medium text-[#9B7E38]">{item.location}</span>
+                                  <span className="font-numeric shrink-0">{item.referenceCode}</span>
+                                </p>
+                                <h3 className="text-sm sm:text-[15px] font-heading font-semibold text-[#343A24] leading-snug">
+                                  {item.title}
+                                </h3>
+                                <p className="text-xs text-[#4A4D46] leading-relaxed line-clamp-3">
                                   &ldquo;{item.quote || item.summary}&rdquo;
                                 </p>
-                              </div>
+                              </>
                             ) : (
-                              <div className="space-y-1">
-                                <div className="flex items-center justify-between gap-2 text-[11px] text-[#77786F]">
-                                  <span className="font-numeric truncate">
-                                    {item.referenceCode}
-                                  </span>
-                                  <span className="font-medium text-[#9B7E38] shrink-0">
-                                    {categoryLabel}
-                                  </span>
-                                </div>
+                              <>
+                                <p className="flex items-center justify-between gap-2 text-[11px] text-[#77786F]">
+                                  <span className="font-numeric truncate">{item.referenceCode}</span>
+                                  <span className="font-medium text-[#9B7E38] shrink-0">{categoryLabel}</span>
+                                </p>
                                 <h3 className="text-base sm:text-lg font-heading font-semibold text-[#343A24] leading-snug line-clamp-2 group-hover:text-[#242918]">
                                   {item.title}
                                 </h3>
-                              </div>
+                              </>
                             )}
-
-                            <div className="pt-2.5 border-t border-[#292B27]/10 flex items-center justify-between gap-3 text-xs">
-                              <div className="min-w-0">
-                                <span className="text-[#343A24] font-semibold block truncate">
-                                  {item.issuer}
-                                </span>
-                                {isTestimonial && item.issuerNote && (
-                                  <span className="text-[11px] text-[#595B53] block truncate">
-                                    {item.issuerNote}
-                                  </span>
-                                )}
-                              </div>
-                              <span className="inline-flex items-center gap-1 font-semibold text-[#343A24] group-hover:text-[#9B7E38] transition-colors shrink-0 whitespace-nowrap">
-                                <span>{isTestimonial ? 'Read Review' : 'Inspect'}</span>
-                                <ArrowRight className="w-3.5 h-3.5" />
-                              </span>
-                            </div>
                           </div>
-                        </button>
+                        </div>
+
+                        <div className="px-4 sm:px-5 pb-4 pt-2.5 border-t border-[#292B27]/10 flex items-center justify-between gap-3 text-xs">
+                          <div className="min-w-0">
+                            <span className="text-[#343A24] font-semibold block truncate">{item.issuer}</span>
+                            {isTestimonial && item.issuerNote && (
+                              <span className="text-[11px] text-[#595B53] block truncate">{item.issuerNote}</span>
+                            )}
+                          </div>
+                          <button
+                            type="button"
+                            tabIndex={isHiddenFromTab ? -1 : undefined}
+                            onClick={() => setSelectedRecord(item)}
+                            className="ks-link-action ks-stretched-trigger"
+                          >
+                            <span>{isTestimonial ? 'Read Review' : 'Inspect'}</span>
+                            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                          </button>
+                        </div>
                       </article>
                     );
                   })}
@@ -566,7 +542,7 @@ export const CertificatesAwardsSection: React.FC<CertificatesAwardsSectionProps>
                         setSelectedRecord(null);
                         onOpenContactModal();
                       }}
-                      className="min-h-[44px] px-5 py-2.5 bg-[#343A24] hover:bg-[#242918] text-[#C6A65B] font-semibold text-xs uppercase tracking-wider rounded-[3px] transition-colors whitespace-nowrap"
+                      className="ks-btn ks-btn--olive"
                     >
                       {selectedRecord.category === 'testimonial'
                         ? 'Discuss Similar Project'
@@ -576,7 +552,7 @@ export const CertificatesAwardsSection: React.FC<CertificatesAwardsSectionProps>
                   <button
                     type="button"
                     onClick={() => setSelectedRecord(null)}
-                    className="min-h-[44px] px-4 py-2.5 bg-white hover:bg-[#ECEAE2] text-[#292B27] border border-[#292B27]/15 font-medium text-xs uppercase tracking-wider rounded-[3px] transition-colors whitespace-nowrap"
+                    className="ks-btn ks-btn--subtle"
                   >
                     Close
                   </button>

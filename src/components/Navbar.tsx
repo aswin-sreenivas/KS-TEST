@@ -60,20 +60,14 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <>
-      <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-200 py-3 ${
-          isTransparent
-            ? 'bg-gradient-to-b from-[#242918]/85 via-[#242918]/40 to-transparent'
-            : 'bg-[#343A24] border-b border-[#C6A65B]/20 shadow-sm'
-        }`}
-      >
+      <header className={`ks-navbar ${isTransparent ? 'ks-navbar--hero' : 'ks-navbar--solid'}`}>
         <div className="corporate-container">
           <div className="flex items-center justify-between gap-2">
             {/* Official Logo */}
             <button
               type="button"
               onClick={() => handleNavClick('home')}
-              className="min-h-[44px] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A65B] rounded-[2px]"
+              className="min-h-[44px] text-left rounded-[2px] focus-visible:outline-2 focus-visible:outline-[#C6A65B]"
               aria-label="K S Associates – Return to Homepage"
             >
               <Logo
@@ -102,11 +96,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       handleNavClick(link.id);
                     }}
                     aria-current={isActive ? 'page' : undefined}
-                    className={`min-h-[44px] inline-flex items-center px-1 text-[13px] tracking-normal font-medium transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A65B] ${
-                      isActive
-                        ? 'text-[#C6A65B] font-semibold'
-                        : 'text-white/90 hover:text-white'
-                    }`}
+                    className={`ks-nav-link ${isActive ? 'ks-nav-link--active' : ''}`}
                   >
                     {link.label}
                   </a>

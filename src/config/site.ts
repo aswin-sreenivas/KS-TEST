@@ -10,7 +10,7 @@ export const OFFICIAL_SITE_ORIGIN = 'https://ksassociatesengineeringconstruction
  * Toggle to `false` once ready for public Google / Bing indexing.
  * While `true`, every prerendered page outputs `noindex, nofollow` and `robots.txt` disallows all crawlers.
  */
-export const IS_STAGING = true;
+export const IS_STAGING = false;
 
 /**
  * Replace `YOUR_FORM_ID` with your live Formspree form ID (e.g. https://formspree.io/f/abcdwxyz).
